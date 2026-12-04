@@ -1,0 +1,167 @@
+## CH s=0 开场：Matt 介绍 Poteto words=['trust ladder', 'velocity', 'juice', 'go nuts', 'ship']
+## CH s=13 起点：倦怠、副业、微管理一个代理 words=['burnt out', 'side project', 'micromanage', 'orchestration', 'nerd-snipe']
+## CH s=30 进 Cursor：我是“人肉中转” words=['laggy', 'bottleneck', 'proxy', 'rigorous', 'shortcut']
+## CH s=42 领域专长比以往更重要 words=['distill', 'domain expertise', 'intent', 'articulate', 'tech-savvy']
+## CH s=54 语言：一个词让代理“上钩” words=['hook onto', 'tautological', 'pet peeve', 'compress', 'under the hood']
+## CH s=70 为什么不叫“软件工厂” words=['buzzword', 'apt', 'connotation', 'aspirational', 'utilitarian']
+## CH s=88 主厨＝厨房的 CEO words=['sous chef', 'tech lead', 'ingredient', 'reputation', 'codebase']
+## CH s=99 改环境：验证是第一技能 words=['harness', 'verification', 'lever', 'iterate', 'rubric', 'hill climbing']
+## CH s=124 验证 CLI：省上下文、去判断 words=['context window', 'compaction', 'deterministic', 'encode', 'wrapper']
+## CH s=145 确定性交给脚本，判断留给代理 words=['reinvent', 'inefficient', 'discard', 'migration', 'codemod']
+1	0.2	So hello folks, I've got another treat for you today.	|| 好，各位，今天我又给大家带来一份“大餐”。
+2	3.8	Last time on this kind of podcasty thing, I suppose, we had Uncle Bob, and we talked about software quality, we talked about agents, we talked about lots of cool stuff.	|| 上次这个算是播客的节目，我们请了 Uncle Bob，聊了软件质量、聊了代理，聊了很多有意思的东西。
+3	12.5	Now we have an incredible guest, someone who I'm delighted to welcome on, who's been exploding on Twitter recently about software factories, about increasing the quality of your work, about increasing your velocity and climbing the trust ladder with agents so that you can ship more and more and more.	|| 这次我们请到一位了不起的嘉宾，我非常高兴请她来。她最近在推特上很火，讲“软件工厂”，讲怎么提高工作质量、提高速度，怎么一步步爬上对 AI 代理的“信任阶梯”，从而交付越来越多的东西。
+4	32.1	And it is Poteto. Welcome! Thank you so much for joining.	|| 她就是 Poteto（波特托）。欢迎！非常感谢你来。
+5	36.8	Thanks for having me. Yeah, very excited to be here. Yeah, big fan of yours.	|| 谢谢邀请。很高兴来，我也是你的大粉丝。
+6	41.0	And a huge fan of yours.	|| 我也是你的超级粉丝。
+7	42.2	I think people have been talking about this like it's the meeting of the skill minds, the skill Mount Olympus or something, because both of us have very popular skill libraries.	|| 我觉得大家都在说，这是“技能大神的会面”，像技能界的奥林匹斯山之类的，因为我们俩都有很受欢迎的技能库。
+8	52.5	As I was saying before we started, I've not used a ton of yours, and I want to get all of the juice out of your brain so that I can go and use it properly and use it better.	|| 就像开播前我说的，你的技能我用得不多，我想把你脑子里的精华全榨出来，好让我用对、用好。
+9	62.6	And I think where I want to start with this is: you gave a talk pretty recently, about 10 days ago, and posted it on X, which went absolutely nuts, about how I shipped 2,500 PRs last month to production.	|| 我想先从这个说起：你大概 10 天前做了一个演讲，发在 X 上，火得一塌糊涂，题目是《我上个月怎么往生产环境交付了 2500 个 PR》。
+10	75.7	It got about 3 million views or something on X, and I watched it and I loved it and I recommended it.	|| 在 X 上大概有 300 万播放，我看了，很喜欢，还推荐给了别人。
+11	82.7	And I kind of want to run this almost like a Q&A of that talk, because I just had tons of questions about it and I wanted to dive into it.	|| 我想把这期做成那场演讲的问答，因为我有一大堆问题，想深挖一下。
+12	93.0	And I think where I want to start is: you talk about a trust ladder with agents, where as you trust agents more, you can get them to do better and better things, or scale them up to use more and more agents.	|| 我想先从这里开始：你讲对代理的“信任阶梯”——越信任代理，就能让它们做越来越好的事，或者扩大规模，用越来越多的代理。
+13	108.5	So what is your story of how you climbed the trust ladder, and how did that work when you got to SpaceX and started climbing more and more?	|| 那你是怎么一步步爬上这个信任阶梯的？到了 SpaceX 以后越爬越高，又是怎么做到的？
+14	118.5	So I think the journey sort of began even before I joined Cursor, which is now SpaceXAI.	|| 我觉得这段历程在我加入 Cursor 之前就开始了——Cursor 现在是 SpaceXAI。
+15	126.0	So the story is, after Meta — I used to work at Meta on the React team — I took a month off because I was feeling kind of burnt out.	|| 事情是这样的：我以前在 Meta 的 React 团队，离开 Meta 后我休了一个月，因为感觉有点倦怠了。
+16	137.4	And of course, what do you do when you're burnt out? You go and start a new side project.	|| 当然，人累垮了会干嘛？去开一个新的副业项目呗。
+17	142.7	And so I started a side project; I was, of course, using AI to write code.	|| 于是我开了个副业项目，当然是用 AI 写代码。
+18	148.7	But then I started to realize I was spending so many hours just micromanaging one agent, right?	|| 但后来我意识到，我花了大把时间，只是在事无巨细地盯着一个代理。
+19	155.7	And at the time — this was back in February, maybe early February or January — people were really obsessed with this idea of orchestration.	|| 当时，大概是二月初或一月，大家都特别着迷于“编排”这个概念。
+20	165.2	This was before things like Cursor's agents window had become popular, so people were still in, like, TUI land, in their terminal, and they were all talking about: okay, here, I built a custom orchestrator.	|| 那时候 Cursor 的代理窗口这类东西还没火起来，大家还在“终端界面”的世界里，都在说：看，我自己做了一个编排器。
+21	179.7	And so of course I was a bit nerd-sniped by that.	|| 所以我当然也被这个话题“勾”住了。
+22	183.3	And as I was building my toy project, I got nerd-sniped by: oh, how do I make my AI coding setup more efficient?	|| 在做那个小玩具项目时，我又被另一个问题吸住了：怎么让我的 AI 写代码环境更高效？
+23	191.7	And so I kind of started the journey there, where I just took a step back and realized I was spending all this time micromanaging a single agent.	|| 我就从这里起步：退一步看，发现自己把所有时间都花在盯着一个代理上。
+24	202.7	I was creating skills, and I was finding it quite difficult to measure the output, the result, the impact of the skill as well, so I was kind of flying blind, but I was iterating really fast.	|| 我在写技能，但很难衡量技能的产出、结果、影响，所以有点像“盲飞”，不过我迭代得非常快。
+25	216.8	And so that project eventually sort of became the basis of pstack, even though I didn't know it at the time.	|| 那个项目后来就成了 pstack 的基础，虽然当时我自己并不知道。
+26	226.5	And a lot of the tricks I had learned building that early set of skills — actually, it's still open source, if anybody wants to take a look, it's on my GitHub: poteto/noodle, N-O-O-D-L-E.	|| 我在做早期那批技能时学到的很多窍门——其实它还开源着，谁想看可以去我的 GitHub：poteto/noodle，拼写 N-O-O-D-L-E。
+27	241.5	And in there you will see some skills and a brain directory.	|| 里面能看到一些技能，还有一个 brain（大脑）目录。
+28	245.1	And so I was really interested in this idea of how do I extract my own ability, if that makes sense, and give it to the agent, right?	|| 我很想弄清楚：怎么把我自己的能力“提取”出来交给代理，你懂我意思吧？
+29	255.2	Because I realized that all I was trying to do was teach the agent to write code more like me, do workflows more like me.	|| 因为我意识到，我其实就是想教代理更像我那样写代码、更像我那样做事。
+30	263.9	So the skills were like an entry point to doing that.	|| 所以技能就是做这件事的入口。
+31	269.1	And then, after I joined Cursor, I was starting to work on the agents window, and it had a lot of performance issues; it was pretty laggy.	|| 加入 Cursor 后，我开始做代理窗口，它有很多性能问题，很卡。
+32	280.4	And so since I had experience working in React, I was asked: hey, do you want to come and help out with the agents window?	|| 因为我有做 React 的经验，就有人问我：要不要来帮忙做代理窗口？
+33	287.6	And so the beginning of the Cursor journey was very manual.	|| 所以我在 Cursor 的开头全是手工活。
+34	295.1	I was deep in looking at flame graphs and heap snapshots and trying to see why exactly is the app so slow.	|| 我埋头看火焰图、内存快照，想弄清楚这个应用到底为什么这么慢。
+35	304.1	But then coming back to the same realization: I was sort of the bottleneck; I was doing everything manually.	|| 但我又回到同一个认识：我自己就是瓶颈，什么都是手动做。
+36	309.9	I was sort of the meat proxy, in a way, right? I was the meat proxy between my agent and Chrome DevTools, and I was really annoyed by that.	|| 某种程度上我就是个“人肉中转站”——在代理和 Chrome 开发者工具之间来回传话，我对此很恼火。
+37	318.6	And what month of the year is that, let's say? Where are we in the timeline?	|| 那是几月份？时间线上是哪个点？
+38	323.4	So I joined Cursor in March, so this was probably early April. I joined, and I didn't have any skills, right?	|| 我三月加入 Cursor，所以那大概是四月初。我刚来时一个技能都没有。
+39	332.5	I had sort of abandoned my personal skills because I didn't think they'd be relevant anymore.	|| 我把个人的那些技能扔下了，觉得它们没用了。
+40	338.4	But then, working on the agents window, and now working on Grok Bot, I sort of realized that a lot of the lessons I had learned from building the initial set of skills were very relevant, especially around things like verification, being very rigorous in your work.	|| 但后来做代理窗口、现在做 Grok Bot，我发现当初做第一批技能学到的很多经验非常有用，尤其是验证、做事要非常严谨这些方面。
+41	359.8	Because I think, from my experience, even the frontier ones tend to take shortcuts; they tend to do the easy thing.	|| 因为根据我的经验，就连最前沿的模型也爱走捷径，倾向做容易的事。
+42	373.2	So a lot of the skills that I've built have been around: how do I make the easy thing the right thing? How do I make that the best thing?	|| 所以我做的很多技能都围绕一个问题：怎么让“容易的做法”就是“正确的做法”？怎么让它就是最好的做法？
+43	382.5	The idea of sort of distilling your expertise and turning what you do every day into processes — that's something that feels super familiar to me; that's exactly what I've been doing with the skills.	|| 把你的专长提炼出来，把你每天做的事变成流程——我对这个太熟了，我做技能就是在干这个。
+44	394.7	And I suppose there's something in that, which is: a lot of people think domain expertise is getting less useful now, as people start to rely more on AI.	|| 我想这里面还有一点：很多人觉得，随着大家越来越依赖 AI，领域专长没那么有用了。
+45	405.7	What do you think about that, just as a sort of vibe check before we start talking?	|| 你怎么看？就当正式开聊前先“对一下感觉”。
+46	410.9	I actually feel like domain expertise is more important than ever.	|| 我反而觉得领域专长比以往任何时候都重要。
+47	416.8	I think I wrote this on my X at some point.	|| 我好像在 X 上写过这个。
+48	419.1	But especially as the models get smarter and smarter and more capable, and the frontier models are just getting so good — I love Opus 5.5, by the way —	|| 尤其是模型越来越聪明、越来越能干，前沿模型好得不得了——顺便说，我超爱 Opus 5.5——
+49	435.4	As the models get really, really, really good, it almost becomes like the bottleneck is no longer the agent, right?	|| 模型好到一定程度，瓶颈几乎就不再是代理本身了。
+50	442.3	It becomes your ability to express your intent and your goals in a clear way that the agent can understand and actually carry out.	|| 瓶颈变成了你能不能把意图和目标说清楚，让代理听得懂、真能执行。
+51	453.0	And that's why I think people with a lot of domain expertise have a huge advantage, in my opinion, especially if you're a little bit tech-curious.	|| 所以我认为有深厚领域专长的人优势巨大，尤其是如果你对技术有点好奇心的话。
+52	465.5	I think of people like a doctor or a lawyer, or someone who has a deep expertise in a particular non-engineering domain.	|| 我想到的是医生、律师，或者在某个非工程领域有深厚专长的人。
+53	476.1	If they're actually just a little bit tech-savvy and they can figure out how to use agents, they can actually build really, really great products, if they have a clear enough vision in their head and they can articulate it in a way that the agent can build it.	|| 只要他们稍微懂点技术、能摸索出怎么用代理，就能做出非常棒的产品——前提是脑子里有足够清晰的构想，并且能说得让代理照着做出来。
+54	492.2	I think that is really the bottleneck these days: the transfer of your intent and your vision to the agent.	|| 我觉得现在真正的瓶颈是：把你的意图和构想传递给代理。
+55	503.3	Yeah, I've been obsessed with language basically since agents dropped. I'm just obsessed, 100%.	|| 是啊，自从代理出来，我就对语言着了迷，百分之百着迷。
+56	509.9	Thinking constantly about the composition of words, how I can make things sharper, what might be hidden in the phrases that I'm using.	|| 一直在琢磨用词的组合，怎么说得更精准，我用的短语里可能藏着什么含义。
+57	519.1	And what I love is when you find a word that the agent then hooks onto and then goes: okay, I'm going to reinforce that word, I'm going to reuse that in my thinking traces.	|| 我最喜欢的是，找到一个词，代理马上抓住它，然后说：好，我要强化这个词，在思考过程里反复用它。
+58	530.6	I found that with TDD; that was an early example of that.	|| 我在 TDD 上就发现了，那是早期的一个例子。
+59	533.8	A lot of chat about TDD recently: people say, should you use TDD with agents?	|| 最近关于 TDD 的讨论很多，大家问：用代理还要不要用 TDD？
+60	538.3	Doesn't matter. What you're doing is you're getting the agent to think about TDD, getting it to write tests, getting it to prioritize things in a different way than it did before.	|| 无所谓。你真正在做的，是让代理去想 TDD，让它写测试，让它用和以前不同的方式排优先级。
+61	546.9	And that's why sort of grilling, I think, works effectively. Grilling is —	|| 所以我觉得“拷问”这招很有效。拷问就是——
+62	551.0	Yeah, yeah. It draws those words out of you, right? Or at least it helps the agent understand your thinking, so that they can propose those words to you, and you can pick up and say: yes, exactly.	|| 对对。它能把那些词从你嘴里“逼”出来；或者至少帮代理理解你的想法，让它把这些词提给你，你接住说：对，就是这个。
+63	563.9	I've actually copied some of the tips that you've shared as well.	|| 其实我也抄了你分享的一些技巧。
+64	567.1	One of my favorite ones that you've shared recently, maybe in the past couple weeks, is about reducing or eliminating tautological tests.	|| 我最喜欢的一条是你最近、大概这两周分享的：减少甚至消灭“同义反复”的测试。
+65	577.2	One of my pet peeves of agents is all of the useless tests that they write.	|| 我最受不了代理的一点，就是它们写的那些没用的测试。
+66	581.4	And so that was one thing where the word 'tautology', right, is — I guess not many people necessarily know that, especially if English isn't your first language — but there's a lot of meaning to that word.	|| 比如 tautology（同义反复）这个词——我猜知道的人不多，尤其是英语不是母语的人——但这个词里含义很丰富。
+67	596.2	It's almost like compressed, right? You compress a lot of intent and meaning into words.	|| 它几乎是“压缩过的”，你把大量意图和含义压缩进一个词里。
+68	602.3	And so I totally agree with you. I've always been interested in language, actually: programming languages, natural human languages, and how they came to be.	|| 所以我完全同意你。其实我一直对语言感兴趣：编程语言、人类自然语言，以及它们是怎么形成的。
+69	613.0	And it's so interesting that now, with agents, it's sort of like this meeting of natural language with programming language, but it's all language under the hood; it's all communication.	|| 很有意思的是，有了代理，自然语言和编程语言好像碰到了一起，但说到底全是语言，全是沟通。
+70	623.5	Totally. I did a drama degree, right? So I've been thinking about language and Shakespeare and stuff for a long time, and so this all feels very familiar.	|| 太对了。我本科读的是戏剧，所以我想语言、莎士比亚这些东西很久了，这些都很熟悉。
+71	632.0	So, okay, before we get into — because I think the thing I want from you is software factory stuff, right?	|| 好，在我们进入正题之前——因为我最想从你这儿听的是“软件工厂”这类东西，对吧？
+72	640.2	Software factory is the big buzzword; software factory is the thing that I'm thinking about too. I'm sort of releasing a course in that direction too.	|| “软件工厂”是现在的大热词，我也在想这个，我也在做这方面的课程。
+73	647.0	And it's this sort of scaling yourself up to unrealistic numbers of PRs, basically, or PR numbers that sound ridiculous to people who don't understand how this works.	|| 就是把自己“放大”，做到不现实的 PR 数量——不懂这套怎么运作的人听了会觉得离谱。
+74	659.0	So where I want to get to is from people who are doing one to five agents today up to hundreds of agents running at once, and how that sort of functions.	|| 我想聊的是：从现在同时用一到五个代理的人，到同时跑几百个代理，这是怎么运作的。
+75	669.2	And so I'd love to hear about your metaphor of the Michelin kitchen instead of the software factory, because I think that says a bit about the way you think about this stuff.	|| 所以我很想听你的比喻：米其林厨房，而不是软件工厂。我觉得这能看出你怎么思考这件事。
+76	679.9	Yeah, I've never really liked the term 'software factory', not because it's not accurate.	|| 嗯，我一直不太喜欢“软件工厂”这个说法，不是因为它不准确。
+77	686.4	But I think a lot of people, when they think 'factory', they don't necessarily equate that with quality or craft, right?	|| 而是很多人一想到“工厂”，不一定会把它和质量、手艺联系起来。
+78	695.8	Things which are very important to me and a lot of people and technologists who work building products: we care about the user experience, we care about the things we're building.	|| 而这些对我、对很多做产品的技术人非常重要：我们在乎用户体验，在乎自己做的东西。
+79	706.9	So while I do think software factory is an apt term, it also maybe conjures up sometimes negative connotations.	|| 所以虽然我确实觉得“软件工厂”这个词贴切，它有时也会让人产生负面联想。
+80	716.9	So 'Michelin kitchen' is the thing that I've sort of landed on, where I feel like it's much more aspirational.	|| 所以我最后选了“米其林厨房”这个说法，我觉得它更让人向往。
+81	723.6	And I like the metaphor a lot, 'cause I like food — I'm called Poteto, of course — and I like cooking.	|| 我很喜欢这个比喻，因为我爱吃——毕竟我叫 Poteto（土豆）嘛——也爱做饭。
+82	730.5	And I see a lot of parallels with food, right? When you're cooking a meal for yourself, for example, it's both utilitarian — you're trying to just feed yourself and survive — but it can actually be transformed into art.	|| 我觉得和做饭有很多相似之处。比如给自己做顿饭，它是实用的——只是为了吃饱活下去——但它也可以变成艺术。
+83	745.7	And that's what a Michelin-starred chef, or even just a chef or a cook, can do with food: take something very ordinary and turn it into a delicious meal that takes you back to your childhood days or something like that.	|| 米其林星级厨师，甚至普通厨师，都能做到：把很普通的东西变成一顿美食，让你想起童年之类的。
+84	761.9	And so it almost mirrors that trust ladder that I talk about, where you can sort of imagine your own journey as a home cook, right?	|| 这几乎就对应我说的信任阶梯：你可以想象自己作为家庭厨师的成长过程。
+85	770.6	As a home cook, you are doing all of the cooking yourself: you cut all the vegetables, you do all the prep work, you do all the cleanup. You are the one-man or one-woman show, really.	|| 作为家庭厨师，所有活都你自己干：切菜、备料、收拾，全是一个人唱独角戏。
+86	785.9	And it's an interesting thought experiment: okay, if you were to cook a meal and then you add people, right — your partner, your brother, your sister — and now suddenly you have your whole family in the kitchen.	|| 这是个有意思的思想实验：假如你做饭时加人——你的伴侣、兄弟姐妹——突然全家人都挤进厨房。
+87	798.7	I think most people would get very stressed by that, right? The thought of: oh, so many people are just mucking around in my kitchen; they have no idea where all the utensils are.	|| 我觉得大多数人会很抓狂：这么多人在我厨房里瞎折腾，他们根本不知道厨具放哪儿。
+88	807.3	I have a max capacity of one person in the kitchen.	|| 我家厨房最多只能容一个人。
+89	809.9	Yeah, absolutely.	|| 对，完全是。
+90	810.6	So I feel like that's really apt, because when you ask yourself that question of how do I go from being a solo cook, right, to having an army — or not even an army, but a few sous chefs — that are helping me in the kitchen:	|| 所以我觉得很贴切。当你问自己：怎么从一个人做饭，变成有一支队伍——甚至不是一支队伍，就几个副厨——在厨房帮我：
+91	825.4	How do I think about dividing the work in a way that makes sense?	|| 我要怎么合理地分工？
+92	830.3	I'm not dividing work just for the sake of it, but in a way that actually makes the sum better than the total of its parts.	|| 不是为了分工而分工，而是让整体大于部分之和。
+93	839.5	And so the Michelin kitchen metaphor, to me, works really well in that regard, because if you become a chef, you're in a position where you're not necessarily cooking all the food yourself anymore.	|| 所以对我来说，米其林厨房这个比喻在这方面很贴切：当了主厨，你就不一定亲手做所有菜了。
+94	853.9	But you are thinking — you're almost like the tech lead for the kitchen, where chefs have to think about not just cooking, but they have to basically organize the whole kitchen; they're like the CEO of the kitchen.	|| 但你要思考——你几乎就是厨房的技术负责人。主厨考虑的不只是做菜，而是组织整个厨房，就像厨房的 CEO。
+95	866.9	They have to think about: when do you order ingredients, how do you store them, how do you prepare them, when do they have to be prepared?	|| 他们要想：什么时候订食材，怎么储存，怎么备料，什么时候必须备好？
+96	874.6	It's a whole job, right, that's not just cooking.	|| 这是一整份工作，不只是做菜。
+97	877.9	And I think that, again, mirrors so much of how engineers write code today, where you are not writing the code yourself anymore; you have agents.	|| 我觉得这又很像现在工程师写代码：你不再亲手写代码，你有代理。
+98	887.3	But you as the human are still responsible for the final outcome, right? Your name still is associated with the work that you do, your reputation.	|| 但你作为人，仍要对最终结果负责。你的名字、你的声誉，仍然和你做的工作绑在一起。
+99	896.3	And so how you set up your kitchen — how you set up your skills, your environment, your codebase — I think are ultimately the new ingredients that go into building.	|| 所以你怎么布置厨房——怎么搭你的技能、环境、代码库——我认为才是做东西的新“原料”。
+100	912.4	Yeah, I think what I love about your approach is the amount of focus that you put into the environment that the agent operates in, right?	|| 我喜欢你的做法的一点，是你在代理的工作环境上花了很多心思。
+101	919.5	Because I think a lot of people think: right, the agent is good, I'm probably not going to be able to make it better; let's just trust what these magic model people have put into the harness and the model combination.	|| 因为很多人会想：代理已经很好了，我大概没法让它更好，就信那些“神奇的模型公司”在外壳和模型组合里放的东西吧。
+102	932.4	There's nothing I can really do; I can't mess about with Claude Code's internals or something, or whatever you're using.	|| 我也做不了什么，我又不能去改 Claude Code 的内部，或者你用的别的工具。
+103	939.0	But what I love about your approach, and it's something I advocate for too, is that you can change the environment the agent operates in, right?	|| 但我喜欢你的做法——这也是我提倡的——就是你可以改变代理所处的环境。
+104	946.8	You can make changes in the codebase, and also give it tools for verification as well, and allow it to verify its own work.	|| 你可以改代码库，也可以给它验证工具，让它自己检查自己的活。
+105	955.5	So the thing I loved about watching that talk is the amount of focus you put in verification, and that is the lever that you can start to generate trust.	|| 我看那场演讲最喜欢的，就是你在验证上的投入——这正是产生信任的“杠杆”。
+106	965.0	Can you talk about that and what that concretely looks like? Let's start looking at practical ways that people can improve their own processes, their own kitchens.	|| 能讲讲这个，以及具体是什么样子吗？我们开始看些实用的办法，让大家改进自己的流程、自己的“厨房”。
+107	974.3	Yeah, I've said this a lot actually: even if you don't use pstack or my skills, I think that the single most important skill that should be in your toolkit is verification.	|| 我其实说过很多次：就算你不用 pstack、不用我的技能，你工具箱里最重要的一个技能也是验证。
+108	988.5	Because without verification — and by the way, for those watching who don't know what that means — it's this idea that you can sort of give your agent hands and eyes, in a way; that's the analogy.	|| 因为没有验证——顺便给不知道的观众解释一下——验证的意思是，你给代理装上“手和眼睛”，这是个比喻。
+109	1003.4	Where the agent is able to run the code, right, and actually interact with it like a normal human user would, and also do things like debug it, take traces and snapshots.	|| 就是代理能运行代码，像普通用户那样真正去操作它，还能调试、抓轨迹和快照。
+110	1017.9	And funnily enough, that was actually the first skill I built when I joined Cursor.	|| 有意思的是，这其实是我加入 Cursor 后做的第一个技能。
+111	1024.5	That was the thing that actually started to let me ascend the trust ladder a little bit, in a way that some of the other skills I had looked at or built had not really let me do.	|| 正是它让我开始往信任阶梯上爬了一点——这是我看过或做过的其他技能做不到的。
+112	1034.9	Because no matter how good some of the other skills were — like the how skill, the why skill, the unslop skill — I was still relying on me, right, as the proxy between my agent and the output.	|| 因为不管别的技能多好——比如 how、why、unslop 这些技能——我还是得靠我自己在代理和结果之间当中转。
+113	1049.0	So if the agent can't actually see the result of its work, there's no way it can actually iterate, right?	|| 如果代理看不到自己干活的结果，它就不可能自己迭代改进。
+114	1055.1	And so this is where people start to talk about loops, this idea of a loop.	|| 所以大家开始讲“循环”，就是 loop 这个概念。
+115	1059.3	And really, I think the term 'loop' seems kind of almost abstract; people are like: what is a loop, what is an agent loop?	|| 其实 loop 这个词听起来有点抽象，大家会问：什么是循环？什么是代理循环？
+116	1068.4	But really, to me, the most important part of a loop that allows it to be a loop is the verification part, because the agent is able to verify its own work, and that takes you out of the equation.	|| 但对我来说，让循环成为循环的最关键部分就是验证：代理能自己验证，你就不用夹在中间了。
+117	1085.8	So one of the very first use cases I had for verification was the performance work that I was doing on Cursor's agents window.	|| 我最早用验证的一个场景，就是我在 Cursor 代理窗口上做的性能优化。
+118	1093.1	And I wanted to get to a point where I could do something called hill climbing, which is a term that I think the labs talk about a lot.	|| 我想做到一种叫“爬山”的方法，这是 AI 实验室常说的一个词。
+119	1101.7	Which is this idea that you have some kind of rubric, or a way to judge or score something, and now, because you have a loop, you can have an agent continually try to make improvements to that.	|| 意思是你有某种评分标准，能给结果打分；有了循环，就能让代理不断尝试改进它。
+120	1114.9	I think Karpathy — Andrej Karpathy — also famously released something called autoresearch that has a lot of these ideas.	|| Andrej Karpathy 也发布过一个很有名的叫 autoresearch 的东西，有很多这样的思路。
+121	1123.8	But yeah, verification, I would say, is probably the most important skill in pstack and many other tool sets, and I think it's the most important thing to focus on.	|| 总之，验证可以说是 pstack 和很多其他工具集里最重要的技能，也是最该专注的事。
+122	1137.2	So I spent a lot of time actually tuning the verification — the create-verification skill.	|| 所以我花了很多时间打磨验证——就是 create-verification（创建验证）这个技能。
+123	1146.4	And also internally, we have so many verification skills now: every app that Cursor has, or SpaceXAI has, has a verification skill that is auto-maintained as well.	|| 在公司内部，我们现在有很多验证技能：Cursor 或 SpaceXAI 的每个应用都有一个验证技能，而且是自动维护的。
+124	1159.5	And it's become critical infrastructure for our team, because everybody uses it.	|| 它已经成了我们团队的关键基础设施，因为每个人都在用。
+125	1164.5	And you went pretty far with that too, right? In your talk, I saw that you actually built a custom CLI for that too.	|| 你在这上面走得挺远的。我在你的演讲里看到，你还为此专门做了个命令行工具。
+126	1171.0	So what does that CLI do? How does it execute things, and why did you — I mean, that's proof of how deep you're going, right, of how much you're pushing that.	|| 那个 CLI 是做什么的？怎么执行的？你为什么——我是说，这证明了你钻得有多深、推得有多用力。
+127	1179.6	Yeah, so this is actually a tip I learned early on, where, back in January or late last year, the thing that people were concerned about was context window, right?	|| 对，这是我早期学到的一个窍门。大概一月或去年底，大家关心的是上下文窗口。
+128	1194.2	That was the big topic at the time: how do I manage the context window? Because compaction, summarization, wasn't really that good yet.	|| 那是当时的大话题：怎么管理上下文窗口？因为压缩、总结那时候还不太行。
+129	1203.8	And there was almost this meme in the community that once your agent summarized or compacted once, it would become sort of stupid for the rest of your session.	|| 社区里甚至有个梗：代理只要压缩总结过一次，接下来整个会话就会变笨。
+130	1217.3	So there was a lot of thinking around being very efficient with your context usage, and so that was actually the inspiration for some of the CLI work inside of the verification skills.	|| 所以大家想了很多怎么高效用上下文，这就是我在验证技能里做 CLI 的灵感来源。
+131	1232.1	I guess now it's less so about context, because agents are much better, or harnesses have gotten a lot better with summarization.	|| 现在可能不太是上下文的问题了，因为代理强多了，或者说外壳在总结方面好多了。
+132	1243.7	I still think there's some benefits to having a clean context window.	|| 不过我仍然觉得保持干净的上下文有好处。
+133	1250.2	So the CLI is really just more of a way for me to take the deterministic parts of what the skill does and encode that into a script or CLI, to kind of take away the judgment that would otherwise unnecessarily be used.	|| 所以 CLI 其实就是我的一种办法：把技能里“固定、确定”的部分写进脚本或命令行工具，省掉那些本来没必要的判断。
+134	1267.4	Because with judgment — so I also think of agents and skills as sort of like a gradient.	|| 因为判断——我是把代理和技能看成一个渐变的光谱。
+135	1275.6	You have some parts of the work that are entirely judgment-based, right? Something that requires thought, putting together multiple pieces of context, thinking.	|| 有的部分完全靠判断：需要思考、把多方信息拼起来想。
+136	1286.6	And then you have the more deterministic parts: like, I don't know, if you wanted to refactor some code from one pattern to another, that's very mechanical, right?	|| 还有更确定的部分：比如你想把代码从一种写法改成另一种，那很机械。
+137	1297.1	You don't need an agent to think about it and come up with it in a novel way each time, right?	|| 你不需要代理每次都动脑筋、用新办法去做。
+138	1303.8	And so that was really the inspiration for the CLI, and you'll see this in a lot of the other skills that I built.	|| 这就是 CLI 的灵感来源，你在我做的很多其他技能里也能看到这一点。
+139	1309.7	I try to extract out the deterministic parts and turn that into code, and just leave only the parts that actually require judgment to the agent.	|| 我尽量把确定的部分抽出来写成代码，只把真正需要判断的部分留给代理。
+140	1319.8	So in a way, I think of the skill as kind of like your wrapper, right? It's a wrapper with some light instructions around how to use these custom tools that are inside of the skill.	|| 所以某种意义上，技能就像一层包装：外面是几句简单说明，告诉代理怎么用技能里面的这些定制工具。
+141	1330.2	But yeah, I don't think the CLI is really that interesting on its own; it's not a novel piece of software.	|| 不过我觉得 CLI 本身没什么特别的，不是什么新奇软件。
+142	1335.7	It's just something that interacts with Playwright and the Chrome DevTools Protocol and calls a bunch of APIs; it's just a bunch of glue.	|| 它就是调用 Playwright 和 Chrome 调试协议，再调一堆接口，只是一堆“胶水”。
+143	1343.9	No, it's fascinating, because it's a way of hiding information from the skill, right? It's a way of conserving the skill, keeping the skill quite small, I imagine.	|| 不，这很有意思，因为它是一种对技能“隐藏信息”的方法，我想也是让技能保持精简的方法。
+144	1351.4	And then you're able to delegate more of the complicated deterministic stuff into a script within the skill.	|| 这样你就能把更多复杂但确定的东西交给技能里的脚本去做。
+145	1357.2	So it's almost — you're compressing information and making the agent do more consistent things more. That's fascinating.	|| 你等于在压缩信息，让代理做事更一致。真有意思。
+146	1367.1	And it also helps, I guess, if you care about context window; it does help, because now the agent doesn't need to reinvent things.	|| 如果你在乎上下文窗口，它也有帮助，因为代理不用每次重新发明轮子。
+147	1377.7	'Cause one thing I had noticed early on, when we didn't have a CLI, was that the agent would try to verify its work, but it would basically rebuild the world each time, and then every agent did it differently.	|| 因为我早期注意到，没有 CLI 的时候，代理想验证自己的活，但每次都得从头搭一遍，而且每个代理做法都不一样。
+148	1390.8	And I was starting to notice: that's very inefficient, right?	|| 我开始意识到：这太低效了。
+149	1394.7	It was actually not just about context usage but also speed, right? Because now an agent had to actually go off and write the scripts or the CLI and test it.	|| 其实不只是上下文用量的问题，还有速度：代理得自己跑去写脚本或 CLI 再测试。
+150	1403.4	And it doesn't work, and the last agent did it and it worked, but it discarded it.	|| 结果这次没成功，上一个代理做成了，却把它扔了。
+151	1407.4	So it was just very obvious at that point: I should just turn this into a CLI and put that inside of the skill, so that every agent that uses it now benefits from that same piece.	|| 所以那时就很明显了：把它做成一个 CLI 放进技能里，让每个用这个技能的代理都受益于同一个工具。
+152	1420.3	But I also think it's a good push for people to think about: how much of your skills and rules could actually be —	|| 我也觉得这能推动大家去想：你的技能和规则里，有多少其实可以——
+153	1430.7	That's another core thing, or one of my core principles that I like to think about: how do I make very efficient use of determinism, and let agents shine at the non-deterministic parts, right? Because that's what they're trained to do.	|| 这是我另一个核心原则：怎么高效利用确定性，让代理在不确定的部分发挥所长——那才是它们被训练来做的。
+154	1451.5	And the other parts, which are much more mechanical or straightforward, can be just pure determinism.	|| 而其他更机械、更直接的部分，就完全用确定性的方式去做。
+155	1459.0	And you'll see this as well for things like doing migrations, which is another big thing that I've talked about: going from one technology to another, especially one that is better for agents, right?	|| 你在做迁移这类事情时也能看到这点——这是我讲过的另一件大事：从一种技术换到另一种，尤其是换到对代理更友好的技术。
+156	1473.3	And a lot of how you can do that migration is, I think, through things like scripts and CLIs — the deterministic parts, like codemods.	|| 我觉得迁移很大程度上可以靠脚本、CLI 这类东西完成——也就是确定的部分，比如 codemod。
+157	1481.8	Like crawling the abstract syntax tree and transforming code literally mechanically, right? Like, a script does it for you instead of the —	|| 比如遍历抽象语法树，纯机械地改代码——由脚本替你做，而不是——
