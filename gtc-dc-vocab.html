@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>黄仁勋 GTC 华盛顿 2025 主题演讲：全量词汇与背景讲义</title>
+<style>
+:root {
+  --bg: #f6f5f1;
+  --paper: #fff;
+  --ink: #172238;
+  --muted: #4c596e;
+  --indigo: #3730a3;
+  --teal: #115e59;
+  --line: #dedee6;
+  --radius: 18px;
+  --nav-height: calc(62px + env(safe-area-inset-top));
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.6 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  -webkit-text-size-adjust: 100%;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4, p, blockquote { margin: 0; }
+a { color: inherit; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+:where(a, button, input, select, summary):focus-visible {
+  outline: 2px solid #0e7490;
+  outline-offset: 2px;
+}
+.shell {
+  width: 100%;
+  max-width: 1024px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
+}
+.hero {
+  color: white;
+  background:
+    radial-gradient(ellipse at 94% 2%, #3e368e, transparent 66%),
+    radial-gradient(ellipse at 0% 100%, #105b5c, transparent 68%),
+    #131932;
+  padding: calc(36px + env(safe-area-inset-top)) 0 28px;
+}
+.hero h1 {
+  max-width: 19ch;
+  font-size: clamp(30px, 6.8vw, 54px);
+  line-height: 1.19;
+  text-wrap: balance;
+}
+.subtitle { color: #dfe3ff; margin-top: 12px; font-size: 15px; }
+.guide { margin-top: 14px; }
+.video {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  margin-top: 20px;
+  padding: 6px 17px;
+  border-radius: 12px;
+  background: #aff5e5;
+  color: #123734;
+  text-decoration: none;
+  font-weight: 750;
+}
+.video:focus-visible { outline-color: #aff5e5; }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 620px;
+  margin-top: 18px;
+}
+.stat {
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid #ffffff42;
+  border-radius: 12px;
+  background: #ffffff16;
+  color: #f0f4ff;
+  font-size: 14px;
+}
+.stat strong { display: block; color: white; font-size: 23px; line-height: 1.2; }
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding-top: env(safe-area-inset-top);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+.nav-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 61px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.nav-strip::-webkit-scrollbar { display: none; }
+.nav-link, .chip, .button, .timestamp, .speak {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.nav-link, .chip, .button {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--indigo);
+  text-decoration: none;
+}
+.nav-link { flex: none; white-space: nowrap; }
+.nav-link[aria-current="location"], .chip[aria-pressed="true"] {
+  border-color: var(--indigo);
+  background: var(--indigo);
+  color: white;
+}
+section {
+  scroll-margin-top: calc(var(--nav-height) + 12px);
+  padding-top: 26px;
+}
+.section-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+h2 { font-size: clamp(24px, 5vw, 32px); line-height: 1.25; }
+.count, .label {
+  border-radius: 7px;
+  padding: 2px 8px;
+  background: #e9e9fc;
+  color: var(--indigo);
+  font-size: 14px;
+  font-weight: 700;
+}
+.hint, .field-label, .empty, footer { font-size: 14px; color: var(--muted); }
+.hint { margin-bottom: 12px; }
+.controls, .filters {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.controls { grid-template-columns: minmax(0, 1fr); }
+.controls.has-button { grid-template-columns: minmax(0, 1fr) auto; }
+.field { min-width: 0; }
+.field-label { display: block; font-weight: 700; margin-bottom: 3px; }
+input, select {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 7px 10px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid #a4a9b8;
+  border-radius: 10px;
+}
+.controls .button { align-self: end; min-height: 44px; }
+.grid { display: grid; gap: 10px; align-items: start; }
+.group + .group { margin-top: 18px; }
+.group h3 { font-size: 16px; color: var(--teal); margin-bottom: 6px; }
+.card {
+  min-width: 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 11px 13px;
+}
+.card-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: start;
+}
+.card-head > :first-child { min-width: 0; }
+.timestamp {
+  justify-self: end;
+  background: #e5f5f1;
+  color: var(--teal);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-decoration: none;
+  min-width: 58px;
+}
+.timestamp:hover { text-decoration: underline; }
+.background-card { position: relative; padding: 0; }
+.background-card summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 58px;
+  padding: 10px 84px 10px 13px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 750;
+  border-radius: var(--radius);
+}
+.background-card summary::-webkit-details-marker { display: none; }
+.background-card summary::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border: solid var(--teal);
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+}
+.background-card details[open] summary::before { transform: rotate(45deg); }
+.background-card .timestamp { position: absolute; top: 8px; right: 10px; }
+.background-body { border-top: 1px solid var(--line); padding: 10px 13px 13px; }
+.background-body p + p { margin-top: 8px; }
+.name-title { font-size: 16px; align-self: center; }
+.term {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 8px;
+  row-gap: 3px;
+}
+.term h3 { font-size: 21px; line-height: 1.25; }
+.ipa { color: var(--muted); font-size: 15px; }
+.speak {
+  min-width: 44px;
+  border: 1px solid #d6d6f1;
+  background: #f0effd;
+  color: var(--indigo);
+}
+.meaning { margin-top: 4px; }
+.card p, .quote { min-width: 0; }
+.caption { color: var(--teal); font-size: 14px; font-weight: 750; }
+.quote { margin-top: 8px; color: var(--muted); font-size: 14px; }
+.example {
+  padding-top: 8px;
+  margin-top: 8px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+.example p:last-child { color: var(--muted); }
+.pending {
+  border-radius: 5px;
+  padding: 1px 4px;
+  background: #ffe386;
+  color: #594000;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.listen-label { align-self: center; justify-self: start; }
+.compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-block: 6px 8px;
+}
+.compare p { background: #f2f2fc; border-radius: 10px; padding: 7px 8px; }
+.compare p + p { background: #eaf7f4; }
+.compare span { display: block; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.result-status { margin-bottom: 8px; font-size: 14px; color: var(--muted); }
+.result-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+}
+.result-card { font-size: 15px; padding-block: 7px; }
+.result-card .label { align-self: center; justify-self: start; }
+.result-card p { color: var(--muted); }
+.more { margin-top: 12px; min-height: 44px; }
+footer { padding-block: 28px calc(26px + env(safe-area-inset-bottom)); }
+@media (min-width: 520px) {
+  .stats { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .filters { grid-template-columns: minmax(0, 1fr) minmax(150px, 25%); }
+  .chips { grid-column: 1 / -1; }
+}
+@media (min-width: 740px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero { padding-block: 54px 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="shell">
+    <h1 id="page-title"></h1>
+    <p class="subtitle" id="subtitle"></p>
+    <a class="video" id="video" target="_blank" rel="noopener noreferrer">▶ 打开 YouTube 视频</a>
+    <p class="guide">先读【背景】，再盲听一遍视频，听完回来查词。</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+<nav class="nav" aria-label="章节导航"><div class="shell nav-strip" id="nav"></div></nav>
+<main class="shell" id="content"></main>
+<footer class="shell">字幕仅用于分析；本页每条只引用很短的原话，不含完整逐字稿。音标和中文释义由人工整理，个别事实标「<mark class="pending">待核</mark>」。</footer>
+<script type="application/json" id="data">{"meta":{"title":"黄仁勋 GTC 华盛顿 2025 主题演讲：全量词汇与背景讲义","video":"https://www.youtube.com/watch?v=xDjbj_sLy_s","channel":"CNBC Television","date":"2025-10-28","length":"1:39:24","start":"00:13","end":"96:57"},"words":[{"en":"sentimental","ipa":"/ˌsentɪˈmentl/","zh":"感情用事的；怀旧伤感的","t":"00:23","sec":23,"quote":"to be sentimental and proud of America. I","ex":"I'm not sentimental about the old machines; if they're slow, we replace them.","exZh":"我对老设备没感情，慢了就换。"},{"en":"sponsor","ipa":"/ˈspɑːnsər/","zh":"赞助；赞助商","t":"00:54","sec":54,"quote":"who helped sponsor this great event. You'll see","ex":"Three suppliers sponsored our annual meeting.","exZh":"三家供应商赞助了我们的年会。"},{"en":"ecosystem","ipa":"/ˈiːkoʊsɪstəm/","zh":"生态系统","t":"01:07","sec":67,"quote":"of our ecosystem partners. Uh this is the Super","ex":"We depend on a whole ecosystem of suppliers.","exZh":"我们依赖一整套供应商生态。"},{"en":"pregame","ipa":"/ˈpriːɡeɪm/","zh":"赛前的（pregame show 赛前秀）","t":"01:15","sec":75,"quote":"an amazing pregame show. What do you guys","ex":"We hold a pregame huddle before every shift.","exZh":"每个班开始前我们会开个简短碰头会。"},{"en":"buff","ipa":"/bʌf/","zh":"（口语）肌肉发达的","t":"01:27","sec":87,"quote":"out the buffest. What do you guys think?","ex":"Our new security guard is pretty buff.","exZh":"我们新来的保安身材很壮。"},{"en":"enormous","ipa":"/ɪˈnɔːrməs/","zh":"巨大的","t":"01:44","sec":104,"quote":"takes an enormous amount of time and set","ex":"The plant needs an enormous amount of power.","exZh":"这座工厂需要巨大的电力。"},{"en":"observe","ipa":"/əbˈzɜːrv/","zh":"观察到；发现","t":"01:47","sec":107,"quote":"of conditions. We observed, we invented this computing model","ex":"We observed that defects rise after night shifts.","exZh":"我们发现夜班之后次品会增多。"},{"en":"transistor","ipa":"/trænˈzɪstər/","zh":"晶体管（芯片里的基本开关）","t":"01:59","sec":119,"quote":"that someday transistors will continue. The number of","ex":"A modern chip packs billions of transistors.","exZh":"现代芯片里有几十亿个晶体管。"},{"en":"parallel","ipa":"/ˈpærəlel/","zh":"并行的；平行的","t":"02:51","sec":171,"quote":"transistors, apply parallel computing, add that to a sequential","ex":"We run the two test lines in parallel to save time.","exZh":"两条测试线并行运行以节省时间。"},{"en":"fundamental","ipa":"/ˌfʌndəˈmentl/","zh":"根本的，基础的","t":"03:14","sec":194,"quote":"is a fundamentally different programming model. You can't","ex":"There's a fundamental problem with this design.","exZh":"这个设计有个根本性问题。"},{"en":"sequential","ipa":"/sɪˈkwenʃl/","zh":"按顺序的，串行的","t":"03:22","sec":202,"quote":"hand executing sequentially and put it onto a","ex":"Our old process is sequential; the new one runs in parallel.","exZh":"老流程是串行的，新流程是并行的。"},{"en":"algorithm","ipa":"/ˈælɡərɪðəm/","zh":"算法","t":"03:34","sec":214,"quote":"reinvent new algorithms. You have to create new","ex":"The scheduling algorithm cut our changeover time by 20%.","exZh":"排产算法让换线时间少了 20%。"},{"en":"domain","ipa":"/doʊˈmeɪn/","zh":"领域","t":"03:44","sec":224,"quote":"did it one domain at a time. This is the","ex":"She has deep expertise in the domain of injection molding.","exZh":"她在注塑领域很有专长。"},{"en":"dedication","ipa":"/ˌdedɪˈkeɪʃn/","zh":"投入，专注","t":"04:00","sec":240,"quote":"and without dedication to that programming model, keeping","ex":"Quality takes years of dedication.","exZh":"品质需要多年的专注投入。"},{"en":"compatible","ipa":"/kəmˈpætəbl/","zh":"兼容的","t":"04:03","sec":243,"quote":"keeping it compatible over generations, we're now CUDA","ex":"Is the new fixture compatible with the old molds?","exZh":"新夹具能和旧模具兼容吗？"},{"en":"platform","ipa":"/ˈplætfɔːrm/","zh":"平台","t":"04:21","sec":261,"quote":"this computing platform. If we didn't create these","ex":"We're building one platform for all our plants.","exZh":"我们要为所有工厂做一个统一平台。"},{"en":"lithography","ipa":"/lɪˈθɑːɡrəfi/","zh":"光刻（用光把电路图印到晶圆上）","t":"04:38","sec":278,"quote":"litho computational lithography. It took us nearly seven","ex":"Lithography is the most precise step in chipmaking.","exZh":"光刻是造芯片里精度最高的一步。"},{"en":"computation","ipa":"/ˌkɑːmpjuˈteɪʃn/","zh":"计算（量）","t":"04:38","sec":278,"quote":"CU litho computational lithography. It took us nearly","ex":"This task needs a huge amount of computation.","exZh":"这项任务需要海量计算。"},{"en":"solver","ipa":"/ˈsɑːlvər/","zh":"求解器（解数学问题的程序）","t":"04:53","sec":293,"quote":"chip. Sparse solvers for CAE applications. Co-op, a","ex":"The solver finds the cheapest cutting plan automatically.","exZh":"求解器自动算出最省料的下料方案。"},{"en":"optimization","ipa":"/ˌɑːptɪmaɪˈzeɪʃn/","zh":"优化","t":"04:57","sec":297,"quote":"a numerical optimization is broken just about every","ex":"Route optimization saved us two trucks a week.","exZh":"路线优化让我们每周少用两辆车。"},{"en":"simulation","ipa":"/ˌsɪmjuˈleɪʃn/","zh":"仿真，模拟","t":"05:13","sec":313,"quote":"CUDA for simulation. QDF a dataf frame approach","ex":"We ran a simulation before changing the line layout.","exZh":"改产线布局前我们先做了仿真。"},{"en":"accelerate","ipa":"/əkˈseləreɪt/","zh":"加速","t":"05:17","sec":317,"quote":"approach basically accelerating SQL dataf frame pro dataf","ex":"The new tool accelerates reporting.","exZh":"新工具加快了出报表。"},{"en":"extreme","ipa":"/ɪkˈstriːm/","zh":"极端的，极致的","t":"05:35","sec":335,"quote":"and train extremely large language models. The list","ex":"We need extreme discipline on quality.","exZh":"我们对质量要极度严格。"},{"en":"genomics","ipa":"/dʒɪˈnoʊmɪks/","zh":"基因组学","t":"05:57","sec":357,"quote":"on. Uh, genomics processing, Ariel, pay attention. We're","ex":"Genomics is one of the fields CUDA-X supports.","exZh":"基因组学是 CUDA-X 支持的领域之一。"},{"en":"lifeblood","ipa":"/ˈlaɪflʌd/","zh":"命脉，生命线","t":"11:02","sec":662,"quote":"backbone, the lifeblood of our economy, our industries,","ex":"Cash flow is the lifeblood of a small business.","exZh":"现金流是小企业的命脉。"},{"en":"backbone","ipa":"/ˈbækboʊn/","zh":"骨干，支柱","t":"11:02","sec":662,"quote":"is the backbone, the lifeblood of our economy,","ex":"Manufacturing is the backbone of the local economy.","exZh":"制造业是当地经济的支柱。"},{"en":"wireless","ipa":"/ˈwaɪərləs/","zh":"无线的","t":"11:11","sec":671,"quote":"beginning of wireless where we define the technology,","ex":"The wireless network covers the whole plant.","exZh":"无线网络覆盖整个工厂。"},{"en":"deploy","ipa":"/dɪˈplɔɪ/","zh":"部署","t":"11:33","sec":693,"quote":"largely today deployed on foreign technologies. Our fundamental","ex":"We'll deploy the new system at all three plants.","exZh":"我们会在三个工厂部署新系统。"},{"en":"fabric","ipa":"/ˈfæbrɪk/","zh":"（网络）架构，互连网络；织物","t":"11:39","sec":699,"quote":"fundamental communication fabric built on foreign technologies. That","ex":"The network fabric connects every machine.","exZh":"网络把所有机器连在一起。"},{"en":"instrument","ipa":"/ˈɪnstrəmənt/","zh":"仪器；工具","t":"11:59","sec":719,"quote":"most important instrument of science. It's the single","ex":"Data is the most important instrument for managers today.","exZh":"数据是今天管理者最重要的工具。"},{"en":"revolutionary","ipa":"/ˌrevəˈluːʃəneri/","zh":"革命性的","t":"14:00","sec":840,"quote":"is completely revolutionary. We call it Nvidia Arc","ex":"It's not just better; it's revolutionary.","exZh":"这不只是更好，而是革命性的。"},{"en":"integrate","ipa":"/ˈɪntɪɡreɪt/","zh":"整合，集成","t":"14:05","sec":845,"quote":"us to integrate our technology, rewrite their stack.","ex":"We integrated the ERP with the warehouse system.","exZh":"我们把 ERP 和仓库系统整合了。"},{"en":"patent","ipa":"/ˈpætnt/","zh":"专利","t":"14:14","sec":854,"quote":"essential 5G patents. Hard to imagine any greater","ex":"Our patents protect the core process.","exZh":"专利保护我们的核心工艺。"},{"en":"reinforcement","ipa":"/ˌriːɪnˈfɔːrsmənt/","zh":"强化（reinforcement learning 强化学习）","t":"15:05","sec":905,"quote":"artificial intelligence reinforcement learning adjusting the beam forming","ex":"Reinforcement learning teaches by reward and penalty.","exZh":"强化学习靠奖励和惩罚来教模型。"},{"en":"context","ipa":"/ˈkɑːntekst/","zh":"上下文，背景","t":"15:07","sec":907,"quote":"time in context depending on the surroundings and","ex":"The model needs more context to answer well.","exZh":"模型需要更多背景才能答好。"},{"en":"beam forming","ipa":"/ˈbiːm fɔːrmɪŋ/","zh":"波束成形（把无线信号对准用户）","t":"15:07","sec":907,"quote":"adjusting the beam forming in real time in context","ex":"Beamforming points the signal at your phone.","exZh":"波束成形把信号对准你的手机。"},{"en":"mobility","ipa":"/moʊˈbɪləti/","zh":"移动性；出行","t":"15:12","sec":912,"quote":"and the mobility the weather all of that","ex":"Mobility of users changes the radio conditions.","exZh":"用户的移动会改变无线环境。"},{"en":"spectral","ipa":"/ˈspektrəl/","zh":"频谱的","t":"15:18","sec":918,"quote":"could improve spectral efficiency. Spectral efficiency consumes about 1","ex":"Spectral efficiency means more data per unit of radio spectrum.","exZh":"频谱效率指单位频谱能传更多数据。"},{"en":"consume","ipa":"/kənˈsuːm/","zh":"消耗","t":"15:19","sec":919,"quote":"Spectral efficiency consumes about 1 and a half","ex":"The cooling system consumes 40% of the energy.","exZh":"冷却系统消耗 40% 的能源。"},{"en":"breakthrough","ipa":"/ˈbreɪkθruː/","zh":"突破","t":"17:36","sec":1056,"quote":"a fundamental breakthrough. 40 years later, just last","ex":"The new alloy was a real breakthrough.","exZh":"新合金是一次真正的突破。"},{"en":"coherent","ipa":"/koʊˈhɪrənt/","zh":"连贯的；（量子）相干的","t":"17:50","sec":1070,"quote":"cubit that's coherent, stable, and error corrected. In","ex":"The plan is coherent: every step supports the goal.","exZh":"这个计划前后一致，每一步都服务于目标。"},{"en":"qubit","ipa":"/ˈkjuːbɪt/","zh":"量子比特","t":"18:01","sec":1081,"quote":"of physical cubits all working together. As you","ex":"A qubit can be 0 and 1 at the same time.","exZh":"量子比特可以同时是 0 和 1。"},{"en":"fragile","ipa":"/ˈfrædʒl/","zh":"脆弱的，易碎的","t":"18:07","sec":1087,"quote":"are incredibly fragile. They could be unstable very","ex":"Qubits are fragile; the supply chain is also fragile.","exZh":"量子比特很脆弱，供应链同样脆弱。"},{"en":"decoherent","ipa":"/ˌdiːkoʊˈhɪrənt/","zh":"退相干的（量子态被破坏）","t":"18:18","sec":1098,"quote":"to become decoherent. And so, it takes extraordinarily","ex":"Noise makes the qubit decoherent.","exZh":"噪声会让量子比特退相干。"},{"en":"superconducting","ipa":"/ˌsuːpərkənˈdʌktɪŋ/","zh":"超导的","t":"18:46","sec":1126,"quote":"quantum computers. superconducting, photonic, trapped ion, stable atom,","ex":"Superconducting qubits need extreme cold.","exZh":"超导量子比特需要极低温。"},{"en":"photonic","ipa":"/foʊˈtɑːnɪk/","zh":"光子的","t":"18:49","sec":1129,"quote":"computers. superconducting, photonic, trapped ion, stable atom, all","ex":"Photonic quantum computers use particles of light.","exZh":"光子量子计算机用光粒子。"},{"en":"calibration","ipa":"/ˌkælɪˈbreɪʃn/","zh":"校准","t":"19:09","sec":1149,"quote":"artificial intelligence calibration and control of the quantum","ex":"The scale needs calibration every morning.","exZh":"这台秤每天早上要校准。"},{"en":"noise","ipa":"/nɔɪz/","zh":"噪声，干扰","t":"19:59","sec":1199,"quote":"sensitive to noise. Today's CQITS remain stable for","ex":"Qubits are sensitive to noise.","exZh":"量子比特对噪声很敏感。"},{"en":"disturb","ipa":"/dɪˈstɜːrb/","zh":"干扰，扰动","t":"20:12","sec":1212,"quote":"correction. Measuring disturbs a cubit which destroys","ex":"Measuring can disturb the thing you measure.","exZh":"测量可能干扰被测对象。"},{"en":"entangle","ipa":"/ɪnˈtæŋɡl/","zh":"使纠缠（量子态）；缠住","t":"20:19","sec":1219,"quote":"extra cubits entangle so that measuring them gives","ex":"Photons can be entangled even when far apart.","exZh":"光子即使相隔很远也能被纠缠。"},{"en":"interconnect","ipa":"/ˈɪntərkənekt/","zh":"互连（芯片或机器之间的高速连接）","t":"20:36","sec":1236,"quote":"a new interconnect architecture that directly connects","ex":"The interconnect between the two plants is a bottleneck.","exZh":"两个厂之间的连接是瓶颈。"},{"en":"terabyte","ipa":"/ˈterəbaɪt/","zh":"太字节（约一千 GB）","t":"20:55","sec":1255,"quote":"of moving terabytes of data to and from","ex":"The line produces a terabyte of data every day.","exZh":"产线每天产生一个 TB 的数据。"},{"en":"orchestrate","ipa":"/ˈɔːrkɪstreɪt/","zh":"统筹，编排（像指挥乐队）","t":"21:15","sec":1275,"quote":"able to orchestrate quantum devices and AI","ex":"She orchestrates five suppliers across three countries.","exZh":"她统筹三个国家的五家供应商。"},{"en":"hybrid","ipa":"/ˈhaɪbrɪd/","zh":"混合的","t":"22:16","sec":1336,"quote":"to do hybrid simulations. It is also completely","ex":"We run a hybrid of in-house and outsourced production.","exZh":"我们是自产和外包混合的模式。"},{"en":"scalable","ipa":"/ˈskeɪləbl/","zh":"可扩展的","t":"22:22","sec":1342,"quote":"also completely scalable. It doesn't just do the","ex":"The process must be scalable to ten plants.","exZh":"这个流程必须能扩展到十家工厂。"},{"en":"microsecond","ipa":"/ˈmaɪkroʊsekənd/","zh":"微秒（百万分之一秒）","t":"23:22","sec":1402,"quote":"a few microsconds. The essential latency to be","ex":"Responses must arrive within microseconds.","exZh":"响应必须在微秒内到达。"},{"en":"latency","ipa":"/ˈleɪtnsi/","zh":"延迟（响应的等待时间）","t":"23:24","sec":1404,"quote":"The essential latency to be able to cooperate","ex":"Low latency matters when robots work with people.","exZh":"机器人和人协作时，低延迟很重要。"},{"en":"surge","ipa":"/sɜːrdʒ/","zh":"激增；一股劲头","t":"24:38","sec":1478,"quote":"DOE. A surge of energy, a surge of passion to","ex":"We saw a surge in orders after the trade show.","exZh":"展会后订单激增。"},{"en":"augment","ipa":"/ɔːɡˈment/","zh":"增强，补充","t":"25:09","sec":1509,"quote":"could be augmented, enhanced, scaled, use surrogate models,","ex":"The system augments workers rather than replacing them.","exZh":"这个系统是增强工人，而不是取代工人。"},{"en":"surrogate","ipa":"/ˈsɜːrəɡət/","zh":"替代的（surrogate model 代理模型）","t":"25:12","sec":1512,"quote":"scaled, use surrogate models, AI models working together.","ex":"A surrogate model gives quick estimates instead of full simulations.","exZh":"代理模型能代替完整仿真给出快速估算。"},{"en":"supercharge","ipa":"/ˈsuːpərtʃɑːrdʒ/","zh":"大幅提升","t":"25:54","sec":1554,"quote":"opportunity to supercharge themselves and make sure the","ex":"We want to supercharge our sales team with AI.","exZh":"我们想用 AI 大幅提升销售团队的能力。"},{"en":"forefront","ipa":"/ˈfɔːrfrʌnt/","zh":"最前沿","t":"25:58","sec":1558,"quote":"at the forefront of science. I want to","ex":"We want to stay at the forefront of automation.","exZh":"我们想保持在自动化的前沿。"},{"en":"critical","ipa":"/ˈkrɪtɪkl/","zh":"关键的","t":"26:41","sec":1601,"quote":"AGI is fundamentally critical. deep computer science, incredible computing,","ex":"Delivery date is critical for this customer.","exZh":"交期对这个客户至关重要。"},{"en":"token","ipa":"/ˈtoʊkən/","zh":"token（AI 处理信息的最小单位）；代币","t":"28:43","sec":1723,"quote":"are called tokens. the language, if you will,","ex":"The cost per token keeps falling.","exZh":"每个 token 的成本在持续下降。"},{"en":"tokenize","ipa":"/ˈtoʊkənaɪz/","zh":"把…切成 token（AI 处理的最小单位）","t":"28:54","sec":1734,"quote":"You can tokenize almost anything. You can tokenize,","ex":"AI can tokenize text, images, even proteins.","exZh":"AI 能把文字、图像甚至蛋白质切成 token。"},{"en":"universal","ipa":"/ˌjuːnɪˈvɜːrsl/","zh":"通用的","t":"30:13","sec":1813,"quote":"not a universal model. It's incredibly effective model.","ex":"There is no universal solution for every plant.","exZh":"没有适用于所有工厂的通用方案。"},{"en":"multimodality","ipa":"/ˌmʌltimoʊˈdæləti/","zh":"多模态（同时处理文字、图像、声音等）","t":"30:33","sec":1833,"quote":"breakthroughs of multimodality. There's so many different types","ex":"Multimodality lets one model read a drawing and a spec sheet.","exZh":"多模态让一个模型能同时看图纸和规格书。"},{"en":"profound","ipa":"/prəˈfaʊnd/","zh":"深刻的，意义重大的","t":"31:15","sec":1875,"quote":"a a profound understanding, a profound observation of","ex":"AI will have a profound impact on factories.","exZh":"AI 会对工厂产生深远影响。"},{"en":"productivity","ipa":"/ˌproʊdʌkˈtɪvəti/","zh":"生产率","t":"32:26","sec":1946,"quote":"improved our productivity tremendously. It's basically a partner","ex":"Automation raised productivity by 30%.","exZh":"自动化把生产率提高了 30%。"},{"en":"agentic","ipa":"/eɪˈdʒentɪk/","zh":"智能体式的（会自己分步干活）","t":"32:39","sec":1959,"quote":"an AI agentic AI system that uses VS","ex":"Agentic AI can plan and finish a task by itself.","exZh":"智能体式 AI 能自己规划并完成任务。"},{"en":"chauffeur","ipa":"/ʃoʊˈfɜːr/","zh":"专职司机","t":"33:02","sec":1982,"quote":"a AI chauffeur. That chauffeur is doing work.","ex":"The AI works like a chauffeur: you give the destination.","exZh":"AI 像专职司机，你只要说目的地。"},{"en":"shortage","ipa":"/ˈʃɔːrtɪdʒ/","zh":"短缺","t":"33:58","sec":2038,"quote":"a severe shortage of labor. Having AI that augments labor","ex":"A labor shortage is pushing up wages.","exZh":"劳动力短缺在推高工资。"},{"en":"precompute","ipa":"/ˌpriːkəmˈpjuːt/","zh":"预先算好","t":"35:17","sec":2117,"quote":"It can't precomputee that because every time you","ex":"You can't precompute every customer request.","exZh":"你不可能把每个客户需求都预先算好。"},{"en":"cost-effectively","ipa":"/ˌkɔːst ɪˈfektɪvli/","zh":"划算地，高性价比地","t":"37:04","sec":2224,"quote":"produce it cost effectively. Every single word that I","ex":"We want to scale up cost-effectively.","exZh":"我们想以划算的方式扩大规模。"},{"en":"turbocharge","ipa":"/ˈtɜːrboʊtʃɑːrdʒ/","zh":"涡轮增压；大幅加速","t":"37:47","sec":2267,"quote":"kicked into turbocharge. And the reason for that","ex":"The new tool will turbocharge our quoting process.","exZh":"新工具会大幅加快我们的报价流程。"},{"en":"memorization","ipa":"/ˌmeməraɪˈzeɪʃn/","zh":"死记硬背，记忆","t":"38:08","sec":2288,"quote":"It's essentially memorization and generalization. It's no it's","ex":"Training is more than memorization; it needs generalization.","exZh":"训练不只是记忆，还要能举一反三。"},{"en":"generalization","ipa":"/ˌdʒenrələˈzeɪʃn/","zh":"泛化（举一反三的能力）","t":"38:10","sec":2290,"quote":"memorization and generalization. It's no it's not unlike","ex":"Good generalization means it handles cases it has never seen.","exZh":"泛化好，意味着能处理没见过的情况。"},{"en":"reasoning","ipa":"/ˈriːzənɪŋ/","zh":"推理（逻辑思考）","t":"38:59","sec":2339,"quote":"first principle reasoning. And then after that is","ex":"The new models are strong at reasoning.","exZh":"新模型的逻辑推理很强。"},{"en":"ground","ipa":"/ɡraʊnd/","zh":"（动词）使有依据，扎根","t":"39:19","sec":2359,"quote":"we're constantly grounding oursel in new knowledge. We're","ex":"Ground your forecast in real order data.","exZh":"预测要建立在真实订单数据上。"},{"en":"inference","ipa":"/ˈɪnfərəns/ 重音在 IN","zh":"推理（模型实际回答、思考的过程）","t":"39:56","sec":2396,"quote":"to think inference is really quite extraordinary. Now","ex":"Inference runs on devices next to the production line.","exZh":"推理在产线旁的设备上运行。"},{"en":"regurgitate","ipa":"/rɪˈɡɜːrdʒɪteɪt/","zh":"（不加思考地）照搬重复","t":"40:11","sec":2411,"quote":"be easy? Regurgitating memorized content is easy. Regurgitating","ex":"Don't just regurgitate the report; give us your view.","exZh":"别只是把报告原样复述，说说你的看法。"},{"en":"worthy","ipa":"/ˈwɜːrði/","zh":"值得的","t":"41:57","sec":2517,"quote":"worthy. They're worthy to pay for. Nvidia pays for every","ex":"The prototype is good enough to be worthy of investment.","exZh":"样机足够好，值得投资。"},{"en":"exponential","ipa":"/ˌekspəˈnenʃl/","zh":"指数级的","t":"42:42","sec":2562,"quote":"have two exponentials. These two exponentials, one is","ex":"Demand has been growing at an exponential rate.","exZh":"需求一直在指数级增长。"},{"en":"grid","ipa":"/ɡrɪd/","zh":"电网","t":"44:22","sec":2662,"quote":"on the grid, the more compute is put","ex":"The plant is connected to the national grid.","exZh":"工厂接入国家电网。"},{"en":"compound","ipa":"/kəmˈpaʊnd/","zh":"（动词）使复利叠加，层层累积","t":"45:35","sec":2735,"quote":"need to compound exponentials to keep this virtual cycle","ex":"Small savings compound over the years.","exZh":"小的节省会随年份层层累积。"},{"en":"rack","ipa":"/ræk/","zh":"机架，机柜","t":"46:22","sec":2782,"quote":"an entire rack. That's one computer, one GPU.","ex":"Each rack holds 72 GPUs.","exZh":"每个机柜装 72 颗 GPU。"},{"en":"gigascale","ipa":"/ˈɡɪɡəskeɪl/","zh":"吉瓦级规模（造词）","t":"47:06","sec":2826,"quote":"spectrum XGS gigascale X spectrum X gigascale XGS.","ex":"Gigascale means data centers using a gigawatt of power.","exZh":"吉瓦级指用电一个吉瓦的数据中心。"},{"en":"wafer","ipa":"/ˈweɪfər/","zh":"晶圆（芯片的硅片基板）","t":"48:23","sec":2903,"quote":"level of wafer scale processing we would have","ex":"One 12-inch wafer yields hundreds of chips.","exZh":"一片 12 英寸晶圆能切出几百颗芯片。"},{"en":"gigantic","ipa":"/dʒaɪˈɡæntɪk/","zh":"巨大的","t":"49:53","sec":2993,"quote":"are so gigantic. The way we solve it","ex":"This is a gigantic project for a small team.","exZh":"对小团队来说这是个超大项目。"},{"en":"bandwidth","ipa":"/ˈbændwɪtθ/","zh":"带宽；（口语）精力和时间","t":"51:16","sec":3076,"quote":"amount of bandwidth that you have in HPM","ex":"I don't have the bandwidth to take on another project.","exZh":"我没精力再接新项目了。"},{"en":"thorough","ipa":"/ˈθɜːroʊ/","zh":"彻底的，细致的","t":"51:52","sec":3112,"quote":"really really thorough job and they benchmarked all","ex":"They did a really thorough audit.","exZh":"他们做了非常细致的审核。"},{"en":"benchmark","ipa":"/ˈbentʃmɑːrk/","zh":"基准测试；对标","t":"51:52","sec":3112,"quote":"and they benchmarked all of the GPUs that","ex":"We benchmarked our costs against three competitors.","exZh":"我们把成本和三家对手做了对标。"},{"en":"capex","ipa":"/ˈkæpeks/","zh":"资本开支","t":"53:35","sec":3215,"quote":"the CSP capex. People are asking me about","ex":"This year's capex goes mostly to automation.","exZh":"今年资本开支主要投向自动化。"},{"en":"CSP","ipa":"","zh":"云服务商（Cloud Service Provider）","t":"53:46","sec":3226,"quote":"top six CSPs and this one, this one","ex":"The big CSPs are our largest customers.","exZh":"大型云服务商是我们最大的客户。"},{"en":"ASIC","ipa":"/ˈeɪsɪk/","zh":"专用集成电路（只干一类活的定制芯片）","t":"56:02","sec":3362,"quote":"AI. And ASIC might be able to do","ex":"An ASIC is fast at one job but can't do others.","exZh":"ASIC 干一件事很快，但干不了别的。"},{"en":"visibility","ipa":"/ˌvɪzəˈbɪləti/","zh":"能见度；（对订单、需求的）可预见性","t":"56:59","sec":3419,"quote":"now have visibility. I think we're probably the","ex":"We have visibility into orders through next June.","exZh":"我们能看清到明年六月的订单。"},{"en":"cumulative","ipa":"/ˈkjuːmjəleɪtɪv/","zh":"累计的","t":"57:08","sec":3428,"quote":"dollars of cumulative Blackwell and early ramps of","ex":"Cumulative output has passed one million units.","exZh":"累计产量已超过一百万台。"},{"en":"ramp","ipa":"/ræmp/","zh":"（产量）爬坡","t":"57:08","sec":3428,"quote":"and early ramps of Reubin through 2026. And","ex":"The ramp of the new line is ahead of schedule.","exZh":"新线的产能爬坡比计划快。"},{"en":"assemble","ipa":"/əˈsembl/","zh":"装配；召集","t":"59:04","sec":3544,"quote":"will be assembled in parallel. HBM memory dies","ex":"Workers assemble the trays by hand.","exZh":"工人手工装配托盘。"},{"en":"substrate","ipa":"/ˈsʌbstreɪt/","zh":"基板，衬底","t":"59:32","sec":3572,"quote":"wafer on substrate process attaches 32 Blackwell dyes","ex":"The chip sits on a ceramic substrate.","exZh":"芯片装在陶瓷基板上。"},{"en":"interposer","ipa":"/ˈɪntərpoʊzər/","zh":"中介层（连接多颗芯片的底板）","t":"59:41","sec":3581,"quote":"custom silicon interposer wafer. Metal interconnect traces are","ex":"The interposer links the GPU dies and memory stacks.","exZh":"中介层把 GPU 裸片和内存堆叠连起来。"},{"en":"etch","ipa":"/etʃ/","zh":"蚀刻","t":"59:47","sec":3587,"quote":"traces are etched directly into it, connecting Blackwell","ex":"The circuit is etched into the silicon.","exZh":"电路被蚀刻在硅片上。"},{"en":"cure","ipa":"/kjʊr/","zh":"（胶、树脂）固化","t":"59:59","sec":3599,"quote":"molded, and cured, creating the GB300 Blackwell Ultra","ex":"The adhesive must be fully cured before testing.","exZh":"胶水必须完全固化后才能测试。"},{"en":"superchip","ipa":"/ˈsuːpərtʃɪp/","zh":"超级芯片（把 CPU 和 GPU 封装在一起）","t":"60:02","sec":3602,"quote":"Blackwell Ultra Super Chip. In Texas, robots will","ex":"The superchip pairs a CPU with two GPUs.","exZh":"超级芯片把一颗 CPU 配两颗 GPU。"},{"en":"reindustrialization","ipa":"/ˌriːɪnˌdʌstriəlaɪˈzeɪʃn/","zh":"再工业化","t":"61:55","sec":3715,"quote":"making and reindustrialization, reignited by the age of","ex":"Reindustrialization needs both capital and skilled workers.","exZh":"再工业化既要资金也要熟练工人。"},{"en":"generational","ipa":"/ˌdʒenəˈreɪʃənl/","zh":"一代又一代的（generationally 每一代）","t":"63:00","sec":3780,"quote":"us 10x generationally. It's utterly incredible. Now, the","ex":"The new model is a generational leap in efficiency.","exZh":"新机型在效率上是跨代的飞跃。"},{"en":"utterly","ipa":"/ˈʌtərli/","zh":"完全地，彻底地","t":"63:03","sec":3783,"quote":"generationally. It's utterly incredible. Now, the part that's","ex":"The result was utterly unexpected.","exZh":"结果完全出乎意料。"},{"en":"cableless","ipa":"/ˈkeɪblləs/","zh":"无线缆的","t":"64:28","sec":3868,"quote":"this. Completely cableless. completely cableless. And this is","ex":"The new design is cableless, so assembly is faster.","exZh":"新设计没有线缆，装配更快。"},{"en":"petaflops","ipa":"/ˈpetəflɑːps/","zh":"千万亿次浮点运算每秒（算力单位）","t":"65:09","sec":3909,"quote":"is 100 pedaflops. I know this doesn't mean","ex":"Petaflops measure how many calculations per second.","exZh":"petaflops 衡量每秒能算多少次。"},{"en":"liquid-cooled","ipa":"/ˌlɪkwɪd ˈkuːld/","zh":"液冷的","t":"66:58","sec":4018,"quote":"cableless, 100% liquid cooled. And then this new processor,","ex":"Liquid-cooled racks need less space for air flow.","exZh":"液冷机柜不需要那么多风道空间。"},{"en":"retrieve","ipa":"/rɪˈtriːv/","zh":"检索，取回","t":"67:36","sec":4056,"quote":"refresh and retrieve all of the previous conversations.","ex":"Staff can retrieve any record in seconds.","exZh":"员工几秒内就能调出任何记录。"},{"en":"simultaneously","ipa":"/ˌsaɪmlˈteɪniəsli/","zh":"同时地","t":"68:14","sec":4094,"quote":"that data simultaneously to all of the GPUs.","ex":"We launched in three markets simultaneously.","exZh":"我们同时在三个市场上市。"},{"en":"photonics","ipa":"/foʊˈtɑːnɪks/","zh":"光子学（用光传输信号）","t":"68:56","sec":4136,"quote":"uses silicon photonics and is completely co-acked options.","ex":"Silicon photonics sends data as light instead of electricity.","exZh":"硅光技术用光而不是电来传数据。"},{"en":"gigawatt","ipa":"/ˈɡɪɡəwɑːt/","zh":"吉瓦（十亿瓦，电力单位）","t":"69:42","sec":4182,"quote":"rack. A gigawatt data center would have you","ex":"A gigawatt plant powers a mid-sized city.","exZh":"一个吉瓦的电站能供一座中等城市用电。"},{"en":"blueprint","ipa":"/ˈbluːprɪnt/","zh":"蓝图；标准方案","t":"71:16","sec":4276,"quote":"is a blueprint for building and operating","ex":"We need a blueprint for rolling this out to all sites.","exZh":"我们需要一份推广到所有工厂的蓝图。"},{"en":"thermal","ipa":"/ˈθɜːrml/","zh":"热的；散热方面","t":"71:59","sec":4319,"quote":"Then simulate thermals and electricals with CUDA","ex":"Thermal control is the hardest part of the design.","exZh":"热管理是设计里最难的部分。"},{"en":"prefabricated","ipa":"/ˌpriːˈfæbrɪkeɪtɪd/","zh":"预制的","t":"72:16","sec":4336,"quote":"Vertive deliver pre-fabricated modules factory-built, tested, and ready","ex":"We use prefabricated modules to shorten construction.","exZh":"我们用预制模块缩短施工。"},{"en":"revenue","ipa":"/ˈrevənuː/","zh":"收入，营收","t":"72:26","sec":4346,"quote":"time to revenues. When the physical AI","ex":"Revenue grew 15% year on year.","exZh":"营收同比增长 15%。"},{"en":"strain","ipa":"/streɪn/","zh":"压力，负担","t":"72:46","sec":4366,"quote":"consumption and reduce strain on both the AI factory","ex":"Peak season puts strain on our logistics.","exZh":"旺季给物流带来压力。"},{"en":"distillation","ipa":"/ˌdɪstɪˈleɪʃn/","zh":"蒸馏（把大模型的能力教给小模型）","t":"74:57","sec":4497,"quote":"because of distillation. So all these different capabilities","ex":"Distillation lets a small model copy a big one's skill.","exZh":"蒸馏能让小模型学到大模型的本领。"},{"en":"flywheel","ipa":"/ˈflaɪwiːl/","zh":"飞轮（良性循环）","t":"75:22","sec":4522,"quote":"its own flywheels. All of that capability, that","ex":"Low cost brings volume, which lowers cost: a flywheel.","exZh":"成本低带来销量，销量又降成本，就是飞轮。"},{"en":"embed","ipa":"/ɪmˈbed/","zh":"嵌入，植入","t":"75:28","sec":4528,"quote":"ability to embed into a model. Open source","ex":"We embed quality checks into every station.","exZh":"我们把质检嵌入每个工位。"},{"en":"proprietary","ipa":"/prəˈpraɪəteri/","zh":"专有的，闭源的","t":"75:47","sec":4547,"quote":"have amazing proprietary models. We have amazing proprietary","ex":"That is a proprietary process; we can't share the details.","exZh":"那是专有工艺，细节不能透露。"},{"en":"critical","ipa":"/ˌkɑːntrɪˈbjuːʃn/","zh":"贡献","t":"76:03","sec":4563,"quote":"in open-source contribution. We have 23 models in","ex":"Open-source contribution means sharing code and models.","exZh":"开源贡献指共享代码和模型。"},{"en":"leaderboard","ipa":"/ˈliːdərbɔːrd/","zh":"排行榜","t":"76:06","sec":4566,"quote":"models in leaderboards. We have all these different","ex":"We're on the leaderboard for on-time delivery.","exZh":"我们在准时交付榜上名列前茅。"},{"en":"delighted","ipa":"/dɪˈlaɪtɪd/","zh":"非常高兴","t":"76:53","sec":4613,"quote":"I'm delighted that AI startups build on","ex":"I'm delighted to announce our new customer.","exZh":"我很高兴宣布我们的新客户。"},{"en":"on-prem","ipa":"/ˌɑːn ˈprem/","zh":"本地部署的（on-premises）","t":"77:06","sec":4626,"quote":"It's available on prem. You could build it yourself.","ex":"Some customers keep data on-prem for security.","exZh":"有些客户出于安全把数据放在本地。"},{"en":"enthusiast","ipa":"/ɪnˈθuːziæst/","zh":"发烧友，爱好者","t":"77:12","sec":4632,"quote":"a an enthusiast gaming PC with multiple GPUs","ex":"He's a car enthusiast and loves our EV project.","exZh":"他是汽车发烧友，很喜欢我们的电动车项目。"},{"en":"workflow","ipa":"/ˈwɜːrkfloʊ/","zh":"工作流程","t":"79:01","sec":4741,"quote":"enterprise workloads workflows SAP 80% of the world's","ex":"We automate approval workflows.","exZh":"我们把审批流程自动化。"},{"en":"commerce","ipa":"/ˈkɑːmɜːrs/","zh":"商业，贸易","t":"79:05","sec":4745,"quote":"the world's commerce Christian Klein and I are","ex":"E-commerce changed how factories ship.","exZh":"电商改变了工厂发货方式。"},{"en":"defender","ipa":"/dɪˈfendər/","zh":"防御者","t":"80:07","sec":4807,"quote":"an incredible defender. I can't imagine a better","ex":"A good defender is faster than the attacker.","exZh":"好的防守方比攻击方更快。"},{"en":"detect","ipa":"/dɪˈtekt/","zh":"检测，发现","t":"80:38","sec":4838,"quote":"away from detecting it. We need speed and","ex":"Early detecting of faults saves downtime.","exZh":"尽早发现故障能减少停机。"},{"en":"ontology","ipa":"/ɑːnˈtɑːlədʒi/","zh":"本体（把数据整理成有含义的知识结构）","t":"80:58","sec":4858,"quote":"today. Palunteer ontology. Anybody from Palunteer here? I","ex":"An ontology maps orders, parts and suppliers into one model.","exZh":"本体把订单、零件和供应商整合成一个模型。"},{"en":"insight","ipa":"/ˈɪnsaɪt/","zh":"洞察","t":"81:14","sec":4874,"quote":"into business insight. We work with Palanteer to","ex":"The data gave us an insight into why returns rose.","exZh":"数据让我们看出退货为什么增加。"},{"en":"unstructured","ipa":"/ʌnˈstrʌktʃərd/","zh":"非结构化的","t":"81:35","sec":4895,"quote":"recorded data, unstructured data and process that data for","ex":"Emails and photos are unstructured data.","exZh":"邮件和照片都是非结构化数据。"},{"en":"causality","ipa":"/kɔːˈzæləti/","zh":"因果关系","t":"83:52","sec":5032,"quote":"of physic, causality, permanence, you know, physical AI.","ex":"Physical AI must understand causality, not just patterns.","exZh":"物理 AI 要懂因果，不只是看规律。"},{"en":"permanence","ipa":"/ˈpɜːrmənəns/","zh":"持久性（object permanence：物体恒存）","t":"83:54","sec":5034,"quote":"physic, causality, permanence, you know, physical AI. We","ex":"Object permanence: a box still exists when hidden.","exZh":"物体恒存：箱子被遮住也仍然存在。"},{"en":"reshore","ipa":"/riːˈʃɔːr/","zh":"制造回流本国","t":"84:28","sec":5068,"quote":"is re-industrializing, reshoring manufacturing across every industry. In","ex":"Some brands are reshoring production to cut risk.","exZh":"一些品牌把生产迁回本国以降低风险。"},{"en":"validate","ipa":"/ˈvælɪdeɪt/","zh":"验证","t":"85:09","sec":5109,"quote":"plumbing, is validated before construction. Seaman's plant","ex":"Every design is validated before construction.","exZh":"每个设计动工前都要验证。"},{"en":"plumbing","ipa":"/ˈplʌmɪŋ/","zh":"管道系统","t":"85:09","sec":5109,"quote":"electrical, plumbing, is validated before construction.","ex":"Electrical and plumbing plans must match.","exZh":"电气和管道图要对得上。"},{"en":"manipulator","ipa":"/məˈnɪpjuleɪtər/","zh":"机械臂，操作臂","t":"85:43","sec":5143,"quote":"area, FANIC manipulators build GB300 tray modules","ex":"Robot manipulators install the parts onto the trays.","exZh":"机械臂把零件装到托盘上。"},{"en":"fleet","ipa":"/fliːt/","zh":"车队；机器人群","t":"86:08","sec":5168,"quote":"as a fleet. In Omniverse, vision AI","ex":"The robot fleet moves trays between stations.","exZh":"机器人车队在工位间运送托盘。"},{"en":"anomaly","ipa":"/əˈnɑːməli/","zh":"异常","t":"86:25","sec":5185,"quote":"engineers of anomalies and safety violations. or even","ex":"The system flags anomalies on the line.","exZh":"系统会标出产线上的异常。"},{"en":"violation","ipa":"/ˌvaɪəˈleɪʃn/","zh":"违规","t":"86:27","sec":5187,"quote":"and safety violations. or even quality issues.","ex":"The cameras flag safety violations.","exZh":"摄像头会标出安全违规。"},{"en":"onboarding","ipa":"/ˈɑːnbɔːrdɪŋ/","zh":"新员工入职培训","t":"86:40","sec":5200,"quote":"easy worker onboarding. The age of US re-industrialization","ex":"AI coaches can speed up worker onboarding.","exZh":"AI 教练能加快新工人上手。"},{"en":"incorporate","ipa":"/ɪnˈkɔːrpəreɪt/","zh":"纳入，融入","t":"87:41","sec":5261,"quote":"is also incorporating digital twins and the way","ex":"We're incorporating digital twins into planning.","exZh":"我们正把数字孪生纳入规划。"},{"en":"surgical","ipa":"/ˈsɜːrdʒɪkl/","zh":"外科手术的","t":"88:50","sec":5330,"quote":"and Johnson surgical robots are even going to","ex":"Surgical robots need extreme precision.","exZh":"手术机器人要求极高精度。"},{"en":"non-invasive","ipa":"/ˌnɑːn ɪnˈveɪsɪv/","zh":"非侵入性的，微创的","t":"88:54","sec":5334,"quote":"completely noninv non-invasive surgery at a precision the","ex":"Non-invasive testing doesn't damage the part.","exZh":"无损检测不会损坏零件。"},{"en":"precision","ipa":"/prɪˈsɪʒn/","zh":"精度","t":"88:56","sec":5336,"quote":"at a precision the world's never seen before","ex":"The machine works with micron precision.","exZh":"这台机器的精度达到微米级。"},{"en":"adorable","ipa":"/əˈdɔːrəbl/","zh":"可爱的","t":"90:31","sec":5431,"quote":"that's not adorable. He's not adorable. We all","ex":"The new mascot robot is adorable.","exZh":"新的吉祥物机器人很可爱。"},{"en":"cocoon","ipa":"/kəˈkuːn/","zh":"茧；包裹","t":"92:21","sec":5541,"quote":"of surround cocoon sensor perception and redundancy necessary","ex":"Cameras form a cocoon of sensing around the car.","exZh":"摄像头在车周围织成一圈感知网。"},{"en":"redundancy","ipa":"/rɪˈdʌndənsi/","zh":"冗余（多一套备份）","t":"92:24","sec":5544,"quote":"perception and redundancy necessary for the highest level","ex":"Safety systems need redundancy; one failure can't stop everything.","exZh":"安全系统要有冗余，单点故障不能让全部停摆。"},{"en":"perception","ipa":"/pərˈsepʃn/","zh":"感知","t":"92:24","sec":5544,"quote":"cocoon sensor perception and redundancy necessary for the","ex":"Perception is how the robot sees the world.","exZh":"感知就是机器人看世界的方式。"},{"en":"chassis","ipa":"/ˈʃæsi/","zh":"底盘","t":"93:01","sec":5581,"quote":"the standard chassis. Basically, the standard chassis has","ex":"One standard chassis, many different bodies.","exZh":"一个标准底盘，配多种车身。"},{"en":"hail","ipa":"/heɪl/","zh":"招手叫（车）","t":"94:35","sec":5675,"quote":"able to hail up one of these cars and","ex":"You can hail a robotaxi from your phone.","exZh":"你可以用手机叫一辆无人出租车。"},{"en":"handwritten","ipa":"/ˈhændrɪtn/","zh":"手写的","t":"95:31","sec":5731,"quote":"from classical handwritten software to artificial intelligence. Two","ex":"Handwritten code vs. learned models.","exZh":"人手写的代码与学出来的模型。"}],"phrases":[{"en":"It's hard not to be …","note":"","zh":"忍不住要…（很难不…）","t":"00:23","sec":23,"quote":"GTC. It's hard not to be sentimental and proud of","ex":"It's hard not to be proud of what the team did.","exZh":"很难不为团队的成绩感到骄傲。"},{"en":"I got to tell you","note":"got to 常读 gotta","zh":"我得跟你说","t":"00:25","sec":25,"quote":"America. I got to tell you that. Was that video","ex":"I got to tell you, the new line surprised me.","exZh":"跟你说，新产线让我很意外。"},{"en":"We have a lot to cover","note":"口头开场套话","zh":"有很多内容要讲","t":"00:35","sec":35,"quote":"We have a lot to cover with you today. Um","ex":"We have a lot to cover in today's meeting.","exZh":"今天的会议要讲的内容很多。"},{"en":"the Super Bowl of …","note":"","zh":"…界的超级碗（最大盛事）","t":"01:10","sec":70,"quote":"is the Super Bowl of AI, people say. And therefore,","ex":"Canton Fair is the Super Bowl of trade shows.","exZh":"广交会是展会界的超级碗。"},{"en":"turn out (the buffest)","note":"turn out = 结果是","zh":"结果是…；最后成了…","t":"01:27","sec":87,"quote":"Somehow I turned out the buffest. What do you","ex":"The pilot turned out better than expected.","exZh":"试点结果比预期好。"},{"en":"for the first time in 60 years","note":"","zh":"60 年来第一次","t":"01:38","sec":98,"quote":"for the first time in 60 years. As you saw","ex":"For the first time in ten years, we hired 50 workers.","exZh":"十年来我们第一次一口气招了 50 个工人。"},{"en":"rarely comes about","note":"come about = 发生，出现","zh":"很少出现","t":"01:44","sec":104,"quote":"computing model rarely comes about. It takes an enormous amount","ex":"A chance like this rarely comes about.","exZh":"这样的机会很少出现。"},{"en":"take an enormous amount of time","note":"","zh":"要花大量时间","t":"01:44","sec":104,"quote":"takes an enormous amount of time and set of conditions.","ex":"Rebuilding trust takes an enormous amount of time.","exZh":"重建信任要花很长时间。"},{"en":"general-purpose","note":"≠ special-purpose","zh":"通用的","t":"01:54","sec":114,"quote":"problems that generalpurpose computers, normal computers could not.","ex":"A general-purpose robot can do many tasks.","exZh":"通用机器人能做很多任务。"},{"en":"general-purpose computing","note":"","zh":"通用计算（只靠 CPU 的传统计算）","t":"01:54","sec":114,"quote":"problems that generalpurpose computers, normal computers could not. We","ex":"General-purpose computing is flexible but slow for AI.","exZh":"通用计算灵活，但跑 AI 很慢。"},{"en":"laws of physics","note":"","zh":"物理定律","t":"02:12","sec":132,"quote":"by the laws of physics and that moment has now","ex":"You can't beat the laws of physics, only work around them.","exZh":"物理定律没法违背，只能绕着走。"},{"en":"accelerated computing","note":"重音在 -cel-","zh":"加速计算（CPU 加 GPU 分工）","t":"02:38","sec":158,"quote":"we call accelerated computing. We invented the GPU. We","ex":"Accelerated computing cut our simulation from days to hours.","exZh":"加速计算把我们的仿真从几天缩到几小时。"},{"en":"take advantage of","note":"","zh":"利用，借助","t":"02:46","sec":166,"quote":"processor that takes advantage of more and more and more","ex":"We take advantage of low season to do maintenance.","exZh":"我们利用淡季做保养。"},{"en":"well beyond","note":"","zh":"远超…","t":"03:00","sec":180,"quote":"of computing well beyond well beyond. And that moment","ex":"Results were well beyond our target.","exZh":"结果远超目标。"},{"en":"inflection point","note":"/ɪnˈflekʃn pɔɪnt/ 重音 FLEC","zh":"拐点，转折点（趋势开始转向的时刻）","t":"03:06","sec":186,"quote":"seen that inflection point. Accelerated computing its moment has","ex":"We reached an inflection point: automation is now cheaper than hiring.","exZh":"我们到了拐点：自动化已经比招人便宜。"},{"en":"one … at a time","note":"","zh":"一次一个","t":"03:44","sec":224,"quote":"did it one domain at a time. This is the","ex":"We rolled it out one plant at a time.","exZh":"我们一次一个工厂地推广。"},{"en":"on top of / sits on top of","note":"","zh":"在…之上；除此之外","t":"03:58","sec":238,"quote":"that sits on top of it, and without dedication to","ex":"On top of price, delivery time matters.","exZh":"除了价格，交期也很重要。"},{"en":"keep it compatible","note":"","zh":"保持兼容","t":"04:03","sec":243,"quote":"keeping it compatible over generations, we're now CUDA 13 coming","ex":"We keep new parts compatible with old equipment.","exZh":"我们让新零件兼容旧设备。"},{"en":"to its fullest","note":"","zh":"充分地，发挥到极致","t":"04:29","sec":269,"quote":"the architecture to its fullest. One application after another. I","ex":"Use the machine to its fullest.","exZh":"把这台机器的能力用满。"},{"en":"one application after another","note":"","zh":"一个接一个的应用","t":"04:31","sec":271,"quote":"its fullest. One application after another. I mean, these this","ex":"He solved one problem after another.","exZh":"他一个接一个地解决问题。"},{"en":"break every record","note":"","zh":"打破所有纪录","t":"05:00","sec":300,"quote":"just about every single record. The traveling salesperson problem, how","ex":"Sales broke every record this quarter.","exZh":"本季度销售打破所有纪录。"},{"en":"supply chain","note":"","zh":"供应链","t":"05:07","sec":307,"quote":"in the supply chain. Warp Python solver for CUDA","ex":"Our supply chain spans three countries.","exZh":"我们的供应链横跨三个国家。"},{"en":"The list goes on.","note":"口头禅","zh":"还有很多，不一一列举。","t":"05:37","sec":337,"quote":"models. The list goes on. Uh, Monai, really, really important,","ex":"We have audits, training, upgrades… the list goes on.","exZh":"审核、培训、升级……不胜枚举。"},{"en":"be sure to …","note":"","zh":"务必要…","t":"05:49","sec":349,"quote":"today, but be sure to see Kimberly's keynote. She's going","ex":"Be sure to check the safety guard.","exZh":"务必检查安全护罩。"},{"en":"pay attention","note":"","zh":"注意（听）","t":"05:57","sec":357,"quote":"processing, Ariel, pay attention. We're going to do something","ex":"Pay attention to this number; it drives the margin.","exZh":"留意这个数字，它决定利润率。"},{"en":"It's hard to imagine …","note":"","zh":"很难想象…","t":"10:14","sec":614,"quote":"took, it's hard to imagine that you could see that","ex":"It's hard to imagine running without ERP.","exZh":"难以想象不用 ERP 怎么运转。"},{"en":"the backbone / lifeblood of …","note":"","zh":"…的支柱／命脉","t":"11:02","sec":662,"quote":"is the backbone, the lifeblood of our economy,","ex":"Small suppliers are the backbone of our supply chain.","exZh":"小供应商是我们供应链的支柱。"},{"en":"build on top of","note":"","zh":"在…基础上构建","t":"11:21","sec":681,"quote":"world can build on top of American technology and standards.","ex":"Let's build on top of what we already have.","exZh":"在现有基础上继续做。"},{"en":"That has to stop.","note":"强语气","zh":"这种情况必须停止。","t":"11:45","sec":705,"quote":"technologies. That has to stop and we have an opportunity","ex":"Late deliveries have to stop.","exZh":"延期交货必须杜绝。"},{"en":"platform shift / transition","note":"","zh":"平台换代","t":"11:51","sec":711,"quote":"this fundamental platform shift. As you know, computer technology","ex":"This is a platform shift for the auto industry.","exZh":"这对汽车业是一次平台换代。"},{"en":"once-in-a-lifetime opportunity","note":"","zh":"千载难逢的机会","t":"12:10","sec":730,"quote":"be the once-ina-lifetime opportunity for us to get","ex":"This is a once-in-a-lifetime opportunity for our region.","exZh":"这对我们地区是千载难逢的机会。"},{"en":"get back into the game","note":"","zh":"重返赛场","t":"12:12","sec":732,"quote":"to get back into the game for us to start","ex":"We want to get back into the game in Europe.","exZh":"我们想重回欧洲市场。"},{"en":"at the center of","note":"","zh":"处于…的中心","t":"12:53","sec":773,"quote":"at the center of the next revolution in 6G. So","ex":"We want to be at the center of the EV supply chain.","exZh":"我们想处在电动车供应链的中心。"},{"en":"in real time","note":"","zh":"实时","t":"15:07","sec":907,"quote":"beam forming in real time in context depending on the","ex":"Dashboards show output in real time.","exZh":"看板实时显示产量。"},{"en":"depending on …","note":"","zh":"取决于…","t":"15:10","sec":910,"quote":"in context depending on the surroundings and the traffic","ex":"Price varies depending on volume.","exZh":"价格视数量而定。"},{"en":"take … into account","note":"","zh":"把…考虑进去","t":"15:15","sec":915,"quote":"could be taken into account so that we could improve","ex":"Take lead time into account when you quote.","exZh":"报价时把交期考虑进去。"},{"en":"the other thing is …","note":"","zh":"另一件事是…","t":"15:34","sec":934,"quote":"necessary. The other thing that we could do AI for","ex":"The other thing is cost, not just speed.","exZh":"另一点是成本，不只是速度。"},{"en":"go right out to the edge","note":"edge = 靠近现场的末端","zh":"直达边缘（现场）","t":"16:26","sec":986,"quote":"to go right out to the edge where data centers","ex":"Computing now goes right out to the edge, next to the machines.","exZh":"算力现在直接部署到机器旁边的边缘。"},{"en":"working side by side","note":"","zh":"并肩工作","t":"19:30","sec":1170,"quote":"computers working side by side. This is the future of","ex":"People and robots work side by side.","exZh":"人和机器人并肩工作。"},{"en":"a shout-out to …","note":"","zh":"点名感谢","t":"24:33","sec":1473,"quote":"have a shout out for Secretary Chris Wright. He","ex":"A shout-out to the night shift for the record output.","exZh":"特别感谢夜班创下产量纪录。"},{"en":"a surge of energy / passion","note":"","zh":"一股干劲","t":"24:38","sec":1478,"quote":"DOE. A surge of energy, a surge of passion to","ex":"The new GM brought a surge of energy to the team.","exZh":"新总经理给团队带来一股干劲。"},{"en":"on the one hand … on the other hand …","note":"","zh":"一方面…另一方面…","t":"24:50","sec":1490,"quote":"platform shifts. On the one hand, we're going to accelerated","ex":"On the one hand it's costly; on the other hand it saves labor.","exZh":"一方面贵，另一方面省人工。"},{"en":"at the forefront of","note":"","zh":"处于…最前沿","t":"25:58","sec":1558,"quote":"at the forefront of science. I want to thank all","ex":"We're at the forefront of automation in our region.","exZh":"我们在本地区自动化方面领先。"},{"en":"rightfully so","note":"","zh":"理所应当","t":"26:14","sec":1574,"quote":"it it's rightfully so. There's no question that Chad","ex":"Customers care about quality, and rightfully so.","exZh":"客户重视质量，理所当然。"},{"en":"Beyond that, …","note":"","zh":"除此之外…","t":"26:49","sec":1609,"quote":"AGI. But beyond that, AI is a lot more. AI","ex":"Beyond that, we also need a backup supplier.","exZh":"除此之外还需要一家备用供应商。"},{"en":"hand coding / hand-written software","note":"","zh":"手写代码（传统软件）","t":"27:06","sec":1626,"quote":"software was hand coding. Hand coding software running on","ex":"Hand-coded rules can't cover every defect type.","exZh":"手写规则覆盖不了所有缺陷类型。"},{"en":"if you will","note":"插入语","zh":"可以说；打个比方","t":"27:20","sec":1640,"quote":"intensive programming, if you will, trained and learned by AI","ex":"It's a digital twin, if you will, of the whole plant.","exZh":"可以说，这是整座工厂的数字孪生。"},{"en":"deserve (enormous) credit","note":"","zh":"应得（很大的）功劳","t":"27:46","sec":1666,"quote":"Trump gets deserves enormous credit, his pro-en energy initiative, his","ex":"The team deserves credit for the on-time launch.","exZh":"准时上线要归功于团队。"},{"en":"put the weight of … behind","note":"","zh":"把…的力量压上去","t":"28:01","sec":1681,"quote":"putting the weight of the nation behind pro- energy growth","ex":"The board put its full weight behind the project.","exZh":"董事会全力支持这个项目。"},{"en":"change the game","note":"","zh":"改变格局","t":"28:03","sec":1683,"quote":"growth completely changed the game. If this didn't happen, we","ex":"Automation changed the game for us.","exZh":"自动化改变了我们的格局。"},{"en":"break down the problem","note":"break down = 拆解","zh":"把问题拆开","t":"35:39","sec":2139,"quote":"go and break down the problem step by step, reason","ex":"First, break down the problem by process.","exZh":"先按工序把问题拆开。"},{"en":"step by step","note":"","zh":"一步一步","t":"35:40","sec":2140,"quote":"the problem step by step, reason about it, and come","ex":"Let me walk you through it step by step.","exZh":"我一步步带你过一遍。"},{"en":"… for short","note":"","zh":"简称…","t":"35:54","sec":2154,"quote":"AI factory for short. It's unlike a data center","ex":"It's called an AI factory, AI factory for short.","exZh":"叫 AI 工厂，简称 AI 工厂。"},{"en":"AI factory","note":"重音在 FAC","zh":"AI 工厂（专门生产 token 的数据中心）","t":"35:54","sec":2154,"quote":"it an AI factory. It's an AI factory for","ex":"An AI factory is judged like any factory: output, cost and quality.","exZh":"AI 工厂和普通工厂一样，看产量、成本和质量。"},{"en":"kick into (turbocharge)","note":"","zh":"突然进入…状态","t":"37:45","sec":2265,"quote":"ago, it kicked into turbocharge. And the reason for","ex":"Demand kicked into high gear in Q3.","exZh":"三季度需求突然加速。"},{"en":"first-principles reasoning","note":"","zh":"第一性原理推理（回到最基本事实）","t":"38:59","sec":2339,"quote":"step, use first principle reasoning. And then after that","ex":"Use first-principles thinking to cut cost.","exZh":"用第一性原理思考来降成本。"},{"en":"on our behalf","note":"","zh":"代表我们","t":"39:50","sec":2390,"quote":"it's thinking on our behalf for every single human. So","ex":"The agent works on our behalf.","exZh":"智能体代表我们办事。"},{"en":"scaling law","note":"","zh":"规模定律（投入越多算力，模型越聪明）","t":"40:24","sec":2424,"quote":"three new scaling laws which is all of it","ex":"Scaling laws say more compute gives better models.","exZh":"规模定律说算力越多模型越好。"},{"en":"in full steam","note":"","zh":"全速运转","t":"40:26","sec":2426,"quote":"in in full steam has put so much pressure","ex":"The new line is running in full steam.","exZh":"新线全速运转。"},{"en":"put pressure on","note":"","zh":"给…施压","t":"40:30","sec":2430,"quote":"steam has put so much pressure on the amount of","ex":"Rising demand puts pressure on our capacity.","exZh":"需求上升给产能带来压力。"},{"en":"turn the corner","note":"","zh":"渡过难关，出现转机","t":"41:47","sec":2507,"quote":"AI industry turned the corner. Meaning that the AI models","ex":"We finally turned the corner on profitability.","exZh":"我们在盈利上终于出现转机。"},{"en":"drive the cost down","note":"","zh":"把成本压下来","t":"43:22","sec":2602,"quote":"way to drive the cost down then this positive feedback","ex":"We must drive the unit cost down.","exZh":"我们必须把单位成本降下来。"},{"en":"virtuous cycle","note":"/ˈvɜːrtʃuəs/ 字幕多写成 virtual","zh":"良性循环","t":"43:30","sec":2610,"quote":"called the virtual cycle essential for almost any industry","ex":"More orders lower our unit cost, which wins more orders: a virtuous cycle.","exZh":"订单多了单位成本降低，又带来更多订单，这是良性循环。"},{"en":"keep this cycle going","note":"","zh":"让这个循环持续","t":"44:48","sec":2688,"quote":"that we keep this virtual cycle going by driving its","ex":"We must keep this virtuous cycle going.","exZh":"要让这个良性循环持续下去。"},{"en":"extreme co-design","note":"co-DESIGN，字幕多写成 code design","zh":"极致协同设计（芯片、系统、软件一起设计）","t":"45:40","sec":2740,"quote":"call it extreme code design. Nvidia is the only company","ex":"Extreme co-design between product and process shortened our launch.","exZh":"产品和工艺的极致协同缩短了我们的上市时间。"},{"en":"start from a blank sheet of paper","note":"","zh":"从零开始，白纸起步","t":"45:44","sec":2744,"quote":"from a blank sheet of paper and can think about","ex":"We designed the new plant from a blank sheet of paper.","exZh":"新厂是从零开始设计的。"},{"en":"from the ground up","note":"","zh":"从头做起","t":"46:10","sec":2770,"quote":"from the ground up. And then because AI is","ex":"We rebuilt the process from the ground up.","exZh":"我们从头重建了流程。"},{"en":"scale up / scale out / scale across","note":"","zh":"纵向扩容／横向扩展／跨站点扩展","t":"46:14","sec":2774,"quote":"problem, we scale it up. We created a whole computer,","ex":"First scale up each machine, then scale out to more lines.","exZh":"先提升单机能力，再横向增加产线。"},{"en":"quite frankly","note":"","zh":"坦率地说","t":"47:33","sec":2853,"quote":"made and quite frankly made in modern times. Since","ex":"Quite frankly, we were not ready.","exZh":"坦率说我们当时没准备好。"},{"en":"meet me halfway","note":"","zh":"迎合我，折中","t":"48:02","sec":2882,"quote":"me like halfway. All right. So, this is","ex":"Let's meet halfway on price.","exZh":"价格上我们各让一步。"},{"en":"token generation","note":"","zh":"token 生成（AI 工厂的产出）","t":"53:05","sec":3185,"quote":"hand, its token generation capability is so great that","ex":"Cost per token generation is our key metric.","exZh":"每个 token 的生成成本是我们的关键指标。"},{"en":"total cost of ownership (TCO)","note":"","zh":"总拥有成本（购买加使用的全部成本）","t":"53:13","sec":3193,"quote":"by the total cost of ownership of Grace Blackwell is","ex":"We choose suppliers by total cost of ownership, not unit price.","exZh":"我们按总拥有成本选供应商，不只看单价。"},{"en":"irrespective of","note":"","zh":"不论，不管","t":"55:10","sec":3310,"quote":"so underneath irrespective of AI, the world is","ex":"We ship on time, irrespective of weather.","exZh":"不论天气如何，我们都按时发货。"},{"en":"lean into","note":"","zh":"主动倾向，押注","t":"56:12","sec":3372,"quote":"to just lean into Nvidia's architecture. We have","ex":"Let's lean into automation this year.","exZh":"今年我们加大自动化投入。"},{"en":"on the books","note":"","zh":"已入账的（订单）","t":"57:21","sec":3441,"quote":"business is on the books. Half a trillion dollars worth","ex":"We have $2M of orders on the books.","exZh":"我们手上已有 200 万美元订单。"},{"en":"That tells you something.","note":"","zh":"这说明问题。","t":"57:55","sec":3475,"quote":"kind of tells you something. This is Hopper's entire life.","ex":"The return rate tells you something about quality.","exZh":"退货率能说明质量问题。"},{"en":"around the clock","note":"","zh":"全天候","t":"60:08","sec":3608,"quote":"work around the clock to pick and place over","ex":"The plant runs around the clock.","exZh":"工厂 24 小时运转。"},{"en":"pick and place","note":"","zh":"拾取放置（机器人动作）","t":"60:08","sec":3608,"quote":"clock to pick and place over 10,000 components onto the","ex":"A pick-and-place robot loads the parts.","exZh":"取放机器人负责上料。"},{"en":"insanely hard","note":"","zh":"难到离谱","t":"64:20","sec":3860,"quote":"It was insanely hard. It was insanely hard to","ex":"It was insanely hard to launch in three weeks.","exZh":"三周内上线，难度离谱。"},{"en":"gum up","note":"","zh":"卡住，堵塞","t":"68:31","sec":4111,"quote":"and not gum up the network. Gum up the","ex":"Poor scheduling gums up the whole line.","exZh":"排程不好会把整条线卡住。"},{"en":"industrial revolution","note":"","zh":"工业革命","t":"70:57","sec":4257,"quote":"The next industrial revolution is here and with it","ex":"He called AI the next industrial revolution.","exZh":"他称 AI 是下一次工业革命。"},{"en":"digital twin","note":"","zh":"数字孪生（现实工厂的虚拟副本）","t":"71:36","sec":4296,"quote":"the Omniverse digital twin. Jacob's engineering optimizes compute density","ex":"We test layout changes in the digital twin before moving machines.","exZh":"我们先在数字孪生里试布局变化，再动真机器。"},{"en":"physical AI","note":"","zh":"物理 AI（能理解和操作现实世界的 AI）","t":"72:30","sec":4350,"quote":"When the physical AI factory comes online, the","ex":"Physical AI will change how factories handle materials.","exZh":"物理 AI 会改变工厂的物料搬运方式。"},{"en":"bring up (infrastructure)","note":"","zh":"（把系统）搭起来并投入运行","t":"73:29","sec":4409,"quote":"build and bring up AI infrastructure faster than ever.","ex":"It took two weeks to bring up the new line.","exZh":"新线从搭建到运行花了两周。"},{"en":"long before … exists","note":"","zh":"在…出现很久以前","t":"73:44","sec":4424,"quote":"digital long long before Vera Rubin exists as a","ex":"We planned the layout long before the building existed.","exZh":"厂房还没盖好时我们就规划了布局。"},{"en":"it just works","note":"","zh":"直接就能用","t":"77:17","sec":4637,"quote":"and it it just works. We have the benefit of","ex":"Plug it in and it just works.","exZh":"插上就能用。"},{"en":"wherever you go","note":"","zh":"无论你去哪","t":"78:32","sec":4712,"quote":"a result, wherever you go, whichever cloud you use, it","ex":"Wherever you go, our brand is the same.","exZh":"无论你去哪，我们的品牌一致。"},{"en":"one of these days","note":"","zh":"改天，总有一天","t":"79:24","sec":4764,"quote":"AI agents one of these days I would love to","ex":"One of these days I'd like to visit your plant.","exZh":"哪天我想去你们工厂看看。"},{"en":"at the speed of light","note":"","zh":"光速般","t":"80:21","sec":4821,"quote":"cyber security speed of light to create a system that","ex":"We want data at the speed of light.","exZh":"我们想让数据光速般流动。"},{"en":"moments away from","note":"","zh":"离…只有片刻","t":"80:36","sec":4836,"quote":"you are moments away from detecting it. We need","ex":"We're moments away from a decision.","exZh":"我们马上就要做决定了。"},{"en":"turn X into Y","note":"","zh":"把 X 变成 Y","t":"81:14","sec":4874,"quote":"and they turn it into business insight. We work with","ex":"Turn raw data into business insight.","exZh":"把原始数据变成商业洞察。"},{"en":"be born digital","note":"","zh":"天生数字化","t":"84:51","sec":5091,"quote":"factory is born digital in Omniverse. Foxcon engineers","ex":"The new plant is born digital.","exZh":"新工厂一开始就是数字化的。"},{"en":"at a precision the world has never seen","note":"","zh":"前所未有的精度","t":"88:56","sec":5336,"quote":"the world's never seen before and of course the","ex":"We aim for quality the market has never seen.","exZh":"我们要做市场前所未见的品质。"},{"en":"not X, but Y（强调句式）","note":"","zh":"不是 X，而是 Y","t":"90:41","sec":5441,"quote":"that is not animation. It's not a movie. It's","ex":"It's not a pilot, it's a full rollout.","exZh":"这不是试点，而是全面推广。"},{"en":"is about to get here","note":"","zh":"即将到来","t":"94:00","sec":5640,"quote":"point is about to get here. And in the future,","ex":"The peak season is about to get here.","exZh":"旺季快到了。"},{"en":"as … would suggest","note":"","zh":"正如…所预示的","t":"95:22","sec":5722,"quote":"virtual cycle would suggest. The second inflection point is","ex":"Demand is growing, as the order book would suggest.","exZh":"需求在增长，订单簿也显示了这点。"},{"en":"thank you for allowing me to …","note":"","zh":"感谢你们让我…","t":"96:35","sec":5795,"quote":"thank you for allowing me to bring Thank","ex":"Thank you for allowing us to visit your plant.","exZh":"谢谢你们让我们参观工厂。"},{"en":"make X great again","note":"","zh":"让 X 再次伟大（特朗普竞选口号，结尾处出现）","t":"96:57","sec":5817,"quote":"making America great again. Thank you. We start with","ex":"政治口号，听懂即可，职场不建议套用。","exZh":"这是政治口号，了解即可。"}],"names":[{"name":"Nvidia（英伟达）","desc":"GPU 和 AI 算力龙头；这场演讲的主办方。2025-10-29 市值首次突破 5 万亿美元。","t":"00:01","sec":1},{"name":"Jensen Huang（黄仁勋）","desc":"英伟达创始人兼 CEO，本场主讲人。字幕写成 Wong，其实姓 Huang，读 /hwɑːŋ/。","t":"00:03","sec":3},{"name":"Washington, D.C.","desc":"美国首都。把 GTC 搬到这里，是要对政府和政策圈讲美国制造、能源、6G 和科研。","t":"00:13","sec":13},{"name":"GTC","desc":"GPU Technology Conference，英伟达每年的开发者大会，通常在美国加州圣何塞开；这次首次搬到华盛顿。","t":"00:17","sec":17},{"name":"Super Bowl","desc":"美国橄榄球年度总决赛，全美最大体育盛事；他用来比喻 GTC 是 AI 界最大盛会。","t":"01:10","sec":70},{"name":"CUDA","desc":"英伟达 2006–2007 年推出的 GPU 编程平台，是公司最深的护城河；他叫它 the treasure of our company。","t":"02:43","sec":163},{"name":"cuLitho","desc":"计算光刻库，帮芯片厂算光刻掩膜图案；台积电、三星、ASML 都在用。","t":"04:42","sec":282},{"name":"TSMC（台积电）","desc":"全球最大的芯片代工厂，英伟达的芯片主要由它制造；在美国亚利桑那州也有厂。","t":"04:42","sec":282},{"name":"Samsung（三星）","desc":"韩国电子和芯片巨头，在这里是 cuLitho 的用户。","t":"04:45","sec":285},{"name":"ASML","desc":"荷兰光刻机公司，全球唯一能造先进 EUV 光刻机的厂商。","t":"04:45","sec":285},{"name":"cuOpt","desc":"数值优化库，他提到它刷新了旅行商问题等纪录；字幕写作 Co-op。","t":"04:57","sec":297},{"name":"Warp","desc":"英伟达的 Python 仿真框架；字幕写作 Warp Python solver。","t":"05:08","sec":308},{"name":"cuDF","desc":"在 GPU 上加速数据表（DataFrame）处理的库，对标 pandas 和 SQL；字幕写作 QDF。","t":"05:13","sec":313},{"name":"cuDNN","desc":"GPU 深度神经网络加速库，他说它是「启动了 AI 的库」；字幕写作 coupnn。","t":"05:25","sec":325},{"name":"Mega","desc":"Omniverse 里用于「用了 AI 的工厂」的蓝图，和 DSX（AI 工厂本身）区分开。","t":"05:32","sec":332},{"name":"MONAI","desc":"开源的医疗影像 AI 框架，最初由英伟达和伦敦国王学院等发起。","t":"05:40","sec":340},{"name":"Kimberly Powell","desc":"英伟达医疗健康业务负责人，她当天另有主题演讲。","t":"05:51","sec":351},{"name":"CUDA-X","desc":"建在 CUDA 之上的 350 多个行业加速库的总称，如 cuLitho、cuOpt、cuDF 等。","t":"06:27","sec":387},{"name":"Virtua Fighter（虚拟战士）","desc":"世嘉 1993 年的 3D 格斗游戏；他说英伟达跑的第一个应用就是它的画面。","t":"10:16","sec":616},{"name":"Nokia（诺基亚）","desc":"芬兰通信设备商，全球主要基站厂商之一；宣布和英伟达合作做 6G/AI 基站，并据报道获英伟达 10 亿美元投资（待核）。","t":"12:25","sec":745},{"name":"NVIDIA Arc（ARC）","desc":"Aerial Radio Network Computer，英伟达的新产品线：用 Grace CPU + Blackwell GPU + ConnectX 网卡做可编程的 AI 基站。","t":"13:03","sec":783},{"name":"Aerial","desc":"英伟达的无线通信软件库（CUDA-X 之一），跑在 GPU 上做 5G/6G 基站。","t":"13:07","sec":787},{"name":"Airscale","desc":"诺基亚现有的基站产品线；Arc 兼容它，所以可以升级已有基站。","t":"14:32","sec":872},{"name":"AWS / Google Cloud / Microsoft Azure / Oracle Cloud","desc":"四大云；他分别感谢 AWS 的 Matt Garman、谷歌云的 Thomas Kurian、微软的 Satya Nadella、甲骨文的 Clay Magouyrk（字幕 Clay，待核）。","t":"15:52","sec":952},{"name":"Richard Feynman（费曼）","desc":"美国物理学家、诺贝尔奖得主；1981 年提出用量子计算机直接模拟自然。","t":"17:17","sec":1037},{"name":"QPU","desc":"Quantum Processing Unit，量子处理器。","t":"19:24","sec":1164},{"name":"NVQLink（字幕误写 MVQLink）","desc":"英伟达发布的互连架构，把量子处理器直接连到 GPU 超算上做纠错和控制。","t":"20:52","sec":1252},{"name":"CUDA-Q","desc":"英伟达开放的量子-GPU 混合计算平台；字幕写作 CUDAQ。","t":"21:04","sec":1264},{"name":"DOE（美国能源部）","desc":"Department of Energy，管国家实验室和核能、超算；当天宣布和英伟达建 7 台新 AI 超算。","t":"23:45","sec":1425},{"name":"DOE national labs","desc":"能源部下属国家实验室。他点名：Berkeley（劳伦斯伯克利）、Brookhaven、Fermilab、Los Alamos（洛斯阿拉莫斯）、Oak Ridge、Pacific Northwest 等；Lincoln Lab 属 MIT（待核）；字幕的 San Diego 应是 Sandia（桑迪亚，推测，待核）。","t":"23:48","sec":1428},{"name":"Chris Wright（克里斯·赖特）","desc":"现任美国能源部长，演讲里被点名感谢。","t":"24:35","sec":1475},{"name":"ChatGPT / OpenAI","desc":"OpenAI 的聊天机器人和公司；他说 2016 年亲手把第一台 DGX 送到旧金山一家初创公司，那就是 OpenAI。","t":"26:17","sec":1577},{"name":"AGI","desc":"Artificial General Intelligence，通用人工智能，指能像人一样处理各种任务的 AI。","t":"26:41","sec":1601},{"name":"Transformer","desc":"2017 年提出的神经网络架构，现代大模型几乎都以它为基础。","t":"30:11","sec":1811},{"name":"Perplexity","desc":"AI 搜索公司；他说它用网页浏览器替人订假期、购物（字幕里的 Irvin 应是其 CEO Aravind，待核）。","t":"32:09","sec":1929},{"name":"Cursor","desc":"AI 写代码的编辑器（Anysphere 公司），英伟达所有软件工程师都在用。","t":"32:19","sec":1939},{"name":"VS Code","desc":"微软的免费代码编辑器；Cursor 基于它。","t":"32:37","sec":1957},{"name":"ElevenLabs / Synthesia / Abridge / OpenEvidence","desc":"他列举的、用户愿意付费的 AI 公司：语音合成、AI 视频、医疗病历、医学问答。字幕写作 11 Labs、Syntheasia、A Bridge。","t":"42:21","sec":2541},{"name":"Claude","desc":"Anthropic 公司的 AI 助手，与 ChatGPT 同类。","t":"42:32","sec":2552},{"name":"Spectrum-X Ethernet","desc":"英伟达专为 AI 设计的以太网技术，用来横向连接很多机柜。","t":"46:29","sec":2789},{"name":"Spectrum-XGS","desc":"把多个数据中心连成一个的「跨数据中心」网络技术（scale-across）。","t":"47:01","sec":2821},{"name":"IBM System/360","desc":"IBM 1964 年推出的大型机系列，被视为现代计算机架构的奠基产品。","t":"47:36","sec":2856},{"name":"NVLink / NVLink 72","desc":"英伟达把多颗 GPU 高速连成一体的互连技术；NVL72 即一整柜 72 颗 GPU。字幕误写 Envy Link / MVLink。","t":"48:13","sec":2893},{"name":"SemiAnalysis","desc":"半导体行业研究机构，他引用它的 GPU 推理基准测试来证明 Blackwell 单位 token 成本最低。","t":"51:50","sec":3110},{"name":"Hopper（H100 / H200）","desc":"上一代 GPU 架构；H200 是 Hopper 的升级版。","t":"52:10","sec":3130},{"name":"Grace Blackwell（GB200 / GB300）","desc":"英伟达当前一代 AI 芯片平台：Grace CPU 配 Blackwell GPU；GB300 是 Blackwell Ultra 版本。","t":"52:14","sec":3134},{"name":"CSP（云服务商）","desc":"Cloud Service Provider，如亚马逊 AWS、微软 Azure、谷歌云、甲骨文云等。","t":"53:46","sec":3226},{"name":"CoreWeave","desc":"专为 AI 做 GPU 云的新兴云公司，在 CSP 资本开支列表里。","t":"53:48","sec":3228},{"name":"Meta / Oracle","desc":"Facebook 母公司；甲骨文，传统数据库和云厂商。二者和亚马逊、谷歌、微软、CoreWeave 并列为六大 CSP。","t":"53:50","sec":3230},{"name":"Apache Spark","desc":"大数据处理引擎，和 SQL 一起被提到，说明加速计算不只用于 AI。","t":"54:54","sec":3294},{"name":"XGBoost","desc":"经典机器学习算法库，在 GPU 上也能加速。","t":"55:32","sec":3332},{"name":"Vera Rubin（字幕写 Reuben）","desc":"英伟达下一代平台：Vera CPU + Rubin GPU，预计 2026 年量产；以天文学家薇拉·鲁宾命名。","t":"58:19","sec":3499},{"name":"DGX-1","desc":"2016 年英伟达的首台 AI 超算；他亲手交付给 OpenAI。","t":"65:15","sec":3915},{"name":"Rubin CPX（context processor）","desc":"专门处理长上下文的新处理器，用于一次读很多文档、视频。","t":"66:13","sec":3973},{"name":"ConnectX-9 / BlueField-4","desc":"ConnectX 是高速网卡（SuperNIC）；BlueField 是 DPU（数据处理器），负责网络、存储和安全卸载。","t":"66:32","sec":3992},{"name":"InfiniBand / Quantum switch","desc":"高性能计算常用的网络标准，英伟达的 Quantum 交换机支持它。","t":"68:41","sec":4121},{"name":"Omniverse","desc":"英伟达的 3D 仿真与数字孪生平台。","t":"71:16","sec":4276},{"name":"Omniverse DSX","desc":"建造和运营 AI 工厂的蓝图；DSX 就是「生产 AI 的工厂」那一类。","t":"71:16","sec":4276},{"name":"Jacobs / Bechtel / Vertiv","desc":"工程建设公司 Jacobs（字幕 Jacob's）、Bechtel（Bectal）和数据中心电力冷却设备商 Vertiv（Vertive），参与 AI 工厂设计和预制模块。","t":"71:36","sec":4296},{"name":"OpenUSD","desc":"通用场景描述格式，用于让不同软件的 3D 资产互通；字幕写 open USD。","t":"71:46","sec":4306},{"name":"Siemens / Schneider Electric / GE Vernova","desc":"西门子（工业软件与自动化）、施耐德电气（电气设备）、GE Vernova（电力设备）；他还点名感谢西门子 CEO Roland Busch 和施耐德 CEO Olivier Blum。","t":"71:49","sec":4309},{"name":"PTC / Cadence / Synopsys","desc":"PTC（产品生命周期软件）、Cadence 和 Synopsys（芯片设计软件）；Synopsys 字幕写作 Synopsis。","t":"71:55","sec":4315},{"name":"Phaidra / Emerald AI","desc":"做数据中心冷却和电力优化 AI 的公司（字幕写 FIDRA，推测为 Phaidra，待核）。","t":"72:41","sec":4361},{"name":"Nscale / Nebius / Lambda / Crusoe","desc":"新兴 GPU 云公司；字幕里的 Llama 应是 Lambda。","t":"77:38","sec":4658},{"name":"ServiceNow / SAP","desc":"企业流程软件公司；他称 ServiceNow 管着全球约 85% 的企业工作流，SAP 约 80% 的商业流程（待核）。","t":"78:48","sec":4728},{"name":"CrowdStrike","desc":"美国网络安全公司，CEO George Kurtz；和英伟达合作做 AI 安全智能体。","t":"80:12","sec":4812},{"name":"Palantir","desc":"美国数据分析公司，政府和企业客户多，CEO Alex Karp；核心产品是 Ontology。","t":"80:58","sec":4858},{"name":"Jetson Thor","desc":"英伟达的机器人计算机（第三台计算机），放在机器人身上实时运行。","t":"83:37","sec":5017},{"name":"Foxconn（富士康）","desc":"全球最大电子代工厂；在美国休斯敦建机器人工厂造英伟达 AI 服务器。CEO Young Liu 到场。","t":"84:30","sec":5070},{"name":"Isaac Sim / Cosmos / Metropolis","desc":"英伟达的机器人仿真平台、世界基础模型和视觉 AI 智能体框架。","t":"85:32","sec":5132},{"name":"Caterpillar（卡特彼勒）","desc":"美国工程机械巨头，百年老厂，也在用数字孪生做制造；他点名 CEO Joe Creed。","t":"87:35","sec":5255},{"name":"Figure AI","desc":"做人形机器人的美国创业公司，创始人 Brett Adcock；他说估值近 400 亿美元。","t":"87:50","sec":5270},{"name":"Agility Robotics","desc":"美国人形机器人公司，做仓库自动化；CEO Peggy Johnson。","t":"88:33","sec":5313},{"name":"Johnson & Johnson","desc":"强生；在用机器人和仿真训练手术机器人。","t":"88:38","sec":5318},{"name":"Disney / Newton / Blue","desc":"迪士尼研究院和英伟达合作，用 Newton 物理仿真平台训练小机器人 Blue。","t":"89:20","sec":5360},{"name":"NVIDIA DRIVE Hyperion","desc":"英伟达的自动驾驶汽车标准平台，含传感器和计算机，让车企造 robotaxi-ready 的车。","t":"91:50","sec":5510},{"name":"Lucid / Mercedes-Benz / Stellantis","desc":"采用 Hyperion 的车企：美国电动车公司 Lucid、奔驰（CEO Ola Källenius，字幕乱写）、Stellantis（字幕 Stalantis）。","t":"92:32","sec":5552},{"name":"Wayve / Waabi / Aurora / Momenta / Nuro / WeRide","desc":"他一口气点名的自动驾驶公司，借此说明有了标准底盘，各家都能把自己的自动驾驶系统装上去；字幕里的 wave、wabby、we ride 对应 Wayve、Waabi、WeRide（推测，待核）。","t":"92:48","sec":5568},{"name":"Uber","desc":"美国打车平台，宣布与英伟达合作建全球 robotaxi 网络；CEO Dara Khosrowshahi。","t":"94:19","sec":5659},{"name":"Megatron-Core","desc":"英伟达的大模型训练框架，用于在大量 GPU 上训练超大语言模型。","t":"96:23","sec":5783}],"background":[{"title":"CPU 和 GPU 有什么区别","body":"CPU 像几位全能老师傅：什么活都会，但一次只做一两件。GPU 像成千上万名流水线工人：每人只会简单动作，但可以同时开工。AI、图形、仿真这类活可以拆成海量相同的小计算，正好适合 GPU。黄仁勋说的「CPU 手写软件按顺序执行，GPU 并行执行」就是这个意思。","group":"计算基础","t":"02:54","sec":174},{"title":"加速计算 ≠ 换块芯片","body":"「加速计算」是让 GPU 和 CPU 分工：串行的交给 CPU，能并行的交给 GPU。他强调直接把老软件放上 GPU，反而更慢，必须重写算法和库。就像新买一台高速机床，工装、程序、工艺都要重做，不能把旧夹具直接搬上去。所以英伟达花了约 30 年、一个行业接一个行业地做库。","group":"计算基础","t":"02:38","sec":158},{"title":"摩尔定律与 Dennard 缩放","body":"摩尔定律是说芯片上的晶体管数量大约每两年翻一倍，由英特尔联合创始人戈登·摩尔在 1965 年提出。Dennard 缩放是说晶体管变小后，单位面积的功耗基本不变，所以可以越做越快。他说后者大约十年前就失效了：晶体管还在变多，但每个晶体管的性能提升和能效提升都放缓了。结论是：光靠芯片变小变多，已经跟不上 AI 的需求，必须靠协同设计。","group":"计算基础","t":"02:09","sec":129},{"title":"CUDA 的护城河","body":"CUDA 是英伟达 2006–2007 年推出的 GPU 编程平台，开发者用它写的软件能在所有英伟达 GPU 上跑，而且代代兼容。有了软件就有开发者，有了开发者就有更多人买 GPU，GPU 越多又吸引更多开发者，这就是他说的「良性循环」。对手要追上，不只要造出芯片，还要让几百万开发者重写软件，这才是真正的护城河，类似工厂里一套行业通用的设备接口标准。","group":"计算基础","t":"03:49","sec":229},{"title":"光刻和 cuLitho","body":"造芯片的第一步是用光把电路图「印」到硅片上，叫光刻。印之前要先算出掩膜（mask）上该是什么图形，据英伟达此前的说法，这一步原来要几万台 CPU 服务器算几周（待核）。英伟达的 cuLitho 把这一步搬到 GPU 上加速。他提它，是为了说明「加速计算」连造芯片本身都用上了，台积电、三星、ASML 都是客户。","group":"计算基础","t":"04:38","sec":278},{"title":"token 是什么","body":"token 是 AI 处理信息的最小单位。一个英文单词大约是 1 到 2 个 token，中文一个词也会被切成几个 token。他的关键观点是：不只文字，图像、视频、蛋白质、基因甚至机器人的动作都能「切成 token」，AI 学会了这门语言，就能翻译、回答和生成。所以 token 既是 AI 的语言，也是 AI 工厂的产量单位，类似工厂的「件」。","group":"AI 概念","t":"28:54","sec":1734},{"title":"「AI 是劳动力，不是工具」","body":"他的论点：过去的软件（Excel、Word、浏览器）是工具，要人去用，这个行业全球约一万亿美元；而全球经济有一百万亿美元，大部分是人在干活。现在 AI 能自己用工具、把活干完，所以它进入的是原来软件碰不到的那块劳动力市场。类比：以前是卖锤子，现在是派工人。他还顺带说了劳动力短缺，AI 能补缺。","group":"AI 概念","t":"31:54","sec":1914},{"title":"AI 工厂和传统数据中心","body":"传统数据中心像综合仓库：存文件、跑各种应用，什么都干。AI 工厂只干一件事：生产 token。所以衡量标准也像工厂：每秒产多少、每个多少钱、有多聪明（相当于质量）。他说这是「真正的工厂」，里面全是芯片，投资规模以吉瓦（电力）计。","group":"AI 概念","t":"35:54","sec":2154},{"title":"预训练、后训练、推理（思考）","body":"预训练：让模型读尽人类留下的资料，学语言和常识，他比作「上学前班」。后训练：教它具体技能，如拆解问题、数学、写代码，相当于岗前培训。推理或叫「思考」：回答问题时先想几步再答，需要的算力反而最大。他说这三步的算力需求都在飙升，称为三条 scaling law（规模定律）。","group":"AI 概念","t":"37:59","sec":2279},{"title":"为什么思考很费算力","body":"他说过去有人觉得推理很简单，英伟达只擅长训练。他反驳：背乘法表很容易，真正的思考很难。AI 每想一步就要生成大量 token，一次回答可能要生成成千上万个 token。所以模型越聪明、用的人越多，算力需求就越大，这是他讲「两个指数」的基础。","group":"AI 概念","t":"40:08","sec":2408},{"title":"两个指数与良性循环","body":"第一个指数：每次回答要想得更久，算力需求翻倍增长。第二个指数：模型越聪明，付费用户越多，用量又翻倍增长。同时摩尔定律放缓，成本压不下来，就会拖垮循环。他说要靠把成本压下来，让 AI 更快更聪明，吸引更多人用，利润再投进 AI 工厂，这个循环才能一直转。","group":"AI 概念","t":"42:42","sec":2562},{"title":"协同设计（co-design）","body":"传统做法：芯片厂做芯片，系统厂做系统，软件公司做软件，各自优化。协同设计是从芯片、网络、机柜、冷却到软件和模型一起设计，每个环节互相迁就。他举例：Blackwell 的晶体管数只有上一代的两倍，性能却是 10 倍，差距来自协同设计。类比：产品设计和工艺、模具、设备一起同步开发，比各部门接力快得多。","group":"硬件与工厂","t":"45:05","sec":2705},{"title":"NVLink、机柜级计算机和「专家模型」","body":"现在的大模型常用 MoE（专家混合）：把一个大模型拆成很多「专家」，每次只调用相关的几位。专家要放在不同 GPU 上，专家之间要频繁交流。NVLink 把一个机柜里 72 颗 GPU 连成像一颗大 GPU，所以每颗 GPU 只需负责 4 位专家，上一代每颗要负责 32 位。类比：把各专业小组集中在同一个大车间，走廊宽、没有墙，协作就快。","group":"硬件与工厂","t":"49:59","sec":2999},{"title":"scale up / out / across","body":"scale up 是把单个计算机做大，如把一个机柜做成一台电脑（NVLink）。scale out 是把很多机柜用网络连起来（Spectrum-X 以太网）。scale across 是把不同地点的数据中心再连成一个（Spectrum-XGS）。类比：先加强单条产线，再增加产线，最后协调不同工厂。","group":"硬件与工厂","t":"46:14","sec":2774},{"title":"数据中心、吉瓦和液冷","body":"1 吉瓦等于 10 亿瓦，大约是一座中型城市的用电（估算，待核）。他估算一个 1 吉瓦的 AI 工厂需要约 8,000 个机柜（口述有点乱，数字为估算）。机柜太热，空气吹不走，所以用液冷，把冷却液直接引到芯片上。类比：大功率设备用水冷比风冷效率高得多。他还说 Vera Rubin 机柜 100% 液冷、完全无线缆。","group":"硬件与工厂","t":"69:42","sec":4182},{"title":"「5,000 亿美元订单」指什么","body":"他说英伟达有「可见度」（visibility）：从 2025 年到 2026 年底，约五个季度，Blackwell 加上早期 Rubin 的累计订单和预期约 5,000 亿美元，不含中国。他对比：上一代 Hopper 整个生命周期出货约 400 万颗 GPU，这五个季度里 Blackwell 加早期 Rubin 预计约 2,000 万颗 GPU。注意：这是「订单可见度」，不等于已确认的收入，口径和会计处理待核。他还说已经出货 600 万个 Blackwell（每个封装含 2 颗 GPU 芯片）。","group":"硬件与工厂","t":"57:04","sec":3424},{"title":"HBM 内存和先进封装","body":"GPU 要读写海量数据，所以旁边要叠放高带宽内存 HBM（High Bandwidth Memory），像把多层仓库紧贴着车间。把 GPU 芯片和多个 HBM 堆放到同一块「中介层」上再封装，叫 CoWoS（chip on wafer on substrate），目前主要由台积电做。视频里提到 HBM 在印第安纳州组装，具体由哪家公司做，待核。","group":"硬件与工厂","t":"59:00","sec":3540},{"title":"KV cache 和 BlueField-4","body":"KV cache 可以理解为 AI 的「短期记忆」：对话越长，要记的东西越多，占内存越大。他说你可能发现 AI 越用越慢，原因就是要检索和刷新以前的对话。BlueField-4 是新的数据处理器，专门管理这些记忆，让 AI 记得「上次聊过什么」。","group":"硬件与工厂","t":"67:26","sec":4046},{"title":"云厂商的资本开支（CSP capex）","body":"CSP 是亚马逊、微软、谷歌、Meta、甲骨文、CoreWeave 这些云服务商。capex 是资本开支，也就是它们买芯片、建数据中心的钱。他提这页图是回应「AI 是不是泡沫」的担心：这些公司的投入很大，但他说他们买的是 TCO（总拥有成本）最优的系统，而且即使没有 AI，加速计算本身也值得投。","group":"产业与地缘","t":"53:35","sec":3215},{"title":"ASIC 与 GPU 之争","body":"ASIC 是为某个固定任务定制的芯片，如谷歌的 TPU：针对一件事很高效，但不灵活。他的论点：ASIC 也许能跑 AI，但做不了数据处理、仿真等其他工作，而 GPU 都能做，所以云厂商押 GPU「更安全」。这是英伟达的商业立场，别家可能不同意，要当作观点听。","group":"产业与地缘","t":"05:17","sec":317},{"title":"不用 AI 也要用加速计算","body":"他说很多传统服务（SQL 数据库、Spark、推荐系统、协同过滤、XGBoost 算法）本来都在 CPU 上跑，现在在 GPU 上也能更快更省电。所以即使完全没有 AI，全世界的数据中心也会逐步转向加速计算，这是他讲的「第一个平台换代」。","group":"产业与地缘","t":"05:20","sec":320},{"title":"美国出口管制与中美芯片竞争","body":"美国从 2022 年起限制向中国出售高端 AI 芯片，之后多次调整，英伟达为中国市场做过降配版（如 H20），但政策和中方态度反复变化（具体最新状况待核）。他在这场演讲里只提到订单「不含中国」，没有展开。要理解他为什么大讲美国制造、感谢特朗普，也要放在这个大背景里：英伟达既要服务美国政府，又不想丢掉中国市场。","group":"产业与地缘","t":"58:03","sec":3483},{"title":"台积电与美国制造回流","body":"英伟达自己不造芯片，芯片主要由台积电（TSMC）在台湾代工。美国政府希望制造回流：台积电在亚利桑那州建厂，Blackwell 晶圆已在那里量产（视频有展示）。他还说，特朗普向他提的第一件事就是把制造带回美国，九个月后 Blackwell 已在亚利桑那全面量产。要注意：晶圆在美国做，不等于整条供应链都回来了，部分先进封装仍在台湾（待核）。","group":"产业与地缘","t":"58:45","sec":3525},{"title":"华为与 6G：为什么说「抢回」","body":"全球基站主要靠华为、中兴、爱立信、诺基亚四家，美国本土没有大厂。4G、5G 时代华为很强，美国以国家安全为由禁用，却没有自己的替代品。他想把基站变成「插 GPU 的 AI 电脑」，用软件定义功能，赌下一代 6G 比的是芯片和软件，这正好是美国强项。所以才联手诺基亚。据报道英伟达还向诺基亚投资约 10 亿美元（待核）。","group":"产业与地缘","t":"11:33","sec":693},{"title":"什么是基站 RAN，AI-for-RAN 和 AI-on-RAN","body":"RAN 是无线接入网，就是你手机连的那些基站。AI-for-RAN：用 AI 优化无线信号，比如实时调整波束，提高频谱效率，同样的电能传更多数据。AI-on-RAN：基站本身也能做云计算，在靠近工厂、道路的地方跑 AI，也就是「边缘」计算。类比：基站从只管通话，变成了现场的小型数据中心。","group":"产业与地缘","t":"14:55","sec":895},{"title":"美国能源部与国家实验室","body":"美国能源部管着 17 个国家实验室（如橡树岭、洛斯阿拉莫斯），历史上做过曼哈顿计划，也长期运营美国最强的超算。他宣布英伟达和能源部合作建 7 台新 AI 超算。据报道其中包括阿贡实验室的两台（具体名称待核）。他强调超算以后都会是 GPU 超算，既做传统科学仿真，也做 AI。","group":"产业与地缘","t":"24:17","sec":1457},{"title":"为什么 GTC 搬到华盛顿","body":"他在开场和结尾都强调这是「第一次在华盛顿办 GTC，希望每年都办」。从内容看：他大量讲美国制造、能源、6G、国家实验室、国家安全，听众里有政府官员和政策圈。这属于我的分析：这是一场带有政策沟通目的的演讲，既展示产品，也向华盛顿说明英伟达对美国的价值。","group":"产业与地缘","t":"96:51","sec":5811},{"title":"量子计算和纠错","body":"经典计算机的最小单位是 0/1 比特，量子比特（qubit）可以同时处于 0 和 1 的叠加态，理论上某些问题快得多。难点是量子比特极其脆弱，轻微的干扰就会出错。办法是用几十到几百个物理比特组成一个可靠的「逻辑比特」，并用大量计算实时找出和纠正错误。他的重点是：这些纠错计算正适合 GPU，所以发布 NVQLink 把量子机和 GPU 超算直接连起来。类比：一件产品要多道检验才敢放行。","group":"前沿方向","t":"17:46","sec":1066},{"title":"数字孪生和 Omniverse","body":"数字孪生就是在电脑里造一个与真实工厂一模一样的「虚拟版」，包括设备、管线、物流和机器人。可以先在虚拟里仿真布局、找瓶颈、训练机器人，通过后再动工。英伟达的 Omniverse 就是做这件事的平台。他说规模太复杂，不在数字孪生里规划和运营，几乎不可能成功。对你的工厂来说，就是先仿真换线、布局，再动真机。","group":"前沿方向","t":"71:36","sec":4296},{"title":"物理 AI 的三台计算机","body":"物理 AI 是让 AI 理解现实世界：物体、重力、因果。他说需要三台计算机：一台训练模型（GB200），一台做仿真（Omniverse），一台装在机器人或汽车上实时运行（Jetson Thor）。三台都用 CUDA，所以软件可以互通。类比：培训中心、模拟训练场和真实岗位。","group":"前沿方向","t":"82:07","sec":4927},{"title":"富士康休斯敦机器人工厂","body":"富士康是全球最大的电子代工厂，在美国得州休斯敦建工厂，为英伟达造 AI 服务器。视频里展示他们先在 Omniverse 里「出生」整座数字工厂，再让机械臂、移动机器人（AMR）在虚拟里练好，真实部署后用视觉 AI 监控异常和安全违规。他说「工厂本身就是在指挥机器人的机器人」。","group":"前沿方向","t":"84:30","sec":5070},{"title":"人形机器人","body":"人形机器人是外形像人的机器人，能在为人设计的环境里干活。他提到 Figure（近 400 亿美元估值，口述）、Agility（仓库）和马斯克的特斯拉。他认为这会是最大的消费电子和工业设备市场之一，但也明说「仍在开发中」。这是预测，不是已发生的事实。","group":"前沿方向","t":"88:17","sec":5297},{"title":"Robotaxi 与 Uber","body":"Robotaxi 是无人驾驶出租车，他叫它「AI 司机（AI chauffeur）」。英伟达发布 DRIVE Hyperion：一套标准的传感器加计算平台，车企直接采用，就能造出能做 robotaxi 的车。他再宣布和 Uber 合作，把这些车连成全球网络，用户在 App 里叫车。类比：标准化的底盘加不同的车身。","group":"前沿方向","t":"32:51","sec":1971},{"title":"开源模型为什么重要","body":"开源模型是公开权重、任何人可下载修改的 AI 模型。他说三个原因让它们变得好用：推理能力、多模态和蒸馏（把大模型的本事教给小模型）。创业公司和各行业需要把自己的行业知识放进模型，开源才能做到。他还说美国必须在开源领先，英伟达有 23 个模型上榜。背景是中国的开源模型近年进步很快（这是我的补充，不在字幕里）。","group":"前沿方向","t":"74:43","sec":4483},{"title":"CrowdStrike 和 Palantir 为什么出现","body":"企业软件部分：CrowdStrike 是网络安全公司，英伟达和它合作，让安全智能体在云端和本地都能秒级发现威胁，原因是「坏 AI」也会让网络攻击更厉害。Palantir 的 Ontology 是把企业数据、人的判断整理成业务洞察的系统，英伟达用 GPU 加速它的数据处理，面向政府和企业。","group":"前沿方向","t":"80:12","sec":4812},{"title":"英伟达和 OpenAI 的渊源","body":"他说 2016 年，他把英伟达做的第一台 AI 超算 DGX-1 亲手交给了旧金山一家创业公司，那就是 OpenAI。他用这件事说明：为了做那一台电脑只设计了一块新芯片，现在要同时设计一大堆芯片。这也是理解「协同设计越来越复杂」的一个对比。","group":"产业与地缘","t":"63:08","sec":3788},{"title":"为什么 AI 需要大量电力","body":"他在讲 AI 技术栈时，把「能源」放在最底层：电力经过 GPU 超算，变成 token。他感谢特朗普的「支持能源增长」政策，说没有这个，局面会很糟。背景：美国电网在数据中心需求下吃紧，各地的 AI 工厂都在抢电。类比：工厂选址首先看电和水。","group":"产业与地缘","t":"27:49","sec":1669},{"title":"他为什么说「英伟达不是一家普通公司」","body":"这是我的补充分析，不在字幕里：英伟达市值在演讲次日（2025-10-29）首次突破 5 万亿美元；它的芯片决定各国 AI 的速度，又受美国出口管制约束，台积电代工也不在它手里。所以更准确地说，它是大国博弈里的关键企业，既能影响政府，又被政府牵制。","group":"产业与地缘","t":"00:01","sec":1}],"listening":[{"heard":"WAH-shing-tn dee-SEE","std":"Washington DC","tip":"Washington 第一音节读 /wɑː/，不是 war；-ton 常弱化成 -tn。","type":"发音","t":"00:13","sec":13,"quote":"Wong. Washington DC. Washington DC. Welcome to GTC."},{"heard":"I gotta tell ya","std":"I got to tell you","tip":"got to 连成 gotta，to 弱读成 /tə/，you 变 ya。","type":"弱读","t":"00:25","sec":25,"quote":"America. I got to tell you that. Was that video"},{"heard":"a lotta cover","std":"a lot to cover","tip":"lot to 连读，t 变闪音 /ɾ/，to 弱成 /tə/。","type":"连读","t":"00:35","sec":35,"quote":"We have a lot to cover with you today. Um"},{"heard":"whaddaya guys think","std":"What do you guys think","tip":"what do you 连成一团，do 和 you 合成 /dʒə/ 或 ya。","type":"连读","t":"01:15","sec":75,"quote":"show. What do you guys think about the pregame show?"},{"heard":"I dunno if I had","std":"I don't know if I had","tip":"don't know 常被压成 dunno，音节很轻。","type":"弱读","t":"01:31","sec":91,"quote":"think? I don't know if I had something to do"},{"heard":"firs' time in sixdy years","std":"first time in sixty years","tip":"first 的 t 常被吞掉；sixty 的 t 在元音间变成近似 d 的闪音。","type":"吞音","t":"01:38","sec":98,"quote":"for the first time in 60 years. As you saw"},{"heard":"Moorz law","std":"Moore's law","tip":"两个 s 音和 l 之间连得很紧，常听成 Moors-law。","type":"连读","t":"02:09","sec":129,"quote":"down. that Moore's law will not continue beyond limited"},{"heard":"ak-SEL-uh-ray-dud com-PYOO-ding","std":"accelerated computing","tip":"accelerate 的重音在 -cel-；computing 重音在 -pu-，首音节弱读 /kəm/。","type":"重音","t":"02:38","sec":158,"quote":"we call accelerated computing. We invented the GPU. We"},{"heard":"in-FLEK-shn poin","std":"inflection point","tip":"重音在 flec；point 的词尾 t 在 p 前常不爆破。","type":"重音","t":"03:06","sec":186,"quote":"seen that inflection point. Accelerated computing its moment has"},{"heard":"nearly thirdy years","std":"nearly thirty years","tip":"thirty 中间的 t 变闪音，听起来像 thirdy。","type":"闪音","t":"03:42","sec":222,"quote":"taken us nearly 30 years to get here. But we"},{"heard":"hundredza millions","std":"hundreds of millions","tip":"同上，hundreds 的 ds 和 of 连成 -dza。","type":"连读","t":"04:10","sec":250,"quote":"CUDA 14, hundreds of millions of GPUs running in every"},{"heard":"impor'nt","std":"important","tip":"important 中间的 t 常被吞，听起来像 im-POR-nt。","type":"吞音","t":"05:40","sec":340,"quote":"Uh, Monai, really, really important, the number one medical imaging"},{"heard":"we're gonna","std":"we're going to","tip":"going to 说成 gonna 是最常见的口语缩读。","type":"缩读","t":"13:43","sec":823,"quote":"CUDA X. We're gonna we're going to create for"},{"heard":"KYOO-bits（字幕写成 cubit）","std":"qubits","tip":"qubit 读 /ˈkjuːbɪt/，和 cubit（古代长度单位）同音，所以字幕误识。","type":"字幕误识","t":"18:01","sec":1081,"quote":"of physical cubits all working together. As you"},{"heard":"en-vee-KYOO link（字幕写成 MVQLink）","std":"NVQLink","tip":"N-V-Q 三个字母连读，Q 读 /kjuː/。","type":"字幕误识","t":"20:52","sec":1252,"quote":"correct them. MVQL link is capable of moving"},{"heard":"tennza thousands","std":"tens of thousands","tip":"of 弱成 /əv/ 甚至吞成 /ə/，和前后连成一串。","type":"弱读","t":"22:34","sec":1354,"quote":"today to tens of thousands of cubits, hundreds of thousands"},{"heard":"（高密度）","std":"what if it was a protein, a chemical, a 3D structure","tip":"三个排比（protein, chemical, 3D structure），语速快，注意其节奏。","type":"语速快","t":"29:43","sec":1783,"quote":"is imagine what if it was a protein, what if"},{"heard":"（高密度）","std":"You could use it to play a game one day","tip":"字幕估算语速约 4–5 词/秒，列举时连珠炮式，不要逐字追，抓住 play a game / browse the web / do your accounting 三个例子。","type":"语速快","t":"36:16","sec":2176,"quote":"it to play a game one day. You could use"},{"heard":"TOH-kinz at in-CRED-ə-bl rates","std":"tokens at incredible rates","tip":"token 的 -en 弱读成 /kn̩/，incredible 重音在 CRED；at 弱读成 /ət/。","type":"弱读","t":"36:44","sec":2204,"quote":"produce these tokens at incredible rates because when you ask"},{"heard":"a couple years","std":"a couple of years","tip":"of 被省略，口语里很常见。","type":"省略","t":"37:28","sec":2248,"quote":"the last couple years? And in fact, what happened"},{"heard":"kick-tin-to turbocharge","std":"kicked into turbocharge","tip":"kicked into 连成 kick-tin-to，t 都弱化；turbocharge 重音在 TUR。","type":"连读","t":"37:45","sec":2265,"quote":"ago, it kicked into turbocharge. And the reason for that"},{"heard":"WER-thee to pay","std":"worthy to pay for","tip":"worthy 的 th 是浊音 /ð/，舌尖在齿间，读快了像 wur-dee。","type":"发音","t":"41:57","sec":2517,"quote":"worthy. They're worthy to pay for. Nvidia pays for every"},{"heard":"（高密度）","std":"people are paying for it and using more of it","tip":"约 4 词/秒以上，of it 反复出现，弱读成 /əvɪt/；抓关键词 paying、more compute。","type":"语速快","t":"42:37","sec":2557,"quote":"people are paying for it and using more of it,"},{"heard":"VER-chu-us cycle（字幕写成 virtual）","std":"virtuous cycle","tip":"字幕多次把 virtuous 误识成 virtual，两者前半相同，区别在结尾 -uous /ʊəs/。","type":"字幕误识","t":"43:30","sec":2610,"quote":"called the virtual cycle essential for almost any industry"},{"heard":"co-DESIGN（字幕写成 code design）","std":"co-design","tip":"co- 读 /koʊ/ 且弱读，重音在 design，所以像 code。听到 code design 先想是不是 co-design。","type":"字幕误识","t":"45:40","sec":2740,"quote":"it extreme code design. Nvidia is the only company"},{"heard":"en-VEE-link（字幕写成 Envy Link）","std":"NVLink","tip":"字母 N-V 读 /ɛn viː/，连起来像 envy；记住是 N-V-Link。","type":"字幕误识","t":"48:13","sec":2893,"quote":"shield. So, Envy Link 72, Envink 72, if we"},{"heard":"（高密度）","std":"we turn this gigantic model into a whole bunch of experts","tip":"约 4 词/秒，抓 gigantic model、experts、a whole bunch of。","type":"语速快","t":"49:56","sec":2996,"quote":"is we turn this model, this gigantic model, into a"},{"heard":"（高密度）","std":"this is a good way to look at it","tip":"说到 capex 时语速快且夹杂列表（Amazon, CoreWeave, Google…），先抓公司名。","type":"语速快","t":"53:42","sec":3222,"quote":"is a good way to look at it. In fact,"},{"heard":"kinda tells ya","std":"kind of tells you","tip":"kind of 读 kinda；of 弱成 /ə/。","type":"弱读","t":"57:55","sec":3475,"quote":"Hopper. That kind of tells you something. This is Hopper's"},{"heard":"BLAK-wel（字幕写成 black walls）","std":"Blackwell","tip":"字幕把 Blackwell 误识成 black walls，注意是一个词，重音在 Black。","type":"字幕误识","t":"58:11","sec":3491,"quote":"of the black walls has two GPUs in it"},{"heard":"ROO-bin（字幕写成 Reuben）","std":"Rubin","tip":"Vera Rubin 的 Rubin 读 /ˈruːbɪn/，与人名 Reuben 同音，字幕常混淆。","type":"字幕误识","t":"58:19","sec":3499,"quote":"parts of Reuben. Incredible growth. So, I want"},{"heard":"wanna read","std":"wanted to read","tip":"want to / wanted to 常合成 wanna / wanna，to 弱读。","type":"缩读","t":"66:18","sec":3978,"quote":"larger. We wanted to read a whole bunch of PDFs"},{"heard":"（高密度）","std":"you'll be able to hail up one of these cars","tip":"hail up 是少见搭配，hail 读 /heɪl/，听起来像 hey-ow；意思是招手叫车。","type":"语速快","t":"94:35","sec":5675,"quote":"able to hail up one of these cars and"}]}</script>
+<script>
+'use strict';
+
+const data = JSON.parse(document.getElementById('data').textContent);
+const categories = [
+  { id: 'background', label: '背景', title: '背景知识' },
+  { id: 'names', label: '专有名词' },
+  { id: 'words', label: '单词' },
+  { id: 'phrases', label: '词组' },
+  { id: 'listening', label: '听力难点' },
+];
+const listeningColors = {
+  '弱读': ['#e8edff', '#363798'],
+  '连读': ['#dcf5ed', '#13564b'],
+  '吞音': ['#fce7f0', '#8e2854'],
+  '闪音': ['#ede5ff', '#573294'],
+  '缩读': ['#ffe9da', '#823a10'],
+  '重音': ['#ffe6e6', '#902e2e'],
+  '字幕误识': ['#fff0c7', '#674700'],
+  '语速快': ['#dff1ff', '#18547e'],
+  '发音': ['#ebf4d8', '#3c5519'],
+  '省略': ['#e7eaf0', '#424d64'],
+};
+const byId = (id) => document.getElementById(id);
+const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+}[char]));
+const marked = (value) => escapeHtml(value).replaceAll('待核', '<mark class="pending">待核</mark>');
+const normalize = (value) => value.normalize('NFKC').toLowerCase().trim();
+const searchText = (entry) => normalize(Object.values(entry).join(' '));
+const matches = (text, query) => query.split(/\s+/).every((word) => text.includes(word));
+const speech = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+const video = new URL(data.meta.video);
+const timestamp = (entry) => {
+  const url = new URL('https://www.youtube.com/watch');
+  url.searchParams.set('v', video.searchParams.get('v'));
+  url.searchParams.set('t', entry.sec + 's');
+  return `<a class="timestamp" href="${escapeHtml(url.href)}" target="_blank"
+    rel="noopener noreferrer" aria-label="在 YouTube 播放 ${escapeHtml(entry.t)}">${marked(entry.t)}</a>`;
+};
+
+document.title = data.meta.title;
+byId('page-title').innerHTML = marked(data.meta.title);
+byId('subtitle').innerHTML = marked([
+  '黄仁勋', 'NVIDIA GTC 华盛顿', data.meta.date, data.meta.channel, data.meta.length,
+].join(' · '));
+byId('video').href = video.href;
+byId('stats').innerHTML = categories.map(({ id, label }) =>
+  `<div class="stat"><strong>${data[id].length}</strong>${label}</div>`
+).join('');
+
+const nav = byId('nav');
+nav.innerHTML = [...categories, { id: 'index', label: '总表' }].map(({ id, label }) =>
+  `<a class="nav-link" href="#${id}">${label}</a>`
+).join('');
+
+function heading(title, count) {
+  return `<div class="section-title"><h2>${title}</h2><span class="count">${count} 条</span></div>`;
+}
+
+function searchField(id, label, placeholder) {
+  return `<label class="field"><span class="field-label">${label}</span>
+    <input id="${id}" type="search" placeholder="${placeholder}" autocomplete="off"></label>`;
+}
+
+function quote(text) {
+  return text ? `<blockquote class="quote"><span class="caption">原话</span>
+    <i lang="en">${marked(text)}</i></blockquote>` : '';
+}
+
+function backgroundCard(entry) {
+  const sentences = entry.body.split(/(?<=[。！？])(?=[^。！？」』”])/u);
+  const groups = [];
+  let paragraph = '';
+  for (const sentence of sentences) {
+    if (paragraph && paragraph.length + sentence.length > 90) {
+      groups.push(paragraph);
+      paragraph = '';
+    }
+    paragraph += sentence;
+  }
+  if (paragraph) groups.push(paragraph);
+  return `<article class="card background-card">
+    <details><summary><span>${marked(entry.title)}</span></summary>
+      <div class="background-body">${groups.map((part) => `<p>${marked(part)}</p>`).join('')}</div>
+    </details>${timestamp(entry)}</article>`;
+}
+
+function nameCard(entry) {
+  return `<article class="card"><div class="card-head">
+    <h3 class="name-title">${marked(entry.name)}</h3>${timestamp(entry)}
+    </div><p>${marked(entry.desc)}</p></article>`;
+}
+
+function vocabularyCard(entry, index, category) {
+  const pronunciation = speech
+    ? `<button class="speak" type="button" data-speech="${category}:${index}"
+        aria-label="朗读 ${escapeHtml(entry.en)}">朗读</button>`
+    : '';
+  return `<article class="card">
+    <div class="card-head"><div class="term">
+      <h3 lang="en">${marked(entry.en)}</h3>
+      ${entry.ipa ? `<span class="ipa">${marked(entry.ipa)}</span>` : ''}
+      ${pronunciation}
+      ${entry.note ? `<span class="label">${marked(entry.note)}</span>` : ''}
+    </div>${timestamp(entry)}</div>
+    <p class="meaning">${marked(entry.zh)}</p>${quote(entry.quote)}
+    ${entry.ex || entry.exZh ? `<div class="example"><span class="caption">职场例句</span>
+      <p lang="en">${marked(entry.ex)}</p><p>${marked(entry.exZh)}</p></div>` : ''}
+    </article>`;
+}
+
+function listeningCard(entry) {
+  const colors = listeningColors[entry.type] || ['#e7eaf0', '#424d64'];
+  return `<article class="card">
+    <div class="card-head"><span class="label listen-label"
+      style="background:${colors[0]};color:${colors[1]}">${marked(entry.type)}</span>${timestamp(entry)}</div>
+    <div class="compare">
+      <p><span class="caption">标准写法</span><strong lang="en">${marked(entry.std)}</strong></p>
+      <p><span class="caption">口语读法（推断）</span><strong lang="en">${marked(entry.heard)}</strong></p>
+    </div>
+    <p>${marked(entry.tip)}</p>${quote(entry.quote)}
+    </article>`;
+}
+
+const renderers = {
+  background: backgroundCard,
+  names: nameCard,
+  words: vocabularyCard,
+  phrases: vocabularyCard,
+  listening: listeningCard,
+};
+const content = byId('content');
+
+function renderSection({ id, label, title = label }) {
+  const entries = data[id];
+  const grouped = id === 'background';
+  const section = document.createElement('section');
+  section.id = id;
+  section.innerHTML = heading(title, entries.length) +
+    (id === 'listening' ? '<p class="hint">听感列是按字幕写法和美式口语规律推断的，没有逐句对照音频核对，以你自己的耳朵为准。</p>' : '') +
+    `<div class="controls${grouped ? ' has-button' : ''}">
+      ${searchField(id + '-search', '快速筛选' + label, '输入关键词')}
+      ${grouped ? '<button class="button" type="button" id="toggle-background">全部展开</button>' : ''}
+    </div><div class="${grouped ? 'groups' : 'grid'}"></div>
+    <p class="empty" role="status" hidden>没有匹配条目。</p>`;
+
+  const list = section.querySelector('.groups, .grid');
+  let orderedEntries = entries;
+  if (grouped) {
+    const groups = new Map();
+    entries.forEach((entry) => {
+      if (!groups.has(entry.group)) groups.set(entry.group, []);
+      groups.get(entry.group).push(entry);
+    });
+    orderedEntries = [...groups.values()].flat();
+    list.innerHTML = [...groups].map(([group, groupEntries]) =>
+      `<div class="group"><h3>${marked(group)}</h3><div class="grid">
+        ${groupEntries.map(backgroundCard).join('')}</div></div>`
+    ).join('');
+  } else {
+    list.innerHTML = entries.map((entry, index) => renderers[id](entry, index, id)).join('');
+  }
+
+  content.append(section);
+  const cards = [...list.querySelectorAll('.card')];
+  const texts = orderedEntries.map(searchText);
+  const toggle = section.querySelector('#toggle-background');
+  const visibleDetails = () => [...list.querySelectorAll('.card:not([hidden]) details')];
+  function updateToggle() {
+    if (!toggle) return;
+    const details = visibleDetails();
+    toggle.disabled = !details.length;
+    toggle.textContent = details.length && details.every((item) => item.open)
+      ? '全部收起' : '全部展开';
+  }
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      const details = visibleDetails();
+      const open = !details.every((item) => item.open);
+      details.forEach((item) => { item.open = open; });
+      updateToggle();
+    });
+    list.addEventListener('toggle', updateToggle, true);
+  }
+  const filter = byId(id + '-search');
+  function applySectionFilter() {
+    const query = normalize(filter.value);
+    let found = 0;
+    cards.forEach((card, index) => {
+      card.hidden = !matches(texts[index], query);
+      if (!card.hidden) found++;
+    });
+    list.querySelectorAll('.group').forEach((group) => {
+      group.hidden = !group.querySelector('.card:not([hidden])');
+    });
+    section.querySelector('.empty').hidden = found > 0;
+    updateToggle();
+    queueNavUpdate();
+  }
+  filter.addEventListener('input', applySectionFilter);
+}
+categories.forEach(renderSection);
+
+if (speech) {
+  content.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-speech]');
+    if (!button) return;
+    const [category, index] = button.dataset.speech.split(':');
+    const utterance = new SpeechSynthesisUtterance(data[category][Number(index)].en);
+    utterance.lang = 'en-US';
+    const localVoice = speechSynthesis.getVoices().find((voice) =>
+      voice.localService && voice.lang.toLowerCase() === 'en-us');
+    if (localVoice) utterance.voice = localVoice;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(utterance);
+  });
+}
+
+const resultFields = {
+  background: ['title', 'body'],
+  names: ['name', 'desc'],
+  words: ['en', 'zh'],
+  phrases: ['en', 'zh'],
+  listening: ['std', 'tip'],
+};
+const timeline = categories.flatMap(({ id, label }) => data[id].map((entry) => ({
+  id, label, entry, search: searchText(entry),
+}))).sort((a, b) => a.entry.sec - b.entry.sec);
+
+const indexSection = document.createElement('section');
+indexSection.id = 'index';
+const ranges = Array.from({ length: 10 }, (_, index) => {
+  const start = index * 10;
+  return { start, end: start === 90 ? 97 : start + 10 };
+});
+indexSection.innerHTML = heading('总表', timeline.length) +
+  `<div class="filters">
+    ${searchField('index-search', '搜索总表', '英文、中文、例句、原话')}
+    <label class="field"><span class="field-label">时间段</span><select id="index-time">
+      <option value="">全部</option>
+      ${ranges.map(({ start, end }) => `<option value="${start}">${start}–${end} 分钟</option>`).join('')}
+    </select></label>
+    <div class="chips" role="group" aria-label="筛选类别">
+      ${[{ id: '', label: '全部' }, ...categories].map(({ id, label }) =>
+        `<button class="chip" type="button" data-category="${id}" aria-pressed="${!id}">${label}</button>`
+      ).join('')}
+    </div></div>
+    <p class="result-status" id="result-status" role="status"></p>
+    <ul class="result-list" id="results"></ul>
+    <button class="button more" id="show-more" type="button">再显示 50 条</button>`;
+content.append(indexSection);
+
+const PAGE_SIZE = 50;
+const results = byId('results');
+const showMore = byId('show-more');
+let currentCategory = '';
+let filtered = [];
+let shown = 0;
+
+function resultCard({ id, label, entry }) {
+  const [title, description] = resultFields[id];
+  return `<li class="card result-card"><div class="card-head">
+    <span class="label">${label}</span>${timestamp(entry)}</div>
+    <strong>${marked(entry[title])}</strong><p>${marked(entry[description])}</p></li>`;
+}
+
+function appendResults(moveFocus = false) {
+  const previousCount = shown;
+  const next = filtered.slice(shown, shown + PAGE_SIZE);
+  results.insertAdjacentHTML('beforeend', next.map(resultCard).join(''));
+  shown += next.length;
+  if (moveFocus && next.length) {
+    const firstNew = results.children[previousCount];
+    firstNew.tabIndex = -1;
+    firstNew.focus({ preventScroll: true });
+  }
+  showMore.hidden = shown >= filtered.length;
+  queueNavUpdate();
+}
+
+function filterIndex() {
+  const query = normalize(byId('index-search').value);
+  const time = byId('index-time').value;
+  const range = time === '' ? null : ranges[Number(time) / 10];
+  filtered = timeline.filter(({ id, entry, search }) => {
+    return (!currentCategory || id === currentCategory) && matches(search, query) &&
+      (!range || (entry.sec >= range.start * 60 &&
+        (entry.sec < range.end * 60 || (range.end === 97 && entry.sec === 97 * 60))));
+  });
+  byId('result-status').textContent = `共 ${filtered.length} 条`;
+  results.replaceChildren();
+  shown = 0;
+  appendResults();
+}
+
+byId('index-search').addEventListener('input', filterIndex);
+byId('index-time').addEventListener('change', filterIndex);
+showMore.addEventListener('click', () => appendResults(true));
+const chips = [...indexSection.querySelectorAll('.chip')];
+chips.forEach((chip) => chip.addEventListener('click', () => {
+  currentCategory = chip.dataset.category;
+  chips.forEach((item) => item.setAttribute('aria-pressed', String(item === chip)));
+  filterIndex();
+}));
+
+const navLinks = [...nav.querySelectorAll('a')];
+const sections = [...content.querySelectorAll('section')];
+let navUpdate = 0;
+let activeIndex = -1;
+
+function updateNav() {
+  navUpdate = 0;
+  const navEdge = nav.getBoundingClientRect().bottom + 16;
+  let current = 0;
+  for (let index = 1; index < sections.length; index++) {
+    if (sections[index].getBoundingClientRect().top > navEdge) break;
+    current = index;
+  }
+  if (window.scrollY > 0 && window.scrollY + window.innerHeight >=
+      document.documentElement.scrollHeight - 2) current = sections.length - 1;
+  if (current === activeIndex) return;
+  if (activeIndex >= 0) navLinks[activeIndex].removeAttribute('aria-current');
+  const link = navLinks[current];
+  link.setAttribute('aria-current', 'location');
+  activeIndex = current;
+  const strip = nav.getBoundingClientRect();
+  const bounds = link.getBoundingClientRect();
+  if (bounds.left < strip.left || bounds.right > strip.right) {
+    nav.scrollBy({ left: (bounds.left + bounds.right - strip.left - strip.right) / 2 });
+  }
+}
+
+function queueNavUpdate() {
+  if (!navUpdate) navUpdate = requestAnimationFrame(updateNav);
+}
+
+window.addEventListener('scroll', queueNavUpdate, { passive: true });
+window.addEventListener('resize', queueNavUpdate);
+content.addEventListener('toggle', queueNavUpdate, true);
+filterIndex();
+
+const initialSection = sections.find((section) => '#' + section.id === location.hash);
+if (initialSection) initialSection.scrollIntoView({ behavior: 'instant' });
+</script>
+</body>
+</html>
