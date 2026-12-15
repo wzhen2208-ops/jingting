@@ -1,0 +1,1440 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lauren Tan：怎样放心让 AI agent 干活｜词汇、概念与用到自己 Bot 上</title>
+<style>
+:root {
+  --bg:#f6f5f1;
+  --paper: #fff;
+  --ink: #19213b;
+  --muted: #515c70;
+  --indigo: #3f37a5;
+  --teal: #09645b;
+  --line: #dddee8;
+  --radius: 16px;
+  --nav-height: calc(60px + env(safe-area-inset-top));
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + 10px);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  font: 16px/1.6 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4, p, blockquote, dl, dd { margin: 0; }
+h2 { font-size: clamp(23px, 5vw, 32px); line-height: 1.25; }
+h3 { font-size: 18px; line-height: 1.35; }
+button, input, select { font: inherit; }
+button, summary { cursor: pointer; }
+a { color: inherit; }
+:where(a, button, input, select, summary):focus-visible {
+  outline: 2px solid #148477;
+  outline-offset: 2px;
+}
+.shell {
+  width: 100%;
+  max-width: 990px;
+  margin-inline: auto;
+  padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right));
+}
+.hero {
+  padding: calc(30px + env(safe-area-inset-top)) 0 24px;
+  background:
+    radial-gradient(ellipse at 96% 0%, #423a8d, transparent 65%),
+    radial-gradient(ellipse at 2% 110%, #155a58, transparent 72%),
+    #151b34;
+  color: white;
+}
+.hero h1 { max-width: 740px; font-size: clamp(29px, 6vw, 49px); line-height: 1.23; }
+.video-link {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  margin-top: 18px;
+  padding: 6px 16px;
+  border-radius: 12px;
+  background: #b4f3e4;
+  color: #103e37;
+  text-decoration: none;
+  font-weight: 800;
+}
+.hero-quote {
+  max-width: 670px;
+  margin-top: 13px;
+  padding-left: 12px;
+  border-left: 2px solid #77cfc5;
+  color: #e2e8fa;
+  font-size: 14px;
+}
+.hero-quote p + p { margin-top: 3px; }
+.related { margin-top: 12px; color: #e2e8fa; font-size: 14px; }
+.related a {
+  display: inline-flex;
+  max-width: 100%;
+  min-height: 40px;
+  align-items: center;
+  color: #b4f3e4;
+  text-underline-offset: 3px;
+}
+.hero :focus-visible { outline-color: #b4f3e4; }
+.guide { margin-top: 9px; }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  max-width: 660px;
+  margin-top: 15px;
+}
+.stat {
+  min-width: 0;
+  padding: 7px;
+  border: 1px solid #ffffff3b;
+  border-radius: 11px;
+  background: #ffffff16;
+  color: #f1f1ff;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.stat strong { display: block; color: white; font-size: 22px; }
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding-top: env(safe-area-inset-top);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.nav-strip {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  height: 59px;
+  padding-inline: 4px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+}
+.nav-strip::-webkit-scrollbar { display: none; }
+.pill, .time {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 750;
+}
+.pill {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--indigo);
+  text-decoration: none;
+}
+.pill[aria-current="location"], .pill[aria-pressed="true"] {
+  border-color: var(--indigo);
+  background: var(--indigo);
+  color: white;
+}
+.nav-strip a { flex: none; white-space: nowrap; }
+.badge, .pending-badge {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 7px;
+  background: #eeecff;
+  color: var(--indigo);
+  font-size: 14px;
+  font-weight: 750;
+}
+.pending-badge {
+  background: #ffe9a6;
+  color: #604400;
+  vertical-align: baseline;
+}
+.time {
+  background: #e1f3ee;
+  color: #085a51;
+  min-width: 51px;
+  align-self: start;
+  justify-self: start;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+section { margin-block: 26px; }
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.hint, footer, .field-label, .count, .ipa { color: var(--muted); font-size: 14px; }
+.hint, .count { margin-bottom: 9px; }
+.cards { display: grid; gap: 9px; align-items: start; }
+.card {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px;
+  background: var(--paper);
+}
+.card-head, .map-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 9px;
+}
+.card-head h3 { padding-top: 4px; }
+.card-head + p, .card p + p, .card > .term-quote, .card > .example { margin-top: 7px; }
+.map-card { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+.map-card .time { align-self: center; }
+.facts { display: grid; gap: 7px; }
+.fact { padding: 8px 11px; border-radius: 10px; background: #f5f5fb; }
+.fact dt { color: var(--indigo); font-size: 14px; font-weight: 750; }
+.fact .badge { margin-inline-start: 6px; background: #fff1cf; color: #674b00; }
+.concept { padding: 0; }
+.concept summary {
+  display: grid;
+  grid-template-columns: 9px minmax(0, 1fr) auto;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  list-style: none;
+}
+.concept summary::-webkit-details-marker { display: none; }
+.concept summary::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  align-self: start;
+  margin-top: 9px;
+  border: solid var(--teal);
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+}
+.concept[open] summary::before { transform: rotate(45deg); }
+.concept-title { display: block; margin-bottom: 3px; font-size: 17px; font-weight: 800; }
+.concept-body { padding: 11px 12px 13px; border-top: 1px solid var(--line); }
+.core, .linking { background: #dcd9ff; color: #3b2884; }
+.direct, .weak { background: #dcf2e8; color: #0f5543; }
+.some, .stress { background: #fff0cd; color: #694700; }
+.absent { background: #f2e8f5; color: #64356d; }
+.dropped { background: #f9e3ef; color: #7e2459; }
+.flap { background: #e1edff; color: #27447a; }
+.contracted { background: #d9f3f5; color: #0c5260; }
+.caption { background: #ffe1df; color: #8e2828; }
+.fast { background: #fbe8d9; color: #78421b; }
+.sound { background: #e6efd5; color: #43591e; }
+.omission { background: #ece9e6; color: #524640; }
+.term-title { font-size: 21px; }
+.ipa { display: block; }
+.speak { margin-top: 7px; color: var(--teal); background: #f2f9f7; }
+.meaning { font-weight: 750; }
+.term-quote, .example {
+  padding: 7px 9px;
+  border-radius: 9px;
+  background: #f5f5fa;
+}
+.term-quote { color: #414a63; font-size: 14px; }
+.term-quote span:first-child { font-style: normal; font-weight: 750; }
+.example h4, .comparison dt, .bot-block h4 { font-size: 14px; }
+.example h4, .comparison dt { color: var(--teal); font-weight: 800; }
+.example p + p { margin-top: 3px; color: var(--muted); font-size: 14px; }
+.field { display: block; min-width: 0; margin-bottom: 8px; }
+.field-label { display: block; margin-bottom: 3px; font-weight: 750; }
+input, select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid #a9adbf;
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 135px), 1fr));
+  gap: 6px;
+  margin-top: 8px;
+}
+.comparison div, .bot-block { padding: 7px 9px; border-radius: 9px; }
+.comparison div:first-child, .diff { background: #fbf0dc; }
+.comparison div:last-child, .done { background: #e8f5ef; }
+.suggestion { background: #eeecff; }
+.bot-block { margin-top: 8px; }
+.done h4 { color: #0d5c4b; }
+.diff h4 { color: #6b490b; }
+.suggestion h4 { color: #42359b; }
+.subhead { margin: 14px 0 8px; color: var(--teal); }
+.retell { padding: 15px; font-size: 18px; line-height: 1.85; }
+.retell p + p { margin-top: 13px; }
+.pending-list { margin: 0; padding-left: 33px; }
+.pending-list li + li { margin-top: 8px; }
+.categories { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 9px; }
+.index-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.index-row { display: grid; gap: 4px; padding-block: 8px; }
+.index-row h3 { font-size: 16px; }
+.index-row p { color: var(--muted); font-size: 14px; }
+#more { margin-top: 10px; }
+footer { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+@media (min-width: 680px) {
+  .facts, .two-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .index-row { grid-template-columns: 155px minmax(0, 1fr); align-items: center; gap: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<header class="hero"><div class="shell">
+<h1>Lauren Tan：怎样放心让 AI agent 干活｜词汇、概念与用到自己 Bot 上</h1>
+<a class="video-link" href="https://x.com/huxlab/status/2132497692970598434" target="_blank" rel="noopener noreferrer">▶ 打开 X 原帖和视频</a>
+<blockquote class="hero-quote"><p>@huxlab（Hux），2026-12-14 发布</p><p>“去看这个SpaceX AI工程师1小时的课程……端到端讲透GrokBot到底该怎么真正用起来……从单agent开始，一路到loop、graph、多智能体协作、verification和agent-friendly架构。”</p></blockquote>
+<p class="related">相关的 hub 旧页：<a href="lauren-agents-guide.html"><span>hub 里已有的 Lauren 讲座词汇页（很可能是同一场的完整版，<span class="pending-badge">待核</span>）</span></a></p>
+<p class="guide">先看盲听地图，再读概念，听一遍视频，最后回来查词。</p>
+<div class="stats"><div class="stat" data-stat="map"><strong>12</strong>盲听段</div><div class="stat" data-stat="words"><strong>57</strong>单词</div><div class="stat" data-stat="phrases"><strong>38</strong>词组</div><div class="stat" data-stat="names"><strong>15</strong>专有名词</div><div class="stat" data-stat="listening"><strong>16</strong>听力难点</div><div class="stat" data-stat="concepts"><strong>13</strong>概念</div><div class="stat" data-stat="advice"><strong>9</strong>建议</div><div class="stat" data-stat="bots"><strong>13</strong>Bot 对照</div></div>
+</div></header>
+<nav class="nav" aria-label="章节导航"><div class="shell"><div class="nav-strip"><a class="pill" href="#video">视频信息</a><a class="pill" href="#map">盲听地图</a><a class="pill" href="#concepts">概念</a><a class="pill" href="#words">词汇</a><a class="pill" href="#phrases">词组</a><a class="pill" href="#names">专有名词</a><a class="pill" href="#listening">听力难点</a><a class="pill" href="#retell">复述</a><a class="pill" href="#bots">用到我的 Bot</a><a class="pill" href="#pending"><span class="pending-badge">待核</span></a><a class="pill" href="#index">总表</a></div></div></nav>
+<main class="shell">
+<section id="video" aria-labelledby="video-title"><div class="section-head"><h2 id="video-title">视频信息</h2></div>
+<div class="card"><dl class="facts"><div class="fact"><dt>讲者</dt><dd>Lauren Tan（视频通话小窗标注；自述在 Cursor 工作约 5 个月）</dd></div><div class="fact"><dt>语言</dt><dd>英语（画面带中文硬字幕，未采用）</dd></div><div class="fact"><dt>时长</dt><dd>56:09（3369 秒）</dd></div><div class="fact"><dt>语速<span class="badge">估计</span></dt><dd>约 150–180 词/分钟，偏快（估计：取转写稿词数最密的几分钟推算，转写有缺口，仅供参考）</dd></div><div class="fact"><dt>帖子作者</dt><dd>@huxlab（Hux），2026-12-14 发布</dd></div></dl></div>
+</section>
+<section id="map" aria-labelledby="map-title"><div class="section-head"><h2 id="map-title">盲听地图</h2></div>
+<div class="cards" data-items="map">
+<article class="card map-card"><span class="time">0:00–2:40</span><p>开场：AI 应当是结对搭档，不是替你想；agent 瞎猜、编造让你失去信任，就变成事事盯着的微观管理</p></article>
+<article class="card map-card"><span class="time">2:40–5:55</span><p>「信任曲线」：一年前人要盯每一步，只能带几个 agent；她五个月爬上曲线，现在 PR 自动合并，一个月上千个（自述，<span class="pending-badge">待核</span>）</p></article>
+<article class="card map-card"><span class="time">5:55–9:30</span><p>最重要的能力是「验证」：让 agent 真的运行、抓性能追踪、跑模拟器；没有验证，你自己就是瓶颈</p></article>
+<article class="card map-card"><span class="time">9:30–13:45</span><p>控制类技能和「功能地图」：教 agent 怎么操作界面、每个功能怎么到达；用它去读很差的用户反馈（只有一张图加问号）</p></article>
+<article class="card map-card"><span class="time">13:45–17:25</span><p>PStack（potato stack）的由来：从观察 agent 的失败开始，一条条加技能；技能像给新同事的入职手册</p></article>
+<article class="card map-card"><span class="time">17:25–23:50</span><p>怎么维护技能：做 eval（给 agent 的单元测试）、用子 agent 并隔离目录，评审用另一个模型当裁判，再用循环爬分到 10/10；总结成「主厨」比喻</p></article>
+<article class="card map-card"><span class="time">23:50–29:55</span><p>先在本地观察，再上云端 agent：云端 agent 自动复现 bug 反馈；别急着开几百个 agent；信任无捷径，可以 fork 她的 PStack</p></article>
+<article class="card map-card"><span class="time">29:55–36:05</span><p>新项目 vs 老项目、大公司问题人人有：给 agent 加护栏；凭感觉乱写（vibe code）的新项目风险最大；强约束让设计、产品、市场也能提交代码</p></article>
+<article class="card map-card"><span class="time">36:05–44:50</span><p>CI 与 PR 大小；禁掉易错功能和代码注释；Electron 主/渲染进程目录隔离，用依赖图在 CI 里检查；Dune 的原则：最短路径就是最佳路径</p></article>
+<article class="card map-card"><span class="time">44:50–48:10</span><p>约束分「硬」和「软」：CI/lint/编译器会让流程变红，规则和技能只能提醒；评审里重复提醒的事要变成 lint 规则</p></article>
+<article class="card map-card"><span class="time">48:10–53:25</span><p>问答：Token 成本——前期花钱重构，是否值得？对比雇人；每 token 成本与上一代模型相同（<span class="pending-badge">待核</span>）</p></article>
+<article class="card map-card"><span class="time">53:25–56:08</span><p>问答：产品团队怎么跟上；Grokbot 里每个 agent 像一个人，一个账户配一个 agent、PM 用 agent 总结夜间进度；严格架构让非工程师也能贡献</p></article>
+</div>
+</section>
+<section id="concepts" aria-labelledby="concepts-title"><div class="section-head"><h2 id="concepts-title">概念讲解</h2><button type="button" class="pill" id="toggle-concepts">全部展开</button></div>
+<div class="cards" data-items="concepts">
+<details class="card concept"><summary><span><span class="concept-title">Single agent（单个 agent）</span><span class="badge direct">视频直接讲了</span></span><span class="time">3:09</span></summary><div class="concept-body"><p>就是你一个人对着一个 AI 助手，一句一句指挥它干活。讲者说一年前大家都在这个阶段：你盯着它每一步的输出，没法同时放手管很多个，因为连一个的结果你都还信不过。</p><p>类比：你刚招一个实习生，你站在他工位边上看他做每一步。你在 ChatGPT 里一问一答、或在 Codex 里让它改一个文件，就是 single agent。</p></div></details>
+<details class="card concept"><summary><span><span class="concept-title">Loop（循环）</span><span class="badge direct">视频直接讲了</span></span><span class="time">22:23</span></summary><div class="concept-body"><p>视频里有三层“循环”：①agent 自己“做→验证→改”的循环；②人是不是“在循环里”（in the loop）——事事都要你亲自看，就是在循环里；③用 /loop 让 agent 反复跑评测，直到分数到 10/10 才停（22:23）。</p><p>类比：车间里“试产→检验→调整”的闭环；以前每一轮都要总经理亲自到场，后来总经理只看最后的合格率。</p></div></details>
+<details class="card concept"><summary><span><span class="concept-title">Graph（图）</span><span class="badge absent">视频里没有讲 agent 编排图</span></span><span class="time">42:33</span></summary><div class="concept-body"><p>据转写，视频没有讲“agent 之间怎么连成图”。出现的“图”有两个：flame graph（性能火焰图，8:21，用来看程序卡在哪）和 dependency graph（依赖图，42:33，CI 用它检查“这个目录有没有偷偷引用不该引用的目录”）。</p><p>类比：依赖图像“车间 A 的物料不准直接绕过检验流进车间 B”。帖子里说的 graph 是否另有所指，<span class="pending-badge">待核</span>。</p></div></details>
+<details class="card concept"><summary><span><span class="concept-title">Multi-agent（多智能体协作）</span><span class="badge some">视频零星讲到</span></span><span class="time">19:30</span></summary><div class="concept-body"><p>讲者没有展开一套多 agent 理论，但有三个实例：①做评测时，一个协调者派出多个子 agent，各用独立目录，且不让它们知道自己在被评估（19:30–19:43）；②另找一个不同模型的 judge agent 来打分，防止第一个模型给自己打高分（22:02）；③云端 agent（讲者说叫 Benny，<span class="pending-badge">待核</span>）自动读 bug 反馈、复现问题（25:53）。最后还说 Grokbot 里“每个 agent 像一个人”，一个账户配一个 agent，PM 可以让 agent 汇总“同事昨晚做了什么”（55:00）。</p><p>类比：主厨（你）设计厨房，副厨和各个工位各管一块（23:07）。</p></div></details>
+<details class="card concept"><summary><span><span class="concept-title">Verification（验证）</span><span class="badge core">视频的核心</span></span><span class="time">6:15</span></summary><div class="concept-body"><p>讲者认为和 agent 合作最重要的能力。意思是让 agent 真的把东西跑起来、抓性能记录、开手机模拟器、像用户一样操作，而不是“写完就说好了”。没有验证，你自己就成了验证员和瓶颈（8:59）。</p><p>它不保证代码好，但至少能确认“能用、没坏”。类比：出厂检验——不是工人说“我做好了”，而是质检按标准测一遍。</p></div></details>
+<details class="card concept"><summary><span><span class="concept-title">Skill（技能）</span><span class="badge direct">视频直接讲了</span></span><span class="time">16:06</span></summary><div class="concept-body"><p>一个让 agent 变专业的说明文件包：写清楚“在这个项目里该怎么做”。讲者把它比作给一个很会写代码但对业务一无所知的新同事做入职培训（16:06）。她的技能多半来自“观察 agent 怎么失败，然后针对性地补一条”（17:06）。</p><p>类比：SOP 加岗位说明书。ChatGPT 里的自定义指令/项目说明，和 Codex 里的 AGENTS.md，思路相近。</p></div></details>
+<details class="card concept"><summary><span><span class="concept-title">Feature map（功能地图）</span><span class="badge direct">视频直接讲了</span></span><span class="time">10:36</span></summary><div class="concept-body"><p>控制类技能里的一个文件：把产品的每个功能列出来——它在界面哪里、怎么到达、有什么快捷键、用哪个标签定位。用户反馈经常只有一张截图和几个问号，有了地图，agent 才知道“左边栏卡顿”是哪块（11:03–13:30）。</p><p>类比：工厂平面图加设备清单，新人一看就知道“3 号注塑机在哪、怎么开”。</p></div></details>
+<details class="card concept"><summary><span><span class="concept-title">Eval（评测）与 hill-climb（爬分）</span><span class="badge direct">视频直接讲了</span></span><span class="time">18:06</span></summary><div class="concept-body"><p>eval 是给 agent（或技能）做的“单元测试”：设计一组任务，看它做得对不对、给分。讲者的做法：子 agent 各自独立目录、不告诉它们在被测、另一个模型当裁判、再用 /loop 反复改直到 10/10（19:30–22:30）。</p><p>类比：新员工的上岗考试，加一个外部考官；考不过就改培训材料再考。</p></div></details>
+<details class="card concept"><summary><span><span class="concept-title">Agent-friendly architecture（对 agent 友好的架构）</span><span class="badge direct">视频直接讲了</span></span><span class="time">43:12</span></summary><div class="concept-body"><p>讲者的团队把代码库设计成：约定死板、最短路径就是正确路径、一个功能放在一个目录、禁掉容易出错的写法，违规就让自动检查亮红灯（42:22–45:50）。结果是连“最笨的 agent”也能写对，设计师、产品、市场同事也能提交改动（35:30）。</p><p>类比：把车间做成防呆：错的装法物理上装不进去（poka-yoke）。</p></div></details>
+<details class="card concept"><summary><span><span class="concept-title">Hard vs soft constraints（硬约束与软约束）</span><span class="badge direct">视频直接讲了</span></span><span class="time">45:34</span></summary><div class="concept-body"><p>硬约束：CI、lint、编译器——违规直接失败，agent 绕不过去。软约束：写在规则、技能或评审工具里的提醒，agent 有时会忘（45:34–46:00）。讲者建议：评审时每次重复叮嘱的事，要变成自动规则（47:37）。</p><p>类比：设备联锁（门不关机器不启动）vs 墙上的安全标语。</p></div></details>
+<details class="card concept"><summary><span><span class="concept-title">Trust curve（信任曲线）</span><span class="badge direct">视频直接讲了</span></span><span class="time">2:45</span></summary><div class="concept-body"><p>讲者画的图：横轴时间，纵轴信任。早期人逐个盯、少量 agent；信任上来后才敢并行、放云端，最后敢自动合并（3:00–4:15，28:22）。她说这条路“没有捷径”，因为信任是个人的（28:35）。</p><p>类比：新员工从“每件都检”到“抽检”再到“免检”。</p></div></details>
+<details class="card concept"><summary><span><span class="concept-title">Cloud agents（云端 agent）与别急着开几百个</span><span class="badge direct">视频直接讲了</span></span><span class="time">25:08</span></summary><div class="concept-body"><p>先在本地观察 agent，等控制技能和验证技能可靠，再放到云端，让它在自己的电脑里自动干活，所有同事都受益（25:08–26:47）。讲者提醒：信任没到之前就开成百上千个 agent，只是浪费 token、很贵（27:20）。</p><p>类比：先在一个车间试点，稳定了再复制到所有分厂。</p></div></details>
+<details class="card concept"><summary><span><span class="concept-title">Greenfield / Brownfield（新项目 vs 老项目）</span><span class="badge direct">视频直接讲了</span></span><span class="time">30:51</span></summary><div class="concept-body"><p>讲者认为：老项目如果护栏已经健全，agent 其实用得不错；全新的、凭感觉随手写出来的项目反而风险最大，因为没有任何约束，agent 会用最省事的方法堆出一团乱（32:38–33:50）。她提醒：这不是大公司才有的难题，现在人人都会遇到（31:06）。</p><p>类比：新厂房 vs 老厂改造；没规划的新厂区三年后比老厂还乱。</p></div></details>
+</div>
+</section>
+<section id="words" aria-labelledby="words-title"><div class="section-head"><h2 id="words-title">单词</h2></div>
+<label class="field" for="words-search"><span class="field-label">筛选关键词</span><input id="words-search" type="search" placeholder="输入英文、中文或例句关键词"></label><div class="count"><output aria-live="polite">共 57 条</output></div><p class="hint empty" hidden>没有匹配的条目。</p><div class="cards two-columns" data-items="words">
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">verification</h3><span class="ipa">/ˌvɛrɪfɪˈkeɪʃən/</span></div><span class="time">6:15</span></div>
+<p class="meaning">验证；核实（让 agent 真的跑一遍、测一遍）</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“when you work with agents is verification”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Every batch needs verification before it ships to the customer.</p><p>每一批货发给客户之前都要验证。</p></div>
+<button type="button" class="pill speak" data-say="verification" aria-label="朗读 verification" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">hallucinate</h3><span class="ipa">/həˈluːsɪneɪt/</span></div><span class="time">1:47</span></div>
+<p class="meaning">（AI）一本正经地编造</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“winging it and guessing, hallucinating, confidently”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">If the report looks too perfect, the model may be hallucinating.</p><p>如果报告好得过分，模型可能是在编造。</p></div>
+<button type="button" class="pill speak" data-say="hallucinate" aria-label="朗读 hallucinate" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">confidently</h3><span class="ipa">/ˈkɑːnfɪdəntli/</span></div><span class="time">1:50</span></div>
+<p class="meaning">很有把握地（常指错得很自信）</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“stating they found the smoking gun”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">He confidently told me the line was fixed, but it was still down.</p><p>他信誓旦旦说产线修好了，其实还停着。</p></div>
+<button type="button" class="pill speak" data-say="confidently" aria-label="朗读 confidently" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">trust</h3><span class="ipa">/trʌst/</span></div><span class="time">2:00</span></div>
+<p class="meaning">信任</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“you lose a lot of trust”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Once the supplier misses two deadlines, we lose trust.</p><p>供应商误了两次交期，我们就不信任它了。</p></div>
+<button type="button" class="pill speak" data-say="trust" aria-label="朗读 trust" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">micromanagement</h3><span class="ipa">/ˌmaɪkroʊˈmænɪdʒmənt/</span></div><span class="time">2:23</span></div>
+<p class="meaning">事无巨细的微观管理</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“is going to be micromanagement”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">I don&#x27;t want micromanagement; I want clear checkpoints.</p><p>我不想事事盯着，我要清楚的检查点。</p></div>
+<button type="button" class="pill speak" data-say="micromanagement" aria-label="朗读 micromanagement" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">bottleneck</h3><span class="ipa">/ˈbɑːtlnɛk/</span></div><span class="time">9:29</span></div>
+<p class="meaning">瓶颈（拖慢整体的那一环）</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“constantly just in the loop and being a bottleneck”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Approval from me is the bottleneck on the whole line.</p><p>整条线的瓶颈是等我签字。</p></div>
+<button type="button" class="pill speak" data-say="bottleneck" aria-label="朗读 bottleneck" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">parallelize</h3><span class="ipa">/ˈpærəlɛlaɪz/</span></div><span class="time">3:28</span></div>
+<p class="meaning">并行化；同时开多路</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“You really can&#x27;t parallelize beyond that”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">We can&#x27;t parallelize the audit, so it takes a week.</p><p>审核没法并行做，所以要一周。</p></div>
+<button type="button" class="pill speak" data-say="parallelize" aria-label="朗读 parallelize" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">ascend</h3><span class="ipa">/əˈsɛnd/</span></div><span class="time">3:46</span></div>
+<p class="meaning">攀升；一步步往上走</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“I&#x27;ve really been able to ascend this trust curve”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">The team is ascending the learning curve on the new machine.</p><p>团队正在逐步掌握新设备。</p></div>
+<button type="button" class="pill speak" data-say="ascend" aria-label="朗读 ascend" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">velocity</h3><span class="ipa">/vəˈlɑːsəti/</span></div><span class="time">5:32</span></div>
+<p class="meaning">速度；产出节奏</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“the velocity is definitely high”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Our delivery velocity doubled after we fixed the changeover.</p><p>换线问题解决后，我们的交付速度翻倍了。</p></div>
+<button type="button" class="pill speak" data-say="velocity" aria-label="朗读 velocity" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">trace</h3><span class="ipa">/treɪs/</span></div><span class="time">8:18</span></div>
+<p class="meaning">（性能）追踪记录</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“just take a trace, look at it myself”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Pull a trace of the machine log before you guess the cause.</p><p>先调出设备日志再猜原因。</p></div>
+<button type="button" class="pill speak" data-say="trace" aria-label="朗读 trace" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">flame graph</h3><span class="ipa">/fleɪm ɡræf/</span></div><span class="time">8:21</span></div>
+<p class="meaning">火焰图（程序耗时的可视化图）</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“make sense of this flame graph”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">I couldn&#x27;t make sense of this chart without the engineer.</p><p>没有工程师讲解，我看不懂这张图。</p></div>
+<button type="button" class="pill speak" data-say="flame graph" aria-label="朗读 flame graph" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">flail</h3><span class="ipa">/fleɪl/</span></div><span class="time">11:07</span></div>
+<p class="meaning">乱挥乱撞；瞎忙</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“kind of flailing around”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Without an SOP the new hire was flailing around.</p><p>没有 SOP，新人到处乱撞。</p></div>
+<button type="button" class="pill speak" data-say="flail" aria-label="朗读 flail" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">onboard</h3><span class="ipa">/ˈɑːnbɔːrd/</span></div><span class="time">16:06</span></div>
+<p class="meaning">带新人入职；让新人上手</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“they onboarded you know like five seconds ago”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">We onboard new operators in two days with a checklist.</p><p>我们用清单两天带会一个新操作员。</p></div>
+<button type="button" class="pill speak" data-say="onboard" aria-label="朗读 onboard" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">nitpick</h3><span class="ipa">/ˈnɪtpɪk/</span></div><span class="time">15:02</span></div>
+<p class="meaning">吹毛求疵地挑刺</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“I was basically nitpicking my agents to an extreme degree”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Don&#x27;t nitpick every comma; focus on the numbers.</p><p>别抠每个逗号，盯数字。</p></div>
+<button type="button" class="pill speak" data-say="nitpick" aria-label="朗读 nitpick" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">encode</h3><span class="ipa">/ɪnˈkoʊd/</span></div><span class="time">29:41</span></div>
+<p class="meaning">把经验/规则写进（系统、技能里）</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“able to encode all of that into skills”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">We encoded our quality rules into the inspection form.</p><p>我们把质量规则写进了检验表。</p></div>
+<button type="button" class="pill speak" data-say="encode" aria-label="朗读 encode" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">eval</h3><span class="ipa">/ˈiːvæl/</span></div><span class="time">18:06</span></div>
+<p class="meaning">评测（给 agent 做的测试，简称 evaluation）</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“eval is essentially like a way to”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">We run an eval on every new supplier sample.</p><p>每个新供应商的样品都要过一遍评测。</p></div>
+<button type="button" class="pill speak" data-say="eval" aria-label="朗读 eval" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">rigorous</h3><span class="ipa">/ˈrɪɡərəs/</span></div><span class="time">18:25</span></div>
+<p class="meaning">严谨的；严格的</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“how scientific and how rigorous you want to be”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">The test doesn&#x27;t need to be rigorous for a small trial.</p><p>小规模试产，测试不必太严。</p></div>
+<button type="button" class="pill speak" data-say="rigorous" aria-label="朗读 rigorous" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">hill-climb</h3><span class="ipa">/hɪl klaɪm/</span></div><span class="time">21:52</span></div>
+<p class="meaning">爬山式优化：一轮轮改、分数一轮轮涨</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“you can sort of hill climb them”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">We hill-climb the yield rate one small fix at a time.</p><p>我们一点点改，把良品率往上爬。</p></div>
+<button type="button" class="pill speak" data-say="hill-climb" aria-label="朗读 hill-climb" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">biased</h3><span class="ipa">/ˈbaɪəst/</span></div><span class="time">22:09</span></div>
+<p class="meaning">有偏见的；偏袒的</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“the first model is not being biased”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">A self-review is easily biased, so ask another team.</p><p>自评容易偏袒，让别的团队来评。</p></div>
+<button type="button" class="pill speak" data-say="biased" aria-label="朗读 biased" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">judge</h3><span class="ipa">/dʒʌdʒ/</span></div><span class="time">22:02</span></div>
+<p class="meaning">（评测里的）裁判；评分者</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“a judge agent of a different model”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">We need an outside judge for the audit score.</p><p>审核打分需要一个外部裁判。</p></div>
+<button type="button" class="pill speak" data-say="judge" aria-label="朗读 judge" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">iteration</h3><span class="ipa">/ˌɪtəˈreɪʃn/</span></div><span class="time">21:38</span></div>
+<p class="meaning">一轮迭代</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“a very similar iteration loop”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Each iteration of the sample gets closer to the spec.</p><p>样品每改一轮都更接近规格。</p></div>
+<button type="button" class="pill speak" data-say="iteration" aria-label="朗读 iteration" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">reproduce</h3><span class="ipa">/ˌriːprəˈduːs/</span></div><span class="time">26:12</span></div>
+<p class="meaning">复现（把问题重新做出来）</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“try to reproduce the bug or the user report”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">QC must reproduce the defect before we blame the supplier.</p><p>质检要先复现缺陷，才能怪供应商。</p></div>
+<button type="button" class="pill speak" data-say="reproduce" aria-label="朗读 reproduce" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">greenfield</h3><span class="ipa">/ˈɡriːnfiːld/</span></div><span class="time">32:38</span></div>
+<p class="meaning">全新起步的（新项目、新工厂）</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“greenfield applications especially are, the brand new applications”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">The greenfield plant has no legacy systems to fight with.</p><p>新工厂没有历史系统要对付。</p></div>
+<button type="button" class="pill speak" data-say="greenfield" aria-label="朗读 greenfield" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">brownfield</h3><span class="ipa">/ˈbraʊnfiːld/</span></div><span class="time">30:51</span></div>
+<p class="meaning">在老基础上改造的（老项目、老厂）</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“Brownfield applications, I think, are actually in a pretty”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Upgrading a brownfield site needs a careful shutdown plan.</p><p>改造老厂区需要仔细的停产方案。</p></div>
+<button type="button" class="pill speak" data-say="brownfield" aria-label="朗读 brownfield" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">monorepo</h3><span class="ipa">/ˈmɑːnoʊriːpoʊ/</span></div><span class="time">31:20</span></div>
+<p class="meaning">单一大代码仓库</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“we had this giant monorepo”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Think of a monorepo as one giant shared warehouse.</p><p>可以把单一大仓库想成一个超大共享仓库。</p></div>
+<button type="button" class="pill speak" data-say="monorepo" aria-label="朗读 monorepo" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">guardrail</h3><span class="ipa">/ˈɡɑːrdreɪl/</span></div><span class="time">32:09</span></div>
+<p class="meaning">护栏（防止出大事的限制）</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“build guardrails, you restrict credentials”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">We put guardrails on spending: anything over 50k needs two signatures.</p><p>我们给支出设了护栏：超过 5 万要双签。</p></div>
+<button type="button" class="pill speak" data-say="guardrail" aria-label="朗读 guardrail" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">credentials</h3><span class="ipa">/krɪˈdɛnʃlz/</span></div><span class="time">32:09</span></div>
+<p class="meaning">登录凭据（账号、密钥）</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“you restrict credentials so that your intern”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Never share your credentials with the contractor.</p><p>千万别把账号密码给承包商。</p></div>
+<button type="button" class="pill speak" data-say="credentials" aria-label="朗读 credentials" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">vibe code</h3><span class="ipa">/vaɪb koʊd/</span></div><span class="time">32:48</span></div>
+<p class="meaning">凭感觉让 AI 随手写代码，不管结构</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“if you vibe code a project, a prototype”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">A vibe-coded prototype is fine for a demo, not for production.</p><p>凭感觉做的原型演示可以，上生产不行。</p></div>
+<button type="button" class="pill speak" data-say="vibe code" aria-label="朗读 vibe code" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">havoc</h3><span class="ipa">/ˈhævək/</span></div><span class="time">32:25</span></div>
+<p class="meaning">大破坏；一片混乱</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“not cause too much havoc in your codebase”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">One wrong setting can cause havoc on the line.</p><p>一个参数设错，整条线就乱了。</p></div>
+<button type="button" class="pill speak" data-say="havoc" aria-label="朗读 havoc" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">regression</h3><span class="ipa">/rɪˈɡrɛʃn/</span></div><span class="time">35:46</span></div>
+<p class="meaning">退步；改完反而把原来好的弄坏</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“someone&#x27;s just merged the perf regression”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">The new tool fixed one defect but caused a regression elsewhere.</p><p>新工装解决了一个缺陷，却在别处引出新问题。</p></div>
+<button type="button" class="pill speak" data-say="regression" aria-label="朗读 regression" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">atomically</h3><span class="ipa">/əˈtɑːmɪkli/</span></div><span class="time">38:00</span></div>
+<p class="meaning">原子式地（一次只做一件小事、可整体撤销）</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“I like each PR to atomically describe”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Make each change atomically, so we can roll back one at a time.</p><p>每次只改一件事，这样能一件件回退。</p></div>
+<button type="button" class="pill speak" data-say="atomically" aria-label="朗读 atomically" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">revert</h3><span class="ipa">/rɪˈvɜːrt/</span></div><span class="time">38:09</span></div>
+<p class="meaning">撤销；回退到之前</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“makes it easier for me to revert changes”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">If the new supplier fails, we can revert to the old one.</p><p>新供应商不行，我们就退回老供应商。</p></div>
+<button type="button" class="pill speak" data-say="revert" aria-label="朗读 revert" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">foot gun</h3><span class="ipa">/fʊt ɡʌn/</span></div><span class="time">39:03</span></div>
+<p class="meaning">容易自己打到自己脚的功能（坑）</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“one of the biggest foot guns in React”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Manual overrides are a foot gun on this machine.</p><p>这台设备上的手动覆盖就是个自坑功能。</p></div>
+<button type="button" class="pill speak" data-say="foot gun" aria-label="朗读 foot gun" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">durable</h3><span class="ipa">/ˈdʊrəbl/</span></div><span class="time">40:05</span></div>
+<p class="meaning">持久的；长期有效的</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“I didn&#x27;t say that as like a durable”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">This is a one-time fix, not a durable rule.</p><p>这只是一次性补救，不是长期规则。</p></div>
+<button type="button" class="pill speak" data-say="durable" aria-label="朗读 durable" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">isolation</h3><span class="ipa">/ˌaɪsəˈleɪʃn/</span></div><span class="time">41:11</span></div>
+<p class="meaning">隔离</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“we have very poor isolation between processes”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Keep the hazardous process in strict isolation from packing.</p><p>危险工序要和包装严格隔离。</p></div>
+<button type="button" class="pill speak" data-say="isolation" aria-label="朗读 isolation" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">jank</h3><span class="ipa">/dʒæŋk/</span></div><span class="time">42:03</span></div>
+<p class="meaning">（界面）卡顿</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“you get into like a lot of jank”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">The screen jank annoyed the operators, so we replaced it.</p><p>屏幕卡顿让操作员很烦，所以我们换了。</p></div>
+<button type="button" class="pill speak" data-say="jank" aria-label="朗读 jank" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">dependency graph</h3><span class="ipa">/dɪˈpɛndənsi ɡræf/</span></div><span class="time">42:33</span></div>
+<p class="meaning">依赖关系图（谁用到谁）</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“where we actually check the dependency graph”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">The dependency graph shows which parts stop if one supplier fails.</p><p>依赖图显示一个供应商断供会卡住哪些零件。</p></div>
+<button type="button" class="pill speak" data-say="dependency graph" aria-label="朗读 dependency graph" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">co-located</h3><span class="ipa">/ˌkoʊ ˈloʊkeɪtɪd/</span></div><span class="time">43:51</span></div>
+<p class="meaning">放在同一处的</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“it&#x27;s all co-located in one place”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Keep the SOP co-located with the machine it covers.</p><p>SOP 要和它对应的设备放在一起。</p></div>
+<button type="button" class="pill speak" data-say="co-located" aria-label="朗读 co-located" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">conventional</h3><span class="ipa">/kənˈvɛnʃənl/</span></div><span class="time">43:16</span></div>
+<p class="meaning">按惯例的；约定俗成的</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“the way to build features is very conventional”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">We follow a conventional layout in every workshop.</p><p>每个车间都按统一的惯例布局。</p></div>
+<button type="button" class="pill speak" data-say="conventional" aria-label="朗读 conventional" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">shortcut</h3><span class="ipa">/ˈʃɔːrtkʌt/</span></div><span class="time">44:35</span></div>
+<p class="meaning">捷径；偷懒的做法</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“they like to take shortcuts really”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Operators take shortcuts when the right way is slow.</p><p>正确做法太慢时，操作员就会走捷径。</p></div>
+<button type="button" class="pill speak" data-say="shortcut" aria-label="朗读 shortcut" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">encapsulated</h3><span class="ipa">/ɪnˈkæpsjuleɪtɪd/</span></div><span class="time">44:11</span></div>
+<p class="meaning">被封装的；自成一体的</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“it&#x27;s mostly just very encapsulated there”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Each cell is encapsulated: one input, one output.</p><p>每个单元自成一体：一个输入，一个输出。</p></div>
+<button type="button" class="pill speak" data-say="encapsulated" aria-label="朗读 encapsulated" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">static analysis</h3><span class="ipa">/ˈstætɪk əˈnæləsɪs/</span></div><span class="time">47:08</span></div>
+<p class="meaning">静态分析（不运行就检查代码）</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“you rely on code and static analysis”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Static analysis checks the drawing before we cut any metal.</p><p>静态分析是在动刀之前先检查图纸。</p></div>
+<button type="button" class="pill speak" data-say="static analysis" aria-label="朗读 static analysis" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">compiler</h3><span class="ipa">/kəmˈpaɪlər/</span></div><span class="time">46:39</span></div>
+<p class="meaning">编译器（把代码翻译成可运行程序并挑错）</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“because the compiler is so strict”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">A strict compiler rejects bad code before it ever runs.</p><p>严格的编译器在代码运行前就把坏代码拒了。</p></div>
+<button type="button" class="pill speak" data-say="compiler" aria-label="朗读 compiler" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">lint</h3><span class="ipa">/lɪnt/</span></div><span class="time">45:27</span></div>
+<p class="meaning">代码风格/坏模式检查（lint 规则）</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“a lot of links for bad patterns”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">We added a lint rule so this mistake can&#x27;t happen again.</p><p>我们加了一条检查规则，这个错误不会再犯。</p></div>
+<button type="button" class="pill speak" data-say="lint" aria-label="朗读 lint" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">categorically</h3><span class="ipa">/ˌkætəˈɡɔːrɪkli/</span></div><span class="time">47:51</span></div>
+<p class="meaning">彻底地；从根本上</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“categorically eliminate this problem”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">We want to categorically eliminate rework, not just reduce it.</p><p>我们要从根本上消灭返工，而不是减少。</p></div>
+<button type="button" class="pill speak" data-say="categorically" aria-label="朗读 categorically" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">enforce</h3><span class="ipa">/ɪnˈfɔːrs/</span></div><span class="time">47:26</span></div>
+<p class="meaning">强制执行</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“enforce all of the constraints the invariance”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Who enforces the safety rules when you&#x27;re not on site?</p><p>你不在现场时，谁来强制执行安全规定？</p></div>
+<button type="button" class="pill speak" data-say="enforce" aria-label="朗读 enforce" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">code smell</h3><span class="ipa">/koʊd smɛl/</span></div><span class="time">47:37</span></div>
+<p class="meaning">代码异味（暗示设计有问题的信号）</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“you should consider that as a code smell”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Repeating the same correction is a process smell.</p><p>同一个纠正反复提，说明流程有问题。</p></div>
+<button type="button" class="pill speak" data-say="code smell" aria-label="朗读 code smell" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">anti-pattern</h3><span class="ipa">/ˌænti ˈpætərn/</span></div><span class="time">47:40</span></div>
+<p class="meaning">反模式（看似可行实则有害的做法）</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“like an anti pattern”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Fixing quality by inspection alone is an anti-pattern.</p><p>只靠检验来保证质量，是个坏套路。</p></div>
+<button type="button" class="pill speak" data-say="anti-pattern" aria-label="朗读 anti-pattern" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">migration</h3><span class="ipa">/maɪˈɡreɪʃn/</span></div><span class="time">48:00</span></div>
+<p class="meaning">迁移（把旧系统/旧做法换成新的）</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“I can talk about another migration I&#x27;ve done”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">The ERP migration took three weekends.</p><p>ERP 迁移花了三个周末。</p></div>
+<button type="button" class="pill speak" data-say="migration" aria-label="朗读 migration" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">overhead</h3><span class="ipa">/ˈoʊvərhɛd/</span></div><span class="time">50:01</span></div>
+<p class="meaning">管理开销；额外负担</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“you have so much overhead”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">A bigger team means more meetings and more overhead.</p><p>团队越大，会议和管理开销越多。</p></div>
+<button type="button" class="pill speak" data-say="overhead" aria-label="朗读 overhead" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">nimble</h3><span class="ipa">/ˈnɪmbl/</span></div><span class="time">50:12</span></div>
+<p class="meaning">灵活敏捷的</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“I think you want to stay very nimble”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">A small team can stay nimble and decide fast.</p><p>小团队可以保持灵活、决策快。</p></div>
+<button type="button" class="pill speak" data-say="nimble" aria-label="朗读 nimble" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">trade-off</h3><span class="ipa">/ˈtreɪd ɔːf/</span></div><span class="time">51:04</span></div>
+<p class="meaning">取舍；权衡</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“there&#x27;s a trade-off”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">There&#x27;s a trade-off between speed and inspection depth.</p><p>速度和检验深度之间要取舍。</p></div>
+<button type="button" class="pill speak" data-say="trade-off" aria-label="朗读 trade-off" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">Pareto frontier</h3><span class="ipa">/pəˈreɪtoʊ frʌnˈtɪr/</span></div><span class="time">52:26</span></div>
+<p class="meaning">帕累托前沿（成本与质量难以再同时变好的最优边界）</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“optimize for like that Pareto frontier of cost versus”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">We want the Pareto frontier of cost versus quality.</p><p>我们要在成本和质量之间找到最优边界。</p></div>
+<button type="button" class="pill speak" data-say="Pareto frontier" aria-label="朗读 Pareto frontier" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">orchestrate</h3><span class="ipa">/ˈɔːrkɪstreɪt/</span></div><span class="time">33:11</span></div>
+<p class="meaning">编排；统筹调度（多个 agent）</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“and you can kind of orchestrate them”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">The GM orchestrates sales, production and logistics.</p><p>总经理统筹销售、生产和物流。</p></div>
+<button type="button" class="pill speak" data-say="orchestrate" aria-label="朗读 orchestrate" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">slop</h3><span class="ipa">/slɑːp/</span></div><span class="time">3:56</span></div>
+<p class="meaning">粗制滥造的 AI 产出</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“it makes me sound like a slop artist”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Don&#x27;t send AI slop to the customer; edit it first.</p><p>别把 AI 的粗糙稿直接发给客户，先改。</p></div>
+<button type="button" class="pill speak" data-say="slop" aria-label="朗读 slop" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">flex</h3><span class="ipa">/flɛks/</span></div><span class="time">4:45</span></div>
+<p class="meaning">炫耀</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“not to kind of like flex”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">I&#x27;m not trying to flex; I just want to share the result.</p><p>我不是炫耀，只是分享结果。</p></div>
+<button type="button" class="pill speak" data-say="flex" aria-label="朗读 flex" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">sous chef</h3><span class="ipa">/ˈsuː ʃɛf/</span></div><span class="time">23:19</span></div>
+<p class="meaning">副厨</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“You have line cooks you have a sous chef”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">My deputy works like a sous chef for the whole plant.</p><p>我的副手就像整个工厂的副厨。</p></div>
+<button type="button" class="pill speak" data-say="sous chef" aria-label="朗读 sous chef" hidden>▶ 发音</button>
+</article>
+</div>
+</section>
+<section id="phrases" aria-labelledby="phrases-title"><div class="section-head"><h2 id="phrases-title">词组</h2></div>
+<label class="field" for="phrases-search"><span class="field-label">筛选关键词</span><input id="phrases-search" type="search" placeholder="输入英文、中文或例句关键词"></label><div class="count"><output aria-live="polite">共 38 条</output></div><p class="hint empty" hidden>没有匹配的条目。</p><div class="cards two-columns" data-items="phrases">
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">in the loop</h3></div><span class="time">3:09</span></div>
+<p class="meaning">事事都要你亲自参与、盯着</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“where you are very heavily in the loop”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">I don&#x27;t want to be in the loop on every purchase order.</p><p>我不想每张采购单都亲自过。</p></div>
+<button type="button" class="pill speak" data-say="in the loop" aria-label="朗读 in the loop" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">winging it</h3></div><span class="time">1:47</span></div>
+<p class="meaning">凭感觉瞎搞，没有准备</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“when you see agents just winging it and guessing”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Please don&#x27;t wing it in front of the customer.</p><p>别在客户面前即兴乱讲。</p></div>
+<button type="button" class="pill speak" data-say="winging it" aria-label="朗读 winging it" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">the smoking gun</h3></div><span class="time">1:54</span></div>
+<p class="meaning">确凿的证据；关键证据</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“stating they found the smoking gun for the hundredth time”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">We found the smoking gun: a loose sensor cable.</p><p>找到决定性原因了：传感器线松了。</p></div>
+<button type="button" class="pill speak" data-say="the smoking gun" aria-label="朗读 the smoking gun" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">look over someone&#x27;s shoulder</h3></div><span class="time">2:27</span></div>
+<p class="meaning">站在背后盯着干活</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“looking over my reports shoulders and checking”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">I don&#x27;t want to look over their shoulders every hour.</p><p>我不想每小时站在他们身后盯着。</p></div>
+<button type="button" class="pill speak" data-say="look over someone&#x27;s shoulder" aria-label="朗读 look over someone&#x27;s shoulder" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">not to flex</h3></div><span class="time">4:45</span></div>
+<p class="meaning">不是为了炫耀</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“not to kind of like flex”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Not to flex, but we passed the audit on the first try.</p><p>不是炫耀，我们一次就过了审核。</p></div>
+<button type="button" class="pill speak" data-say="not to flex" aria-label="朗读 not to flex" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">go off and (do something)</h3></div><span class="time">9:07</span></div>
+<p class="meaning">自己跑去做（做完再回来）</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“it goes off and write some code”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Send the agent off to draft the report and come back when done.</p><p>让助手去写报告，写完再回来。</p></div>
+<button type="button" class="pill speak" data-say="go off and (do something)" aria-label="朗读 go off and (do something)" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">be in the driver&#x27;s seat</h3></div><span class="time">21:04</span></div>
+<p class="meaning">亲自掌控方向</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“you want to be very in the driver sheet”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">In the early stage, I stay in the driver&#x27;s seat.</p><p>早期阶段我亲自把方向盘。</p></div>
+<button type="button" class="pill speak" data-say="be in the driver&#x27;s seat" aria-label="朗读 be in the driver&#x27;s seat" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">very hands off</h3></div><span class="time">22:34</span></div>
+<p class="meaning">基本不用人插手</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“it was very hands off actually”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Once the process is stable, I stay hands off.</p><p>流程稳定后，我就基本不插手。</p></div>
+<button type="button" class="pill speak" data-say="very hands off" aria-label="朗读 very hands off" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">go one layer deeper</h3></div><span class="time">23:49</span></div>
+<p class="meaning">再往下挖一层</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“I&#x27;m going to go try to go one layer deeper”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Let me go one layer deeper on the cost numbers.</p><p>我再往下一层看看成本数字。</p></div>
+<button type="button" class="pill speak" data-say="go one layer deeper" aria-label="朗读 go one layer deeper" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">all-in on</h3></div><span class="time">25:00</span></div>
+<p class="meaning">全力押注在某个方向</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“mostly all-in on cloud agents”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">We&#x27;re all in on the new ERP this quarter.</p><p>本季度我们全力投入新 ERP。</p></div>
+<button type="button" class="pill speak" data-say="all-in on" aria-label="朗读 all-in on" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">pay dividends</h3></div><span class="time">51:27</span></div>
+<p class="meaning">带来长期回报</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“this pays a lot of dividends as well”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Training operators now will pay dividends next year.</p><p>现在培训操作员，明年就有回报。</p></div>
+<button type="button" class="pill speak" data-say="pay dividends" aria-label="朗读 pay dividends" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">level up your whole team</h3></div><span class="time">25:29</span></div>
+<p class="meaning">把整个团队的水平提上去</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“it actually levels up your whole team”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">A good SOP levels up the whole team, not one person.</p><p>好 SOP 提升的是整个团队，不是一个人。</p></div>
+<button type="button" class="pill speak" data-say="level up your whole team" aria-label="朗读 level up your whole team" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">waste tokens</h3></div><span class="time">27:26</span></div>
+<p class="meaning">白白浪费 AI 用量</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“you&#x27;re just going to waste a lot of tokens”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Don&#x27;t waste tokens by pasting the whole file every time.</p><p>别每次都贴整份文件，白费用量。</p></div>
+<button type="button" class="pill speak" data-say="waste tokens" aria-label="朗读 waste tokens" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">there&#x27;s no shortcut</h3></div><span class="time">28:35</span></div>
+<p class="meaning">没有捷径</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“there&#x27;s really no shortcut for going from here to there”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">There&#x27;s no shortcut to building trust with a new supplier.</p><p>和新供应商建立信任没有捷径。</p></div>
+<button type="button" class="pill speak" data-say="there&#x27;s no shortcut" aria-label="朗读 there&#x27;s no shortcut" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">fork it, make it your own</h3></div><span class="time">29:21</span></div>
+<p class="meaning">复制一份，改成自己的</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“kind of fork it, make it your own”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Take the template, fork it, and make it your own.</p><p>拿这个模板，复制一份改成你自己的。</p></div>
+<button type="button" class="pill speak" data-say="fork it, make it your own" aria-label="朗读 fork it, make it your own" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">X problems are now everybody&#x27;s problems</h3></div><span class="time">31:06</span></div>
+<p class="meaning">原来只有大公司才有的问题，现在人人都有</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“big tech company problems are now everybody&#x27;s problems”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Big-factory quality problems are now every small supplier&#x27;s problems.</p><p>大厂的质量问题现在成了每个小供应商的问题。</p></div>
+<button type="button" class="pill speak" data-say="X problems are now everybody&#x27;s problems" aria-label="朗读 X problems are now everybody&#x27;s problems" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">wipe production</h3></div><span class="time">32:09</span></div>
+<p class="meaning">把线上生产环境搞没</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“your intern doesn&#x27;t wipe your production”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Restrict access so nobody can wipe production data.</p><p>限制权限，免得有人删掉生产数据。</p></div>
+<button type="button" class="pill speak" data-say="wipe production" aria-label="朗读 wipe production" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">wake up in the middle of the night and worry</h3></div><span class="time">35:43</span></div>
+<p class="meaning">半夜惊醒担心</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“wake up at night in the middle of the night”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">I don&#x27;t want to wake up at night worrying about the shipment.</p><p>我不想半夜醒来担心那批货。</p></div>
+<button type="button" class="pill speak" data-say="wake up in the middle of the night and worry" aria-label="朗读 wake up in the middle of the night and worry" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">absorb the annoyance</h3></div><span class="time">35:56</span></div>
+<p class="meaning">把麻烦自己吞下</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“agents absorb all of that annoyance”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Good systems absorb the annoyance so people don&#x27;t have to.</p><p>好系统把麻烦吃掉，人就不用受罪。</p></div>
+<button type="button" class="pill speak" data-say="absorb the annoyance" aria-label="朗读 absorb the annoyance" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">the shortest path is the best path</h3></div><span class="time">44:27</span></div>
+<p class="meaning">最短的路就应该是最对的路</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“the shortest path is the best path”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Design the process so the shortest path is the right path.</p><p>把流程设计成：最省事的做法就是正确做法。</p></div>
+<button type="button" class="pill speak" data-say="the shortest path is the best path" aria-label="朗读 the shortest path is the best path" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">a hard constraint</h3></div><span class="time">45:45</span></div>
+<p class="meaning">硬性约束（违反就做不成）</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“a hard constraint where the agent can&#x27;t”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">The machine has a hard constraint: it won&#x27;t start with the door open.</p><p>设备有硬约束：门开着就启动不了。</p></div>
+<button type="button" class="pill speak" data-say="a hard constraint" aria-label="朗读 a hard constraint" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">make CI red</h3></div><span class="time">45:40</span></div>
+<p class="meaning">让自动检查亮红灯、不通过</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“These two actually make CI red”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">A failed inspection makes the batch red and stops shipping.</p><p>检验不合格，这批货就亮红灯、不能发。</p></div>
+<button type="button" class="pill speak" data-say="make CI red" aria-label="朗读 make CI red" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">stuck in code review land</h3></div><span class="time">47:22</span></div>
+<p class="meaning">困在靠人逐行评审的泥潭里</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“stuck in code review land”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">We&#x27;re stuck in approval land; every form needs three signatures.</p><p>我们陷在审批泥潭里，每张表三个签字。</p></div>
+<button type="button" class="pill speak" data-say="stuck in code review land" aria-label="朗读 stuck in code review land" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">turn this into a lint rule</h3></div><span class="time">47:50</span></div>
+<p class="meaning">把它变成自动检查规则</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“How do I turn this into a lint rule?”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Turn this reminder into a system check, not an email.</p><p>把这个提醒变成系统检查，别再发邮件。</p></div>
+<button type="button" class="pill speak" data-say="turn this into a lint rule" aria-label="朗读 turn this into a lint rule" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">break the bank</h3></div><span class="time">49:14</span></div>
+<p class="meaning">花很多钱</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“without, you know, breaking the bank”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">You can improve quality without breaking the bank.</p><p>不花大钱也能提升质量。</p></div>
+<button type="button" class="pill speak" data-say="break the bank" aria-label="朗读 break the bank" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">stay lean</h3></div><span class="time">49:45</span></div>
+<p class="meaning">保持精简</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“you want to be very lean”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">We want to stay lean and not hire for every task.</p><p>我们想保持精简，不为每件事招人。</p></div>
+<button type="button" class="pill speak" data-say="stay lean" aria-label="朗读 stay lean" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">start local</h3></div><span class="time">24:36</span></div>
+<p class="meaning">先在本地小范围起步</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“I would definitely start local”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Start local: pilot it in one workshop first.</p><p>先小范围试：先在一个车间试点。</p></div>
+<button type="button" class="pill speak" data-say="start local" aria-label="朗读 start local" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">bring up the application</h3></div><span class="time">24:41</span></div>
+<p class="meaning">把程序跑起来</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“have your agent bring up the application”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Have the vendor bring up the system in our test environment.</p><p>让供应商在测试环境里把系统跑起来。</p></div>
+<button type="button" class="pill speak" data-say="bring up the application" aria-label="朗读 bring up the application" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">pull the agent to a different latent space</h3></div><span class="time">16:33</span></div>
+<p class="meaning">把模型引到更“聪明”的区域（好的提示/技能会改变它的表现）</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“pull the agent to a different latent space”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">A good brief pulls the team into a better mindset.</p><p>一份好的任务说明能把团队带进更好的状态。</p></div>
+<button type="button" class="pill speak" data-say="pull the agent to a different latent space" aria-label="朗读 pull the agent to a different latent space" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">have no clue</h3></div><span class="time">12:49</span></div>
+<p class="meaning">完全没头绪</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“your agent is like I have no clue”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Without the drawing, the new hire has no clue.</p><p>没有图纸，新人完全没头绪。</p></div>
+<button type="button" class="pill speak" data-say="have no clue" aria-label="朗读 have no clue" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">keep looping on this</h3></div><span class="time">22:23</span></div>
+<p class="meaning">一直循环改，直到达标</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“keep looping on this eval until”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Keep looping on the sample until it passes inspection.</p><p>样品反复改，直到过检为止。</p></div>
+<button type="button" class="pill speak" data-say="keep looping on this" aria-label="朗读 keep looping on this" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">the dumbest agent</h3></div><span class="time">44:18</span></div>
+<p class="meaning">最“笨”的 agent（门槛最低的情形）</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“it&#x27;s designed again for the dumbest agent”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Write the SOP for the least experienced operator.</p><p>SOP 要按最没经验的操作员来写。</p></div>
+<button type="button" class="pill speak" data-say="the dumbest agent" aria-label="朗读 the dumbest agent" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">a rich source of context</h3></div><span class="time">37:58</span></div>
+<p class="meaning">丰富的背景信息来源</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“the Git history is a very rich source of context”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Old order records are a rich source of context for new staff.</p><p>老订单记录是新人了解背景的好材料。</p></div>
+<button type="button" class="pill speak" data-say="a rich source of context" aria-label="朗读 a rich source of context" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">keep up</h3></div><span class="time">53:36</span></div>
+<p class="meaning">跟得上节奏</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“other functions of your company keeping up”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Can the finance team keep up with our new speed?</p><p>财务团队跟得上我们新的速度吗？</p></div>
+<button type="button" class="pill speak" data-say="keep up" aria-label="朗读 keep up" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">one agent per account</h3></div><span class="time">55:02</span></div>
+<p class="meaning">每个客户账户一个 agent</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“you have one agent per account that you manage”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">We assign one agent per account, like one sales rep per client.</p><p>每个客户账户配一个 agent，就像每个客户配一个业务员。</p></div>
+<button type="button" class="pill speak" data-say="one agent per account" aria-label="朗读 one agent per account" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">I&#x27;ve been yapping</h3></div><span class="time">48:34</span></div>
+<p class="meaning">我一直在絮叨（口语，说太多了）</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“I think I&#x27;ve been yapping for quite a lot”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">Sorry, I&#x27;ve been yapping; what questions do you have?</p><p>不好意思我说太多了，你们有什么问题？</p></div>
+<button type="button" class="pill speak" data-say="I&#x27;ve been yapping" aria-label="朗读 I&#x27;ve been yapping" hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">plays to how (agents) ...</h3></div><span class="time">44:31</span></div>
+<p class="meaning">正好契合……的习性</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“plays exactly to how agents love to write code”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">This layout plays to how our operators already work.</p><p>这个布局正好符合操作员的现有习惯。</p></div>
+<button type="button" class="pill speak" data-say="plays to how (agents) ..." aria-label="朗读 plays to how (agents) ..." hidden>▶ 发音</button>
+</article>
+<article class="card term">
+<div class="card-head"><div><h3 class="term-title" lang="en">you are the verifier</h3></div><span class="time">8:59</span></div>
+<p class="meaning">没有验证技能时，验证的人就是你</p>
+<blockquote class="term-quote"><span>原话</span> <em lang="en">“you don&#x27;t have a verification skill you are the verifier”</em></blockquote>
+<div class="example"><h4>职场例句</h4><p lang="en">If we have no test, I&#x27;m the tester.</p><p>没有测试流程，我就成了测试员。</p></div>
+<button type="button" class="pill speak" data-say="you are the verifier" aria-label="朗读 you are the verifier" hidden>▶ 发音</button>
+</article>
+</div>
+</section>
+<section id="names" aria-labelledby="names-title"><div class="section-head"><h2 id="names-title">专有名词</h2></div>
+<div class="cards two-columns" data-items="names">
+<article class="card"><div class="card-head"><div><h3>Lauren Tan</h3></div><span class="time">0:00</span></div><p>本场讲者。视频通话小窗标注「Lauren Tan」；她说自己约 5 个月前加入 Cursor（讲者自述）。帖子称她是「SpaceX AI 工程师」，她也提到「Cursor and SpaceX AI」，二者关系<span class="pending-badge">待核</span>。</p></article>
+<article class="card"><div class="card-head"><div><h3>Cursor</h3></div><span class="time">7:26</span></div><p>一款 AI 写代码的编辑器/平台；Lauren 说自己在这里工作，并用它做示例。</p></article>
+<article class="card"><div class="card-head"><div><h3>SpaceX AI</h3></div><span class="time">52:26</span></div><p>讲者在 52:26 附近说到「cursor and SpaceX AI」，说明两者有关联；具体关系视频没讲，<span class="pending-badge">待核</span>。</p></article>
+<article class="card"><div class="card-head"><div><h3>Grokbot</h3></div><span class="time">32:57</span></div><p>讲者说是「昨天刚发布的新应用」，可以让你创建各有自己身份的 agent 并统筹调度（约 33:00）。她团队的项目也叫这个名字。</p></article>
+<article class="card"><div class="card-head"><div><h3>PStack（P-Stack）</h3></div><span class="time">14:00</span></div><p>讲者自制的 agent 技能包插件，字幕多写作 PSAC/PStack；她说名字来自「potato stack」，灵感来自 YC CEO Garry Tan 的 gstack（<span class="pending-badge">待核</span>拼写）。</p></article>
+<article class="card"><div class="card-head"><div><h3>Garry Tan</h3></div><span class="time">14:12</span></div><p>Y Combinator CEO，视频中被称作 PStack 的灵感来源（讲者原话为 Gary 10，转写不准，<span class="pending-badge">待核</span>）。</p></article>
+<article class="card"><div class="card-head"><div><h3>Chrome DevTools / CDP</h3></div><span class="time">10:02</span></div><p>Chrome 开发者工具及其远程控制协议，用来让 agent 控制网页/Electron 应用并抓性能记录。</p></article>
+<article class="card"><div class="card-head"><div><h3>Electron</h3></div><span class="time">41:15</span></div><p>用网页技术做桌面软件的框架；Cursor 和 Grokbot 桌面端都用它。</p></article>
+<article class="card"><div class="card-head"><div><h3>React / useEffect</h3></div><span class="time">39:03</span></div><p>常见网页界面库；useEffect 是其中一个容易出错的功能，讲者团队在 Dune/Grokbot 里把它禁了。</p></article>
+<article class="card"><div class="card-head"><div><h3>Dune</h3></div><span class="time">38:42</span></div><p>讲者团队给 Grokbot 搭的代码架构代号（字幕写作 Dune，<span class="pending-badge">待核</span>）；核心思想是用严格约束让最笨的 agent 也写得对。</p></article>
+<article class="card"><div class="card-head"><div><h3>Benny / Bugbot（<span class="pending-badge">待核</span>）</h3></div><span class="time">25:53</span></div><p>讲者说的一个云端 agent：自动读 bug 反馈、在云端电脑上跑软件复现问题（转写写作 Benny；另一处提到 bug bot，是否同一个<span class="pending-badge">待核</span>）。</p></article>
+<article class="card"><div class="card-head"><div><h3>Bugbot（bug bot）</h3></div><span class="time">45:51</span></div><p>Cursor 的代码审查工具，会按规则检查每个 PR；在 CI 之外属于「软约束」一层（转写写作 bug bot）。</p></article>
+<article class="card"><div class="card-head"><div><h3>Rust</h3></div><span class="time">46:39</span></div><p>以编译器严格著称的编程语言，讲者说它因为“编译器管得严”在 agent 时代重新流行。</p></article>
+<article class="card"><div class="card-head"><div><h3>Meta</h3></div><span class="time">31:14</span></div><p>讲者的前雇主（她说「when I was working at Meta」），用来比喻“上万工程师的大公司问题”。</p></article>
+<article class="card"><div class="card-head"><div><h3>pretext（<span class="pending-badge">待核</span>）</h3></div><span class="time">36:50</span></div><p>讲者提到驱动列表虚拟化的一个新库，转写写作 pre-text/pretext，拼写<span class="pending-badge">待核</span>。</p></article>
+</div>
+</section>
+<section id="listening" aria-labelledby="listening-title"><div class="section-head"><h2 id="listening-title">听力难点</h2></div>
+<p class="hint">听感列是按字幕写法和美式口语规律推断的，没有逐句对照音频核对，以你自己的耳朵为准。</p><div class="cards two-columns" data-items="listening">
+<article class="card">
+<div class="card-head"><div><span class="badge contracted">缩读</span></div><span class="time">0:18</span></div>
+<dl class="comparison">
+<div><dt>听到的</dt><dd lang="en">you wanna put AI everywhere</dd></div>
+<div><dt>标准写法</dt><dd lang="en">you want to put AI everywhere</dd></div>
+</dl>
+<p>wanna = want to 的快读，want 的 t 几乎吞掉，to 弱成 /tə/。</p><blockquote class="term-quote"><span>原话</span> <em lang="en">“you wanna put AI everywhere”</em></blockquote>
+</article>
+<article class="card">
+<div class="card-head"><div><span class="badge contracted">缩读</span></div><span class="time">4:45</span></div>
+<dl class="comparison">
+<div><dt>听到的</dt><dd lang="en">not to kinda like flex</dd></div>
+<div><dt>标准写法</dt><dd lang="en">not to kind of like flex</dd></div>
+</dl>
+<p>kind of 常读成 kinda /ˈkaɪndə/，of 弱化成 /ə/。</p><blockquote class="term-quote"><span>原话</span> <em lang="en">“not to kind of like flex”</em></blockquote>
+</article>
+<article class="card">
+<div class="card-head"><div><span class="badge contracted">缩读</span></div><span class="time">2:23</span></div>
+<dl class="comparison">
+<div><dt>听到的</dt><dd lang="en">I&#x27;m gonna be in</dd></div>
+<div><dt>标准写法</dt><dd lang="en">I&#x27;m going to be in</dd></div>
+</dl>
+<p>going to → gonna /ˈɡʌnə/，口语里几乎不会读完整。</p><blockquote class="term-quote"><span>原话</span> <em lang="en">“the mode of operation I&#x27;m going to be in”</em></blockquote>
+</article>
+<article class="card">
+<div class="card-head"><div><span class="badge flap">闪音</span></div><span class="time">2:27</span></div>
+<dl class="comparison">
+<div><dt>听到的</dt><dd lang="en">a lodda time</dd></div>
+<div><dt>标准写法</dt><dd lang="en">a lot of time</dd></div>
+</dl>
+<p>lot of 连读，t 变闪音 /ɾ/，of 弱成 /əv/ 甚至 /ə/：/ə ˈlɑːɾə taɪm/。</p><blockquote class="term-quote"><span>原话</span> <em lang="en">“spend a lot of time looking over”</em></blockquote>
+</article>
+<article class="card">
+<div class="card-head"><div><span class="badge dropped">吞音</span></div><span class="time">1:54</span></div>
+<dl class="comparison">
+<div><dt>听到的</dt><dd lang="en">fer the HUN-drədth time</dd></div>
+<div><dt>标准写法</dt><dd lang="en">for the hundredth time</dd></div>
+</dl>
+<p>hundredth /ˈhʌndrədθ/ 末尾 -dth 辅音挤在一起，常听成「hun-dret」；for 弱成 /fər/。</p><blockquote class="term-quote"><span>原话</span> <em lang="en">“for the hundredth time”</em></blockquote>
+</article>
+<article class="card">
+<div class="card-head"><div><span class="badge stress">重音</span></div><span class="time">6:15</span></div>
+<dl class="comparison">
+<div><dt>听到的</dt><dd lang="en">verifiCAtion（重音在 CA）</dd></div>
+<div><dt>标准写法</dt><dd lang="en">verification</dd></div>
+</dl>
+<p>重音落在倒数第三个音节：/ˌvɛrɪfɪˈkeɪʃən/；-tion 都是 -ʃən。</p><blockquote class="term-quote"><span>原话</span> <em lang="en">“when you work with agents is verification”</em></blockquote>
+</article>
+<article class="card">
+<div class="card-head"><div><span class="badge stress">重音</span></div><span class="time">1:47</span></div>
+<dl class="comparison">
+<div><dt>听到的</dt><dd lang="en">huh-LOO-si-nay-ting</dd></div>
+<div><dt>标准写法</dt><dd lang="en">hallucinating</dd></div>
+</dl>
+<p>重音在 lu，开头 ha- 弱成 /hə/；-ing 常读成 /ɪn/。</p><blockquote class="term-quote"><span>原话</span> <em lang="en">“winging it and guessing, hallucinating, confidently”</em></blockquote>
+</article>
+<article class="card">
+<div class="card-head"><div><span class="badge stress">重音</span></div><span class="time">41:44</span></div>
+<dl class="comparison">
+<div><dt>听到的</dt><dd lang="en">SIX-teen mil-li-secs</dd></div>
+<div><dt>标准写法</dt><dd lang="en">16 milliseconds</dd></div>
+</dl>
+<p>数字 sixteen 在名词前重音前移成 SIXteen；millisecond 听起来像 mil-li-SEC-ond。</p><blockquote class="term-quote"><span>原话</span> <em lang="en">“has to be done in 16 milliseconds”</em></blockquote>
+</article>
+<article class="card">
+<div class="card-head"><div><span class="badge dropped">吞音</span></div><span class="time">40:05</span></div>
+<dl class="comparison">
+<div><dt>听到的</dt><dd lang="en">I didn&#x27; say that</dd></div>
+<div><dt>标准写法</dt><dd lang="en">I didn&#x27;t say that</dd></div>
+</dl>
+<p>didn&#x27;t 里的 t 被喉塞音取代 /ˈdɪʔnt/ 或几乎不发；注意是否听到 n&#x27;t 才判断否定。</p><blockquote class="term-quote"><span>原话</span> <em lang="en">“I didn&#x27;t say that as like a durable”</em></blockquote>
+</article>
+<article class="card">
+<div class="card-head"><div><span class="badge contracted">缩读</span></div><span class="time">3:28</span></div>
+<dl class="comparison">
+<div><dt>听到的</dt><dd lang="en">&#x27;cuz again, you don&#x27;t have that trust</dd></div>
+<div><dt>标准写法</dt><dd lang="en">because, again, you don&#x27;t have that trust</dd></div>
+</dl>
+<p>because 在口语里常弱成 &#x27;cause /kəz/。</p><blockquote class="term-quote"><span>原话</span> <em lang="en">“because, again, you don&#x27;t have that trust”</em></blockquote>
+</article>
+<article class="card">
+<div class="card-head"><div><span class="badge caption">字幕误识</span></div><span class="time">11:46</span></div>
+<dl class="comparison">
+<div><dt>听到的</dt><dd lang="en">PSAC / P-Stack / Piece that</dd></div>
+<div><dt>标准写法</dt><dd lang="en">PStack（potato stack）</dd></div>
+</dl>
+<p>字幕里同一个词被写成 PSAC、PStack、piece that，是语音识别误写；以 P-stack 为准，<span class="pending-badge">待核</span>。</p><blockquote class="term-quote"><span>原话</span> <em lang="en">“PSAC the plugin that I&#x27;ve made”</em></blockquote>
+</article>
+<article class="card">
+<div class="card-head"><div><span class="badge caption">字幕误识</span></div><span class="time">45:27</span></div>
+<dl class="comparison">
+<div><dt>听到的</dt><dd lang="en">a lot of links for bad patterns</dd></div>
+<div><dt>标准写法</dt><dd lang="en">a lot of lints for bad patterns</dd></div>
+</dl>
+<p>字幕写 links，上下文是代码检查工具 lint；lint 和 link 听起来相近。</p><blockquote class="term-quote"><span>原话</span> <em lang="en">“We have a lot of links for bad patterns”</em></blockquote>
+</article>
+<article class="card">
+<div class="card-head"><div><span class="badge caption">字幕误识</span></div><span class="time">21:04</span></div>
+<dl class="comparison">
+<div><dt>听到的</dt><dd lang="en">in the driver sheet</dd></div>
+<div><dt>标准写法</dt><dd lang="en">in the driver&#x27;s seat</dd></div>
+</dl>
+<p>字幕写成 sheet，实际应是 seat；seat 的 /siːt/ 与 sheet 的 /ʃiːt/ 易混。</p><blockquote class="term-quote"><span>原话</span> <em lang="en">“you want to be very in the driver sheet”</em></blockquote>
+</article>
+<article class="card">
+<div class="card-head"><div><span class="badge fast">语速快</span></div><span class="time">41:08</span></div>
+<dl class="comparison">
+<div><dt>听到的</dt><dd lang="en">（听上去像快速念过去）</dd></div>
+<div><dt>标准写法</dt><dd lang="en">main thread / renderer thread 一段</dd></div>
+</dl>
+<p>讲者在解释 Electron 主线程和渲染线程时语速最快、术语密集（41:08–42:10）。建议先看本页概念讲解，再盲听这一分钟。</p><blockquote class="term-quote"><span>原话</span> <em lang="en">“you have a renderer thread that renders your UI”</em></blockquote>
+</article>
+<article class="card">
+<div class="card-head"><div><span class="badge linking">连读</span></div><span class="time">52:26</span></div>
+<dl class="comparison">
+<div><dt>听到的</dt><dd lang="en">pə-RAY-doh fruhn-TEER</dd></div>
+<div><dt>标准写法</dt><dd lang="en">Pareto frontier</dd></div>
+</dl>
+<p>Pareto 重音在 -RE- /pəˈreɪtoʊ/（t 常闪成 d）；frontier 重音在最后 /frʌnˈtɪr/。</p><blockquote class="term-quote"><span>原话</span> <em lang="en">“optimize for like that Pareto frontier of cost versus”</em></blockquote>
+</article>
+<article class="card">
+<div class="card-head"><div><span class="badge omission">省略</span></div><span class="time">1:04</span></div>
+<dl class="comparison">
+<div><dt>听到的</dt><dd lang="en">（可以忽略的“you know, like”）</dd></div>
+<div><dt>标准写法</dt><dd lang="en">so you know, like I&#x27;ve tried the thing</dd></div>
+</dl>
+<p>口语里 you know / like / I mean 是填充词，不带信息；盲听时听到可以直接略过，抓后面的名词和动词。</p><blockquote class="term-quote"><span>原话</span> <em lang="en">“So you know, like I&#x27;ve tried the thing”</em></blockquote>
+</article>
+</div>
+</section>
+<section id="retell" aria-labelledby="retell-title"><div class="section-head"><h2 id="retell-title">大白话复述</h2></div>
+<div class="card retell"><p>这是一场约 56 分钟的线上分享，讲者 Lauren Tan 讲的是一个问题：怎样才能放心地让 AI agent 替你干活？</p><p>她先说自己的亲身感受。用 AI 写代码，确实省了写的时间，却要花更多时间检查它做的东西。更糟的是，agent 常常瞎猜、编造，信誓旦旦地说“找到问题了”，结果根本不是。一次次下来，你就不再信任它，只能事无巨细地盯着，等于把自己变成了微观管理者。</p><p>于是她画了一条“信任曲线”。一年前，大家只能同时带几个 agent，每一步都要看；而她在最近五个月里一路爬上去，现在睡一觉起来，二十来个改动已经被 agent 自动合并，她回头只做抽查。她强调这不是炫耀，是想说明路线图。</p><p>她的第一条建议是“验证”。让 agent 真的把东西跑起来：抓性能记录、开模拟器、像用户一样点界面。如果没有这一步，你自己就是那个验证员，也就是瓶颈。她做了一套“控制技能”，教 agent 操作应用，还配了一张“功能地图”，让它知道每个功能在界面哪里。这样，即使用户反馈只有一张截图加几个问号，agent 也能知道从哪里查起。</p><p>第二条建议是用“技能”传授经验。她把技能比作给一个会写代码、但完全不懂你们业务的新同事做入职培训。她的技能包多半是从观察 agent 失败的方式中一点点长出来的。怎么知道技能有用？她给技能做“评测”：让子 agent 在互相隔离的目录里跑，不告诉它们正在被考核，再找另一个模型当裁判打分，最后让 agent 循环改进，直到满分。</p><p>第三条是先本地、后云端。先在自己电脑上看着 agent 工作，等验证可靠了，再把它放到云端自动处理，比如自动复现用户报告的问题。她提醒，信任没到之前不要一口气开上百个 agent，只会烧钱。</p><p>第四条是把代码库本身变成护栏。她的团队禁掉了容易出错的写法，甚至禁了代码注释；把不同进程的代码分目录，用依赖图在自动检查里卡住乱引用；一个功能放在一个目录里，“最短的路就是最对的路”。她把规则分成“硬”和“软”：自动检查亮红灯是硬的，技能和提示是软的，agent 可能忘。如果你发现自己在评审里一遍遍说同样的话，就该把它改成自动规则。</p><p>最后在问答里，她谈到成本：前期重构要花不少 token，但对比雇人、比起变成上万人的大公司，这笔投入换来的是：设计师、产品和市场同事也能放心提交改动，而不会半夜被事故叫醒。她还说，Grokbot 里每个 agent 像一个人，可以一个账户配一个 agent，产品经理甚至可以让 agent 汇总同事昨晚做了什么。</p><p>所以整节课可以压成一句话：先让 agent 能被验证，再靠技能和硬规则把经验固化下来，最后才放手扩大规模。</p></div>
+</section>
+<section id="bots" aria-labelledby="bots-title"><div class="section-head"><h2 id="bots-title">用到我的 Bot</h2></div>
+<p class="hint">以下只是建议，没有改动任何 bot</p><h3 class="subhead">讲者的建议</h3><div class="cards two-columns" data-items="advice">
+<article class="card"><div class="card-head"><div><h3>A1 · 先建立验证，再谈放权</h3></div><span class="time">6:15</span></div><p>没有验证，你自己就是验证员和瓶颈；先让 agent 能真的运行、取证。</p><p><strong>怎么用</strong>　每个 bot 交付时附上“怎么验证的、证据在哪”；Lily 只看证据，不再逐条追问。</p></article>
+<article class="card"><div class="card-head"><div><h3>A2 · 把反复纠正变成技能</h3></div><span class="time">16:06</span></div><p>技能像入职手册；多从观察 agent 的失败里长出来，不要一次写完。</p><p><strong>怎么用</strong>　每次 Lily 纠正一次，就让对应 bot 把这条写进它自己的规则里，并注明日期和原因。</p></article>
+<article class="card"><div class="card-head"><div><h3>A3 · 给技能做评测，用另一个裁判</h3></div><span class="time">22:02</span></div><p>评测像 agent 的单元测试；评审用不同的模型/agent，被测者不知道在被测。</p><p><strong>怎么用</strong>　门下省的复核按固定评分清单；偶尔不告知来源地抽查一次交付。</p></article>
+<article class="card"><div class="card-head"><div><h3>A4 · 先本地盯着，再放云端，最后才放手</h3></div><span class="time">24:36</span></div><p>信任是一步步爬上来的；没信任前别开一大堆 agent。</p><p><strong>怎么用</strong>　新增定时任务/例程，先“只提醒不动手”跑几次，可靠了再让它自动做；外发和付款始终保留人工确认。</p></article>
+<article class="card"><div class="card-head"><div><h3>A5 · 给 agent 一张功能地图</h3></div><span class="time">10:36</span></div><p>告诉 agent 每个功能在哪里、怎么到达、怎么识别。</p><p><strong>怎么用</strong>　为学习 hub、Notion 知识库、飞书/邮箱等常用系统各写一页“在哪里、怎么操作、常见坑”。</p></article>
+<article class="card"><div class="card-head"><div><h3>A6 · 硬约束胜过软提醒</h3></div><span class="time">45:34</span></div><p>能用自动检查的就不靠提醒；评审里重复说的话要变成规则。</p><p><strong>怎么用</strong>　把“不外发未批准的消息、不让 Codex 读隐私、承诺要登记”等做成发出前的自动检查/清单。</p></article>
+<article class="card"><div class="card-head"><div><h3>A7 · 最短路径就是正确路径</h3></div><span class="time">44:27</span></div><p>把环境设计成最省事的做法就是对的做法；强约束让非专家也能贡献。</p><p><strong>怎么用</strong>　给每类任务做一个固定模板（交付页、报告、提醒），照模板填就合规。</p></article>
+<article class="card"><div class="card-head"><div><h3>A8 · 每个 agent 像一个人，各管一块</h3></div><span class="time">55:00</span></div><p>一个账户/一块事务配一个 agent，PM 用 agent 汇总进度。</p><p><strong>怎么用</strong>　军机处每天汇总各 bot 的交付状态，Lily 只看一页总览。</p></article>
+<article class="card"><div class="card-head"><div><h3>A9 · 记录就是上下文</h3></div><span class="time">37:58</span></div><p>每个小改动单独记录，git 历史是很好的背景材料，也方便回退。</p><p><strong>怎么用</strong>　各 bot 的交付、纠正、教训按条记录，下次开工先读。</p></article>
+</div><h3 class="subhead">逐个 Bot 对照</h3><div class="cards two-columns" data-items="bots">
+<article class="card"><div class="card-head"><div><h3>军机处</h3><span class="badge">对应建议 A8</span></div><span class="time">23:07</span></div><p>总管，最接近视频里的“主厨/协调者”（视频没有出现 Chief of Staff 一词）</p><div class="bot-block done"><h4>已经在做</h4><p>把共享规则（Codex 用法、隐私纪律、承诺登记）统一下发给各 bot，相当于把规矩写成制度而不是口头交代。</p></div><div class="bot-block diff"><h4>差别</h4><p>讲者的规则多半由 CI 自动拦截；军机处的规则主要靠各 bot 自觉读到并遵守。</p></div><div class="bot-block suggestion"><h4>建议</h4><p>把最关键的 3–5 条整理成一页「上岗清单」，各 bot 交付时写明“已核对第几条”；军机处每周抽查一次，并按 A8 做一页汇总。</p></div></article>
+<article class="card"><div class="card-head"><div><h3>门下省</h3><span class="badge">对应建议 A3</span></div><span class="time">22:02</span></div><p>审核官，负责独立复核</p><div class="bot-block done"><h4>已经在做</h4><p>独立复核、按承诺登记表核对实物证据、不合格就封驳，这正是视频里“找另一个裁判”的做法。</p></div><div class="bot-block diff"><h4>差别</h4><p>讲者把评审做成有分数的评测，且被测者不知道被测；门下省目前多是按事项判断（<span class="pending-badge">待核</span>）。</p></div><div class="bot-block suggestion"><h4>建议</h4><p>为常复核的几类交付（学习页、报告、对外消息）各写一张 5–10 条的评分清单，把每次封驳的原因累积为新条款；偶尔不告知来源地抽查。</p></div></article>
+<article class="card"><div class="card-head"><div><h3>尚书省</h3><span class="badge">对应建议 A1</span></div><span class="time">8:59</span></div><p>工作助理</p><div class="bot-block done"><h4>已经在做</h4><p>交付附证据位置，并交门下省复核。</p></div><div class="bot-block diff"><h4>差别</h4><p>它的工作常要登录、验证码，这种验证链路里要有人手，不像讲者的验证可以全自动。</p></div><div class="bot-block suggestion"><h4>建议</h4><p>为每类工作写一张「怎么证明做好了」的小清单（该截哪一屏、比对哪个数），把常见卡点（验证码过期、权限不足）写进去，减少来回。</p></div></article>
+<article class="card"><div class="card-head"><div><h3>礼部·英语老师</h3><span class="badge">对应建议 A5</span></div><span class="time">10:36</span></div><p>精听、讲义、学习页</p><div class="bot-block done"><h4>已经在做</h4><p>学习页交付前自检字幕、音画同步和每个按钮，线上地址返回 200 且 hub 卡片可点，这就是一套验证技能。</p></div><div class="bot-block diff"><h4>差别</h4><p>自检靠清单；讲者让 agent 在真实环境里跑、留证据。</p></div><div class="bot-block suggestion"><h4>建议</h4><p>做成固定的验收脚本（交给 Codex 写），自动打开页面、点遍按钮、截 390px 手机图并存证据；hub 的结构写成一张「功能地图」。</p></div></article>
+<article class="card"><div class="card-head"><div><h3>礼部·泰语老师</h3><span class="badge">对应建议 A6</span></div><span class="time">45:34</span></div><p>泰语学习</p><div class="bot-block done"><h4>已经在做</h4><p>共享规则里有“任何助手都不得打泰国电话”这类硬规矩。我没有它的运行记录，其余<span class="pending-badge">待核</span>。</p></div><div class="bot-block diff"><h4>差别</h4><p>声调、拼写这类“对不对”目前没有自动检查（<span class="pending-badge">待核</span>）。</p></div><div class="bot-block suggestion"><h4>建议</h4><p>固定词表加来源核对步骤，凡不确定的发音和用法标「<span class="pending-badge">待核</span>」；把 Lily 常犯的错记成技能。</p></div></article>
+<article class="card"><div class="card-head"><div><h3>内务府</h3><span class="badge">对应建议 A1</span></div><span class="time">6:15</span></div><p>购物</p><div class="bot-block done"><h4>已经在做</h4><p>承诺登记里要求留证据（如发送记录），付款走指定的卡，最后一步由 Lily 点确认。</p></div><div class="bot-block diff"><h4>差别</h4><p>下单对不对主要靠 Lily 看，讲者的验证是 agent 自己对照标准。</p></div><div class="bot-block suggestion"><h4>建议</h4><p>做一张「下单前核对清单」（规格、数量、收货地址、付款卡、价格是否异常），agent 逐项对照商品页截图后再交给 Lily。</p></div></article>
+<article class="card"><div class="card-head"><div><h3>刑部</h3><span class="badge">对应建议 A5</span></div><span class="time">10:36</span></div><p>案件处理</p><div class="bot-block done"><h4>已经在做</h4><p>我没有它的运行记录，只知道它管案件、有证据意识（<span class="pending-badge">待核</span>）。</p></div><div class="bot-block diff"><h4>差别</h4><p>讲者会把“怎么到达每个功能”写成地图，案件处理通常每次从头查入口（<span class="pending-badge">待核</span>）。</p></div><div class="bot-block suggestion"><h4>建议</h4><p>做「案件地图」：各平台的投诉入口、需要的材料、时限和常见驳回理由，写一次反复用；每个案件结尾自评“证据是否齐”，交门下省复核。</p></div></article>
+<article class="card"><div class="card-head"><div><h3>吏部</h3><span class="badge">对应建议 A6</span></div><span class="time">45:34</span></div><p>人事档案</p><div class="bot-block done"><h4>已经在做</h4><p>共享规则明确人事、工资类敏感内容不给 Codex 读正文——这是一条硬规矩。</p></div><div class="bot-block diff"><h4>差别</h4><p>目前主要靠各 bot 自觉，不是自动拦截。</p></div><div class="bot-block suggestion"><h4>建议</h4><p>用“假数据写脚本、真数据只在本地跑”的固定流程；输出前自动检查是否带出身份证号、银行卡号等不该出现的字段。</p></div></article>
+<article class="card"><div class="card-head"><div><h3>太医院</h3><span class="badge">对应建议 A6</span></div><span class="time">45:34</span></div><p>健康</p><div class="bot-block done"><h4>已经在做</h4><p>健康和医疗记录同样列入敏感，不交给 Codex。</p></div><div class="bot-block diff"><h4>差别</h4><p>边界靠自觉，没有自动检查；“确定”和“推测”的区分未必每次都写出来（<span class="pending-badge">待核</span>）。</p></div><div class="bot-block suggestion"><h4>建议</h4><p>约定“只整理、不诊断”的硬规则；每条建议标明来源和「<span class="pending-badge">待核</span>」；化验数据先用脚本核对单位和参考范围，再给结论。</p></div></article>
+<article class="card"><div class="card-head"><div><h3>鸿胪寺</h3><span class="badge">对应建议 A4</span></div><span class="time">24:36</span></div><p>出行招待</p><div class="bot-block done"><h4>已经在做</h4><p>有时间点的复查（如到点查票价、提醒）已登记，有核实结果，下单仍由 Lily 点——先观察、再自动，很接近信任曲线的做法。</p></div><div class="bot-block diff"><h4>差别</h4><p>每次复查的验证口径（查了哪些站点、阈值）未必统一（<span class="pending-badge">待核</span>）。</p></div><div class="bot-block suggestion"><h4>建议</h4><p>给定时复查定义一张固定「验证卡」：站点、截图、价格阈值、是否触发提醒；连续几次可靠后再放宽频率。</p></div></article>
+<article class="card"><div class="card-head"><div><h3>史馆</h3><span class="badge">对应建议 A5</span></div><span class="time">10:36</span></div><p>相册</p><div class="bot-block done"><h4>已经在做</h4><p>我没有它的运行记录，只知道它管相册（<span class="pending-badge">待核</span>）。</p></div><div class="bot-block diff"><h4>差别</h4><p>无可比对的现状信息（<span class="pending-badge">待核</span>）。</p></div><div class="bot-block suggestion"><h4>建议</h4><p>给相册做「功能地图」：目录结构、命名规则、事件和人物标签怎么查；批量整理前，先随机抽 10 张验证归类是否正确。</p></div></article>
+<article class="card"><div class="card-head"><div><h3>工部</h3><span class="badge">对应建议 A1</span></div><span class="time">6:15</span></div><p>苹果维修</p><div class="bot-block done"><h4>已经在做</h4><p>我没有它的运行记录，只知道它管苹果维修（<span class="pending-badge">待核</span>）。</p></div><div class="bot-block diff"><h4>差别</h4><p>无可比对的现状信息（<span class="pending-badge">待核</span>）。</p></div><div class="bot-block suggestion"><h4>建议</h4><p>做维修「检查单」：型号、序列号、保修状态、预约步骤，每一步留截图；把寄修、预约的常见问答写成技能。</p></div></article>
+<article class="card"><div class="card-head"><div><h3>国子监</h3><span class="badge">对应建议 A5</span></div><span class="time">55:00</span></div><p>小朋友学习</p><div class="bot-block done"><h4>已经在做</h4><p>职责边界清楚（计划、打卡、错题、复习提醒），符合视频里“一个 agent 管一块事”。</p></div><div class="bot-block diff"><h4>差别</h4><p>错题的“对不对”需要核对来源；孩子的信息属于隐私，不该放到公开页面（我的建议，非视频原话）。</p></div><div class="bot-block suggestion"><h4>建议</h4><p>错题库按“科目→知识点→错因”整理成知识地图，每周让 agent 自测抽题验证；涉及孩子的信息不交给 Codex、不放公开链接。</p></div></article>
+</div>
+</section>
+<section id="pending" aria-labelledby="pending-title"><div class="section-head"><h2 id="pending-title"><span class="pending-badge">待核</span>清单</h2></div>
+<ul class="card pending-list" data-items="pending"><li>讲者与 SpaceX AI 的关系：帖子称她是「SpaceX AI 工程师」，视频里她自称在 Cursor 工作约 5 个月，并提到「Cursor and SpaceX AI」，二者关系<span class="pending-badge">待核</span>。</li><li>主持人姓名：视频里没有听清，未确认。</li><li>这条 X 视频（3369 秒、带中文硬字幕）很可能是 hub 里已有的 Lauren 讲座（YouTube ONeM6YDmvqA，3581 秒，2026-09-11）的转发/剪辑版，是否同一场<span class="pending-badge">待核</span>。</li><li>PStack 的名字和拼写（讲者说 potato stack，灵感来自 YC CEO Garry Tan 的 gstack）；字幕误写为 PSAC/PStack，<span class="pending-badge">待核</span>。</li><li>Dune 架构名、Benny（云端 bug 复现 agent）和 Bugbot（代码评审工具）是否为同一产品、pretext 库名，转写不确定，<span class="pending-badge">待核</span>。</li><li>讲者自述的数字（一个月上千个 PR、本月近 800 个、一觉醒来 20 个 PR 合并）是她自己的说法，未核实。</li><li>成本部分（每 token 成本与上一代相同）转写不完整，<span class="pending-badge">待核</span>。</li><li>本页转写有缺口：约 18:30–23:00、20:00–22:00 附近和个别十几秒片段识别不清，讲义只覆盖听清的部分。</li><li>帖子说视频讲了 loop、graph、多智能体、verification、agent-friendly 架构；据转写，视频没有专门讲 agent 编排图（graph）或「Chief of Staff」结构，只讲到子 agent、裁判 agent、云端 agent，f 节已按实际写。</li></ul>
+</section>
+<section id="index" aria-labelledby="index-title"><div class="section-head"><h2 id="index-title">总表</h2></div>
+
+<label class="field" for="index-search"><span class="field-label">搜索总表</span><input id="index-search" type="search" placeholder="输入关键词，例如 verification"></label>
+<div class="categories" role="group" aria-label="类别（单选）"><button type="button" class="pill" data-category="" aria-pressed="true">全部</button><button type="button" class="pill" data-category="map" aria-pressed="false">盲听地图</button><button type="button" class="pill" data-category="concepts" aria-pressed="false">概念</button><button type="button" class="pill" data-category="words" aria-pressed="false">单词</button><button type="button" class="pill" data-category="phrases" aria-pressed="false">词组</button><button type="button" class="pill" data-category="names" aria-pressed="false">专有名词</button><button type="button" class="pill" data-category="listening" aria-pressed="false">听力难点</button><button type="button" class="pill" data-category="advice" aria-pressed="false">建议</button><button type="button" class="pill" data-category="bots" aria-pressed="false">Bot 对照</button></div>
+<label class="field" for="index-time"><span class="field-label">时间段</span>
+<select id="index-time"><option value="">全部</option><option value="0:600">0–10 分钟</option><option value="600:1200">10–20 分钟</option><option value="1200:1800">20–30 分钟</option><option value="1800:2400">30–40 分钟</option><option value="2400:3000">40–50 分钟</option><option value="3000:3420">50–57 分钟</option></select></label>
+<div class="count"><output id="index-count" aria-live="polite"></output></div>
+<p id="index-empty" class="hint" hidden>没有匹配的条目。</p>
+<div id="index-results" class="cards"></div>
+<button type="button" class="pill" id="more" hidden>再显示 50 条</button>
+</section>
+</main>
+<footer class="shell">字幕/转写仅用于分析，不含完整逐字稿；本页每条只引用很短的原话。音标和中文释义由人工整理，个别事实标「<span class="pending-badge">待核</span>」。</footer>
+<script type="application/json" id="course-data">{"meta":{"title":"Lauren Tan：怎样放心让 AI agent 干活｜词汇、概念与用到自己 Bot 上","post":"https://x.com/huxlab/status/2132497692970598434","postAuthor":"@huxlab（Hux），2026-12-14 发布","postQuote":"去看这个SpaceX AI工程师1小时的课程……端到端讲透GrokBot到底该怎么真正用起来……从单agent开始，一路到loop、graph、多智能体协作、verification和agent-friendly架构。","speaker":"Lauren Tan（视频通话小窗标注；自述在 Cursor 工作约 5 个月）","language":"英语（画面带中文硬字幕，未采用）","length":"56:09（3369 秒）","pace":"约 150–180 词/分钟，偏快（估计：取转写稿词数最密的几分钟推算，转写有缺口，仅供参考）","related":{"url":"lauren-agents-guide.html","text":"hub 里已有的 Lauren 讲座词汇页（很可能是同一场的完整版，待核）"}},"words":[{"en":"verification","ipa":"/ˌvɛrɪfɪˈkeɪʃən/","zh":"验证；核实（让 agent 真的跑一遍、测一遍）","t":"6:15","sec":375,"quote":"when you work with agents is verification","ex":"Every batch needs verification before it ships to the customer.","exZh":"每一批货发给客户之前都要验证。"},{"en":"hallucinate","ipa":"/həˈluːsɪneɪt/","zh":"（AI）一本正经地编造","t":"1:47","sec":107,"quote":"winging it and guessing, hallucinating, confidently","ex":"If the report looks too perfect, the model may be hallucinating.","exZh":"如果报告好得过分，模型可能是在编造。"},{"en":"confidently","ipa":"/ˈkɑːnfɪdəntli/","zh":"很有把握地（常指错得很自信）","t":"1:50","sec":110,"quote":"stating they found the smoking gun","ex":"He confidently told me the line was fixed, but it was still down.","exZh":"他信誓旦旦说产线修好了，其实还停着。"},{"en":"trust","ipa":"/trʌst/","zh":"信任","t":"2:00","sec":120,"quote":"you lose a lot of trust","ex":"Once the supplier misses two deadlines, we lose trust.","exZh":"供应商误了两次交期，我们就不信任它了。"},{"en":"micromanagement","ipa":"/ˌmaɪkroʊˈmænɪdʒmənt/","zh":"事无巨细的微观管理","t":"2:23","sec":143,"quote":"is going to be micromanagement","ex":"I don't want micromanagement; I want clear checkpoints.","exZh":"我不想事事盯着，我要清楚的检查点。"},{"en":"bottleneck","ipa":"/ˈbɑːtlnɛk/","zh":"瓶颈（拖慢整体的那一环）","t":"9:29","sec":569,"quote":"constantly just in the loop and being a bottleneck","ex":"Approval from me is the bottleneck on the whole line.","exZh":"整条线的瓶颈是等我签字。"},{"en":"parallelize","ipa":"/ˈpærəlɛlaɪz/","zh":"并行化；同时开多路","t":"3:28","sec":208,"quote":"You really can't parallelize beyond that","ex":"We can't parallelize the audit, so it takes a week.","exZh":"审核没法并行做，所以要一周。"},{"en":"ascend","ipa":"/əˈsɛnd/","zh":"攀升；一步步往上走","t":"3:46","sec":226,"quote":"I've really been able to ascend this trust curve","ex":"The team is ascending the learning curve on the new machine.","exZh":"团队正在逐步掌握新设备。"},{"en":"velocity","ipa":"/vəˈlɑːsəti/","zh":"速度；产出节奏","t":"5:32","sec":332,"quote":"the velocity is definitely high","ex":"Our delivery velocity doubled after we fixed the changeover.","exZh":"换线问题解决后，我们的交付速度翻倍了。"},{"en":"trace","ipa":"/treɪs/","zh":"（性能）追踪记录","t":"8:18","sec":498,"quote":"just take a trace, look at it myself","ex":"Pull a trace of the machine log before you guess the cause.","exZh":"先调出设备日志再猜原因。"},{"en":"flame graph","ipa":"/fleɪm ɡræf/","zh":"火焰图（程序耗时的可视化图）","t":"8:21","sec":501,"quote":"make sense of this flame graph","ex":"I couldn't make sense of this chart without the engineer.","exZh":"没有工程师讲解，我看不懂这张图。"},{"en":"flail","ipa":"/fleɪl/","zh":"乱挥乱撞；瞎忙","t":"11:07","sec":667,"quote":"kind of flailing around","ex":"Without an SOP the new hire was flailing around.","exZh":"没有 SOP，新人到处乱撞。"},{"en":"onboard","ipa":"/ˈɑːnbɔːrd/","zh":"带新人入职；让新人上手","t":"16:06","sec":966,"quote":"they onboarded you know like five seconds ago","ex":"We onboard new operators in two days with a checklist.","exZh":"我们用清单两天带会一个新操作员。"},{"en":"nitpick","ipa":"/ˈnɪtpɪk/","zh":"吹毛求疵地挑刺","t":"15:02","sec":902,"quote":"I was basically nitpicking my agents to an extreme degree","ex":"Don't nitpick every comma; focus on the numbers.","exZh":"别抠每个逗号，盯数字。"},{"en":"encode","ipa":"/ɪnˈkoʊd/","zh":"把经验/规则写进（系统、技能里）","t":"29:41","sec":1781,"quote":"able to encode all of that into skills","ex":"We encoded our quality rules into the inspection form.","exZh":"我们把质量规则写进了检验表。"},{"en":"eval","ipa":"/ˈiːvæl/","zh":"评测（给 agent 做的测试，简称 evaluation）","t":"18:06","sec":1086,"quote":"eval is essentially like a way to","ex":"We run an eval on every new supplier sample.","exZh":"每个新供应商的样品都要过一遍评测。"},{"en":"rigorous","ipa":"/ˈrɪɡərəs/","zh":"严谨的；严格的","t":"18:25","sec":1105,"quote":"how scientific and how rigorous you want to be","ex":"The test doesn't need to be rigorous for a small trial.","exZh":"小规模试产，测试不必太严。"},{"en":"hill-climb","ipa":"/hɪl klaɪm/","zh":"爬山式优化：一轮轮改、分数一轮轮涨","t":"21:52","sec":1312,"quote":"you can sort of hill climb them","ex":"We hill-climb the yield rate one small fix at a time.","exZh":"我们一点点改，把良品率往上爬。"},{"en":"biased","ipa":"/ˈbaɪəst/","zh":"有偏见的；偏袒的","t":"22:09","sec":1329,"quote":"the first model is not being biased","ex":"A self-review is easily biased, so ask another team.","exZh":"自评容易偏袒，让别的团队来评。"},{"en":"judge","ipa":"/dʒʌdʒ/","zh":"（评测里的）裁判；评分者","t":"22:02","sec":1322,"quote":"a judge agent of a different model","ex":"We need an outside judge for the audit score.","exZh":"审核打分需要一个外部裁判。"},{"en":"iteration","ipa":"/ˌɪtəˈreɪʃn/","zh":"一轮迭代","t":"21:38","sec":1298,"quote":"a very similar iteration loop","ex":"Each iteration of the sample gets closer to the spec.","exZh":"样品每改一轮都更接近规格。"},{"en":"reproduce","ipa":"/ˌriːprəˈduːs/","zh":"复现（把问题重新做出来）","t":"26:12","sec":1572,"quote":"try to reproduce the bug or the user report","ex":"QC must reproduce the defect before we blame the supplier.","exZh":"质检要先复现缺陷，才能怪供应商。"},{"en":"greenfield","ipa":"/ˈɡriːnfiːld/","zh":"全新起步的（新项目、新工厂）","t":"32:38","sec":1958,"quote":"greenfield applications especially are, the brand new applications","ex":"The greenfield plant has no legacy systems to fight with.","exZh":"新工厂没有历史系统要对付。"},{"en":"brownfield","ipa":"/ˈbraʊnfiːld/","zh":"在老基础上改造的（老项目、老厂）","t":"30:51","sec":1851,"quote":"Brownfield applications, I think, are actually in a pretty","ex":"Upgrading a brownfield site needs a careful shutdown plan.","exZh":"改造老厂区需要仔细的停产方案。"},{"en":"monorepo","ipa":"/ˈmɑːnoʊriːpoʊ/","zh":"单一大代码仓库","t":"31:20","sec":1880,"quote":"we had this giant monorepo","ex":"Think of a monorepo as one giant shared warehouse.","exZh":"可以把单一大仓库想成一个超大共享仓库。"},{"en":"guardrail","ipa":"/ˈɡɑːrdreɪl/","zh":"护栏（防止出大事的限制）","t":"32:09","sec":1929,"quote":"build guardrails, you restrict credentials","ex":"We put guardrails on spending: anything over 50k needs two signatures.","exZh":"我们给支出设了护栏：超过 5 万要双签。"},{"en":"credentials","ipa":"/krɪˈdɛnʃlz/","zh":"登录凭据（账号、密钥）","t":"32:09","sec":1929,"quote":"you restrict credentials so that your intern","ex":"Never share your credentials with the contractor.","exZh":"千万别把账号密码给承包商。"},{"en":"vibe code","ipa":"/vaɪb koʊd/","zh":"凭感觉让 AI 随手写代码，不管结构","t":"32:48","sec":1968,"quote":"if you vibe code a project, a prototype","ex":"A vibe-coded prototype is fine for a demo, not for production.","exZh":"凭感觉做的原型演示可以，上生产不行。"},{"en":"havoc","ipa":"/ˈhævək/","zh":"大破坏；一片混乱","t":"32:25","sec":1945,"quote":"not cause too much havoc in your codebase","ex":"One wrong setting can cause havoc on the line.","exZh":"一个参数设错，整条线就乱了。"},{"en":"regression","ipa":"/rɪˈɡrɛʃn/","zh":"退步；改完反而把原来好的弄坏","t":"35:46","sec":2146,"quote":"someone's just merged the perf regression","ex":"The new tool fixed one defect but caused a regression elsewhere.","exZh":"新工装解决了一个缺陷，却在别处引出新问题。"},{"en":"atomically","ipa":"/əˈtɑːmɪkli/","zh":"原子式地（一次只做一件小事、可整体撤销）","t":"38:00","sec":2280,"quote":"I like each PR to atomically describe","ex":"Make each change atomically, so we can roll back one at a time.","exZh":"每次只改一件事，这样能一件件回退。"},{"en":"revert","ipa":"/rɪˈvɜːrt/","zh":"撤销；回退到之前","t":"38:09","sec":2289,"quote":"makes it easier for me to revert changes","ex":"If the new supplier fails, we can revert to the old one.","exZh":"新供应商不行，我们就退回老供应商。"},{"en":"foot gun","ipa":"/fʊt ɡʌn/","zh":"容易自己打到自己脚的功能（坑）","t":"39:03","sec":2343,"quote":"one of the biggest foot guns in React","ex":"Manual overrides are a foot gun on this machine.","exZh":"这台设备上的手动覆盖就是个自坑功能。"},{"en":"durable","ipa":"/ˈdʊrəbl/","zh":"持久的；长期有效的","t":"40:05","sec":2405,"quote":"I didn't say that as like a durable","ex":"This is a one-time fix, not a durable rule.","exZh":"这只是一次性补救，不是长期规则。"},{"en":"isolation","ipa":"/ˌaɪsəˈleɪʃn/","zh":"隔离","t":"41:11","sec":2471,"quote":"we have very poor isolation between processes","ex":"Keep the hazardous process in strict isolation from packing.","exZh":"危险工序要和包装严格隔离。"},{"en":"jank","ipa":"/dʒæŋk/","zh":"（界面）卡顿","t":"42:03","sec":2523,"quote":"you get into like a lot of jank","ex":"The screen jank annoyed the operators, so we replaced it.","exZh":"屏幕卡顿让操作员很烦，所以我们换了。"},{"en":"dependency graph","ipa":"/dɪˈpɛndənsi ɡræf/","zh":"依赖关系图（谁用到谁）","t":"42:33","sec":2553,"quote":"where we actually check the dependency graph","ex":"The dependency graph shows which parts stop if one supplier fails.","exZh":"依赖图显示一个供应商断供会卡住哪些零件。"},{"en":"co-located","ipa":"/ˌkoʊ ˈloʊkeɪtɪd/","zh":"放在同一处的","t":"43:51","sec":2631,"quote":"it's all co-located in one place","ex":"Keep the SOP co-located with the machine it covers.","exZh":"SOP 要和它对应的设备放在一起。"},{"en":"conventional","ipa":"/kənˈvɛnʃənl/","zh":"按惯例的；约定俗成的","t":"43:16","sec":2596,"quote":"the way to build features is very conventional","ex":"We follow a conventional layout in every workshop.","exZh":"每个车间都按统一的惯例布局。"},{"en":"shortcut","ipa":"/ˈʃɔːrtkʌt/","zh":"捷径；偷懒的做法","t":"44:35","sec":2675,"quote":"they like to take shortcuts really","ex":"Operators take shortcuts when the right way is slow.","exZh":"正确做法太慢时，操作员就会走捷径。"},{"en":"encapsulated","ipa":"/ɪnˈkæpsjuleɪtɪd/","zh":"被封装的；自成一体的","t":"44:11","sec":2651,"quote":"it's mostly just very encapsulated there","ex":"Each cell is encapsulated: one input, one output.","exZh":"每个单元自成一体：一个输入，一个输出。"},{"en":"static analysis","ipa":"/ˈstætɪk əˈnæləsɪs/","zh":"静态分析（不运行就检查代码）","t":"47:08","sec":2828,"quote":"you rely on code and static analysis","ex":"Static analysis checks the drawing before we cut any metal.","exZh":"静态分析是在动刀之前先检查图纸。"},{"en":"compiler","ipa":"/kəmˈpaɪlər/","zh":"编译器（把代码翻译成可运行程序并挑错）","t":"46:39","sec":2799,"quote":"because the compiler is so strict","ex":"A strict compiler rejects bad code before it ever runs.","exZh":"严格的编译器在代码运行前就把坏代码拒了。"},{"en":"lint","ipa":"/lɪnt/","zh":"代码风格/坏模式检查（lint 规则）","t":"45:27","sec":2727,"quote":"a lot of links for bad patterns","ex":"We added a lint rule so this mistake can't happen again.","exZh":"我们加了一条检查规则，这个错误不会再犯。"},{"en":"categorically","ipa":"/ˌkætəˈɡɔːrɪkli/","zh":"彻底地；从根本上","t":"47:51","sec":2871,"quote":"categorically eliminate this problem","ex":"We want to categorically eliminate rework, not just reduce it.","exZh":"我们要从根本上消灭返工，而不是减少。"},{"en":"enforce","ipa":"/ɪnˈfɔːrs/","zh":"强制执行","t":"47:26","sec":2846,"quote":"enforce all of the constraints the invariance","ex":"Who enforces the safety rules when you're not on site?","exZh":"你不在现场时，谁来强制执行安全规定？"},{"en":"code smell","ipa":"/koʊd smɛl/","zh":"代码异味（暗示设计有问题的信号）","t":"47:37","sec":2857,"quote":"you should consider that as a code smell","ex":"Repeating the same correction is a process smell.","exZh":"同一个纠正反复提，说明流程有问题。"},{"en":"anti-pattern","ipa":"/ˌænti ˈpætərn/","zh":"反模式（看似可行实则有害的做法）","t":"47:40","sec":2860,"quote":"like an anti pattern","ex":"Fixing quality by inspection alone is an anti-pattern.","exZh":"只靠检验来保证质量，是个坏套路。"},{"en":"migration","ipa":"/maɪˈɡreɪʃn/","zh":"迁移（把旧系统/旧做法换成新的）","t":"48:00","sec":2880,"quote":"I can talk about another migration I've done","ex":"The ERP migration took three weekends.","exZh":"ERP 迁移花了三个周末。"},{"en":"overhead","ipa":"/ˈoʊvərhɛd/","zh":"管理开销；额外负担","t":"50:01","sec":3001,"quote":"you have so much overhead","ex":"A bigger team means more meetings and more overhead.","exZh":"团队越大，会议和管理开销越多。"},{"en":"nimble","ipa":"/ˈnɪmbl/","zh":"灵活敏捷的","t":"50:12","sec":3012,"quote":"I think you want to stay very nimble","ex":"A small team can stay nimble and decide fast.","exZh":"小团队可以保持灵活、决策快。"},{"en":"trade-off","ipa":"/ˈtreɪd ɔːf/","zh":"取舍；权衡","t":"51:04","sec":3064,"quote":"there's a trade-off","ex":"There's a trade-off between speed and inspection depth.","exZh":"速度和检验深度之间要取舍。"},{"en":"Pareto frontier","ipa":"/pəˈreɪtoʊ frʌnˈtɪr/","zh":"帕累托前沿（成本与质量难以再同时变好的最优边界）","t":"52:26","sec":3146,"quote":"optimize for like that Pareto frontier of cost versus","ex":"We want the Pareto frontier of cost versus quality.","exZh":"我们要在成本和质量之间找到最优边界。"},{"en":"orchestrate","ipa":"/ˈɔːrkɪstreɪt/","zh":"编排；统筹调度（多个 agent）","t":"33:11","sec":1991,"quote":"and you can kind of orchestrate them","ex":"The GM orchestrates sales, production and logistics.","exZh":"总经理统筹销售、生产和物流。"},{"en":"slop","ipa":"/slɑːp/","zh":"粗制滥造的 AI 产出","t":"3:56","sec":236,"quote":"it makes me sound like a slop artist","ex":"Don't send AI slop to the customer; edit it first.","exZh":"别把 AI 的粗糙稿直接发给客户，先改。"},{"en":"flex","ipa":"/flɛks/","zh":"炫耀","t":"4:45","sec":285,"quote":"not to kind of like flex","ex":"I'm not trying to flex; I just want to share the result.","exZh":"我不是炫耀，只是分享结果。"},{"en":"sous chef","ipa":"/ˈsuː ʃɛf/","zh":"副厨","t":"23:19","sec":1399,"quote":"You have line cooks you have a sous chef","ex":"My deputy works like a sous chef for the whole plant.","exZh":"我的副手就像整个工厂的副厨。"}],"phrases":[{"en":"in the loop","note":"","zh":"事事都要你亲自参与、盯着","t":"3:09","sec":189,"quote":"where you are very heavily in the loop","ex":"I don't want to be in the loop on every purchase order.","exZh":"我不想每张采购单都亲自过。"},{"en":"winging it","note":"","zh":"凭感觉瞎搞，没有准备","t":"1:47","sec":107,"quote":"when you see agents just winging it and guessing","ex":"Please don't wing it in front of the customer.","exZh":"别在客户面前即兴乱讲。"},{"en":"the smoking gun","note":"","zh":"确凿的证据；关键证据","t":"1:54","sec":114,"quote":"stating they found the smoking gun for the hundredth time","ex":"We found the smoking gun: a loose sensor cable.","exZh":"找到决定性原因了：传感器线松了。"},{"en":"look over someone's shoulder","note":"","zh":"站在背后盯着干活","t":"2:27","sec":147,"quote":"looking over my reports shoulders and checking","ex":"I don't want to look over their shoulders every hour.","exZh":"我不想每小时站在他们身后盯着。"},{"en":"not to flex","note":"","zh":"不是为了炫耀","t":"4:45","sec":285,"quote":"not to kind of like flex","ex":"Not to flex, but we passed the audit on the first try.","exZh":"不是炫耀，我们一次就过了审核。"},{"en":"go off and (do something)","note":"","zh":"自己跑去做（做完再回来）","t":"9:07","sec":547,"quote":"it goes off and write some code","ex":"Send the agent off to draft the report and come back when done.","exZh":"让助手去写报告，写完再回来。"},{"en":"be in the driver's seat","note":"","zh":"亲自掌控方向","t":"21:04","sec":1264,"quote":"you want to be very in the driver sheet","ex":"In the early stage, I stay in the driver's seat.","exZh":"早期阶段我亲自把方向盘。"},{"en":"very hands off","note":"","zh":"基本不用人插手","t":"22:34","sec":1354,"quote":"it was very hands off actually","ex":"Once the process is stable, I stay hands off.","exZh":"流程稳定后，我就基本不插手。"},{"en":"go one layer deeper","note":"","zh":"再往下挖一层","t":"23:49","sec":1429,"quote":"I'm going to go try to go one layer deeper","ex":"Let me go one layer deeper on the cost numbers.","exZh":"我再往下一层看看成本数字。"},{"en":"all-in on","note":"","zh":"全力押注在某个方向","t":"25:00","sec":1500,"quote":"mostly all-in on cloud agents","ex":"We're all in on the new ERP this quarter.","exZh":"本季度我们全力投入新 ERP。"},{"en":"pay dividends","note":"","zh":"带来长期回报","t":"51:27","sec":3087,"quote":"this pays a lot of dividends as well","ex":"Training operators now will pay dividends next year.","exZh":"现在培训操作员，明年就有回报。"},{"en":"level up your whole team","note":"","zh":"把整个团队的水平提上去","t":"25:29","sec":1529,"quote":"it actually levels up your whole team","ex":"A good SOP levels up the whole team, not one person.","exZh":"好 SOP 提升的是整个团队，不是一个人。"},{"en":"waste tokens","note":"","zh":"白白浪费 AI 用量","t":"27:26","sec":1646,"quote":"you're just going to waste a lot of tokens","ex":"Don't waste tokens by pasting the whole file every time.","exZh":"别每次都贴整份文件，白费用量。"},{"en":"there's no shortcut","note":"","zh":"没有捷径","t":"28:35","sec":1715,"quote":"there's really no shortcut for going from here to there","ex":"There's no shortcut to building trust with a new supplier.","exZh":"和新供应商建立信任没有捷径。"},{"en":"fork it, make it your own","note":"","zh":"复制一份，改成自己的","t":"29:21","sec":1761,"quote":"kind of fork it, make it your own","ex":"Take the template, fork it, and make it your own.","exZh":"拿这个模板，复制一份改成你自己的。"},{"en":"X problems are now everybody's problems","note":"","zh":"原来只有大公司才有的问题，现在人人都有","t":"31:06","sec":1866,"quote":"big tech company problems are now everybody's problems","ex":"Big-factory quality problems are now every small supplier's problems.","exZh":"大厂的质量问题现在成了每个小供应商的问题。"},{"en":"wipe production","note":"","zh":"把线上生产环境搞没","t":"32:09","sec":1929,"quote":"your intern doesn't wipe your production","ex":"Restrict access so nobody can wipe production data.","exZh":"限制权限，免得有人删掉生产数据。"},{"en":"wake up in the middle of the night and worry","note":"","zh":"半夜惊醒担心","t":"35:43","sec":2143,"quote":"wake up at night in the middle of the night","ex":"I don't want to wake up at night worrying about the shipment.","exZh":"我不想半夜醒来担心那批货。"},{"en":"absorb the annoyance","note":"","zh":"把麻烦自己吞下","t":"35:56","sec":2156,"quote":"agents absorb all of that annoyance","ex":"Good systems absorb the annoyance so people don't have to.","exZh":"好系统把麻烦吃掉，人就不用受罪。"},{"en":"the shortest path is the best path","note":"","zh":"最短的路就应该是最对的路","t":"44:27","sec":2667,"quote":"the shortest path is the best path","ex":"Design the process so the shortest path is the right path.","exZh":"把流程设计成：最省事的做法就是正确做法。"},{"en":"a hard constraint","note":"","zh":"硬性约束（违反就做不成）","t":"45:45","sec":2745,"quote":"a hard constraint where the agent can't","ex":"The machine has a hard constraint: it won't start with the door open.","exZh":"设备有硬约束：门开着就启动不了。"},{"en":"make CI red","note":"","zh":"让自动检查亮红灯、不通过","t":"45:40","sec":2740,"quote":"These two actually make CI red","ex":"A failed inspection makes the batch red and stops shipping.","exZh":"检验不合格，这批货就亮红灯、不能发。"},{"en":"stuck in code review land","note":"","zh":"困在靠人逐行评审的泥潭里","t":"47:22","sec":2842,"quote":"stuck in code review land","ex":"We're stuck in approval land; every form needs three signatures.","exZh":"我们陷在审批泥潭里，每张表三个签字。"},{"en":"turn this into a lint rule","note":"","zh":"把它变成自动检查规则","t":"47:50","sec":2870,"quote":"How do I turn this into a lint rule?","ex":"Turn this reminder into a system check, not an email.","exZh":"把这个提醒变成系统检查，别再发邮件。"},{"en":"break the bank","note":"","zh":"花很多钱","t":"49:14","sec":2954,"quote":"without, you know, breaking the bank","ex":"You can improve quality without breaking the bank.","exZh":"不花大钱也能提升质量。"},{"en":"stay lean","note":"","zh":"保持精简","t":"49:45","sec":2985,"quote":"you want to be very lean","ex":"We want to stay lean and not hire for every task.","exZh":"我们想保持精简，不为每件事招人。"},{"en":"start local","note":"","zh":"先在本地小范围起步","t":"24:36","sec":1476,"quote":"I would definitely start local","ex":"Start local: pilot it in one workshop first.","exZh":"先小范围试：先在一个车间试点。"},{"en":"bring up the application","note":"","zh":"把程序跑起来","t":"24:41","sec":1481,"quote":"have your agent bring up the application","ex":"Have the vendor bring up the system in our test environment.","exZh":"让供应商在测试环境里把系统跑起来。"},{"en":"pull the agent to a different latent space","note":"","zh":"把模型引到更“聪明”的区域（好的提示/技能会改变它的表现）","t":"16:33","sec":993,"quote":"pull the agent to a different latent space","ex":"A good brief pulls the team into a better mindset.","exZh":"一份好的任务说明能把团队带进更好的状态。"},{"en":"have no clue","note":"","zh":"完全没头绪","t":"12:49","sec":769,"quote":"your agent is like I have no clue","ex":"Without the drawing, the new hire has no clue.","exZh":"没有图纸，新人完全没头绪。"},{"en":"keep looping on this","note":"","zh":"一直循环改，直到达标","t":"22:23","sec":1343,"quote":"keep looping on this eval until","ex":"Keep looping on the sample until it passes inspection.","exZh":"样品反复改，直到过检为止。"},{"en":"the dumbest agent","note":"","zh":"最“笨”的 agent（门槛最低的情形）","t":"44:18","sec":2658,"quote":"it's designed again for the dumbest agent","ex":"Write the SOP for the least experienced operator.","exZh":"SOP 要按最没经验的操作员来写。"},{"en":"a rich source of context","note":"","zh":"丰富的背景信息来源","t":"37:58","sec":2278,"quote":"the Git history is a very rich source of context","ex":"Old order records are a rich source of context for new staff.","exZh":"老订单记录是新人了解背景的好材料。"},{"en":"keep up","note":"","zh":"跟得上节奏","t":"53:36","sec":3216,"quote":"other functions of your company keeping up","ex":"Can the finance team keep up with our new speed?","exZh":"财务团队跟得上我们新的速度吗？"},{"en":"one agent per account","note":"","zh":"每个客户账户一个 agent","t":"55:02","sec":3302,"quote":"you have one agent per account that you manage","ex":"We assign one agent per account, like one sales rep per client.","exZh":"每个客户账户配一个 agent，就像每个客户配一个业务员。"},{"en":"I've been yapping","note":"","zh":"我一直在絮叨（口语，说太多了）","t":"48:34","sec":2914,"quote":"I think I've been yapping for quite a lot","ex":"Sorry, I've been yapping; what questions do you have?","exZh":"不好意思我说太多了，你们有什么问题？"},{"en":"plays to how (agents) ...","note":"","zh":"正好契合……的习性","t":"44:31","sec":2671,"quote":"plays exactly to how agents love to write code","ex":"This layout plays to how our operators already work.","exZh":"这个布局正好符合操作员的现有习惯。"},{"en":"you are the verifier","note":"","zh":"没有验证技能时，验证的人就是你","t":"8:59","sec":539,"quote":"you don't have a verification skill you are the verifier","ex":"If we have no test, I'm the tester.","exZh":"没有测试流程，我就成了测试员。"}],"names":[{"name":"Lauren Tan","desc":"本场讲者。视频通话小窗标注「Lauren Tan」；她说自己约 5 个月前加入 Cursor（讲者自述）。帖子称她是「SpaceX AI 工程师」，她也提到「Cursor and SpaceX AI」，二者关系待核。","t":"0:00","sec":0},{"name":"Cursor","desc":"一款 AI 写代码的编辑器/平台；Lauren 说自己在这里工作，并用它做示例。","t":"7:26","sec":446},{"name":"SpaceX AI","desc":"讲者在 52:26 附近说到「cursor and SpaceX AI」，说明两者有关联；具体关系视频没讲，待核。","t":"52:26","sec":3146},{"name":"Grokbot","desc":"讲者说是「昨天刚发布的新应用」，可以让你创建各有自己身份的 agent 并统筹调度（约 33:00）。她团队的项目也叫这个名字。","t":"32:57","sec":1977},{"name":"PStack（P-Stack）","desc":"讲者自制的 agent 技能包插件，字幕多写作 PSAC/PStack；她说名字来自「potato stack」，灵感来自 YC CEO Garry Tan 的 gstack（待核拼写）。","t":"14:00","sec":840},{"name":"Garry Tan","desc":"Y Combinator CEO，视频中被称作 PStack 的灵感来源（讲者原话为 Gary 10，转写不准，待核）。","t":"14:12","sec":852},{"name":"Chrome DevTools / CDP","desc":"Chrome 开发者工具及其远程控制协议，用来让 agent 控制网页/Electron 应用并抓性能记录。","t":"10:02","sec":602},{"name":"Electron","desc":"用网页技术做桌面软件的框架；Cursor 和 Grokbot 桌面端都用它。","t":"41:15","sec":2475},{"name":"React / useEffect","desc":"常见网页界面库；useEffect 是其中一个容易出错的功能，讲者团队在 Dune/Grokbot 里把它禁了。","t":"39:03","sec":2343},{"name":"Dune","desc":"讲者团队给 Grokbot 搭的代码架构代号（字幕写作 Dune，待核）；核心思想是用严格约束让最笨的 agent 也写得对。","t":"38:42","sec":2322},{"name":"Benny / Bugbot（待核）","desc":"讲者说的一个云端 agent：自动读 bug 反馈、在云端电脑上跑软件复现问题（转写写作 Benny；另一处提到 bug bot，是否同一个待核）。","t":"25:53","sec":1553},{"name":"Bugbot（bug bot）","desc":"Cursor 的代码审查工具，会按规则检查每个 PR；在 CI 之外属于「软约束」一层（转写写作 bug bot）。","t":"45:51","sec":2751},{"name":"Rust","desc":"以编译器严格著称的编程语言，讲者说它因为“编译器管得严”在 agent 时代重新流行。","t":"46:39","sec":2799},{"name":"Meta","desc":"讲者的前雇主（她说「when I was working at Meta」），用来比喻“上万工程师的大公司问题”。","t":"31:14","sec":1874},{"name":"pretext（待核）","desc":"讲者提到驱动列表虚拟化的一个新库，转写写作 pre-text/pretext，拼写待核。","t":"36:50","sec":2210}],"listening":[{"heard":"you wanna put AI everywhere","std":"you want to put AI everywhere","tip":"wanna = want to 的快读，want 的 t 几乎吞掉，to 弱成 /tə/。","type":"缩读","t":"0:18","sec":18,"quote":"you wanna put AI everywhere"},{"heard":"not to kinda like flex","std":"not to kind of like flex","tip":"kind of 常读成 kinda /ˈkaɪndə/，of 弱化成 /ə/。","type":"缩读","t":"4:45","sec":285,"quote":"not to kind of like flex"},{"heard":"I'm gonna be in","std":"I'm going to be in","tip":"going to → gonna /ˈɡʌnə/，口语里几乎不会读完整。","type":"缩读","t":"2:23","sec":143,"quote":"the mode of operation I'm going to be in"},{"heard":"a lodda time","std":"a lot of time","tip":"lot of 连读，t 变闪音 /ɾ/，of 弱成 /əv/ 甚至 /ə/：/ə ˈlɑːɾə taɪm/。","type":"闪音","t":"2:27","sec":147,"quote":"spend a lot of time looking over"},{"heard":"fer the HUN-drədth time","std":"for the hundredth time","tip":"hundredth /ˈhʌndrədθ/ 末尾 -dth 辅音挤在一起，常听成「hun-dret」；for 弱成 /fər/。","type":"吞音","t":"1:54","sec":114,"quote":"for the hundredth time"},{"heard":"verifiCAtion（重音在 CA）","std":"verification","tip":"重音落在倒数第三个音节：/ˌvɛrɪfɪˈkeɪʃən/；-tion 都是 -ʃən。","type":"重音","t":"6:15","sec":375,"quote":"when you work with agents is verification"},{"heard":"huh-LOO-si-nay-ting","std":"hallucinating","tip":"重音在 lu，开头 ha- 弱成 /hə/；-ing 常读成 /ɪn/。","type":"重音","t":"1:47","sec":107,"quote":"winging it and guessing, hallucinating, confidently"},{"heard":"SIX-teen mil-li-secs","std":"16 milliseconds","tip":"数字 sixteen 在名词前重音前移成 SIXteen；millisecond 听起来像 mil-li-SEC-ond。","type":"重音","t":"41:44","sec":2504,"quote":"has to be done in 16 milliseconds"},{"heard":"I didn' say that","std":"I didn't say that","tip":"didn't 里的 t 被喉塞音取代 /ˈdɪʔnt/ 或几乎不发；注意是否听到 n't 才判断否定。","type":"吞音","t":"40:05","sec":2405,"quote":"I didn't say that as like a durable"},{"heard":"'cuz again, you don't have that trust","std":"because, again, you don't have that trust","tip":"because 在口语里常弱成 'cause /kəz/。","type":"缩读","t":"3:28","sec":208,"quote":"because, again, you don't have that trust"},{"heard":"PSAC / P-Stack / Piece that","std":"PStack（potato stack）","tip":"字幕里同一个词被写成 PSAC、PStack、piece that，是语音识别误写；以 P-stack 为准，待核。","type":"字幕误识","t":"11:46","sec":706,"quote":"PSAC the plugin that I've made"},{"heard":"a lot of links for bad patterns","std":"a lot of lints for bad patterns","tip":"字幕写 links，上下文是代码检查工具 lint；lint 和 link 听起来相近。","type":"字幕误识","t":"45:27","sec":2727,"quote":"We have a lot of links for bad patterns"},{"heard":"in the driver sheet","std":"in the driver's seat","tip":"字幕写成 sheet，实际应是 seat；seat 的 /siːt/ 与 sheet 的 /ʃiːt/ 易混。","type":"字幕误识","t":"21:04","sec":1264,"quote":"you want to be very in the driver sheet"},{"heard":"（听上去像快速念过去）","std":"main thread / renderer thread 一段","tip":"讲者在解释 Electron 主线程和渲染线程时语速最快、术语密集（41:08–42:10）。建议先看本页概念讲解，再盲听这一分钟。","type":"语速快","t":"41:08","sec":2468,"quote":"you have a renderer thread that renders your UI"},{"heard":"pə-RAY-doh fruhn-TEER","std":"Pareto frontier","tip":"Pareto 重音在 -RE- /pəˈreɪtoʊ/（t 常闪成 d）；frontier 重音在最后 /frʌnˈtɪr/。","type":"连读","t":"52:26","sec":3146,"quote":"optimize for like that Pareto frontier of cost versus"},{"heard":"（可以忽略的“you know, like”）","std":"so you know, like I've tried the thing","tip":"口语里 you know / like / I mean 是填充词，不带信息；盲听时听到可以直接略过，抓后面的名词和动词。","type":"省略","t":"1:04","sec":64,"quote":"So you know, like I've tried the thing"}],"map":[{"n":1,"start":"0:00","end":"2:40","sec":0,"text":"开场：AI 应当是结对搭档，不是替你想；agent 瞎猜、编造让你失去信任，就变成事事盯着的微观管理"},{"n":2,"start":"2:40","end":"5:55","sec":160,"text":"「信任曲线」：一年前人要盯每一步，只能带几个 agent；她五个月爬上曲线，现在 PR 自动合并，一个月上千个（自述，待核）"},{"n":3,"start":"5:55","end":"9:30","sec":355,"text":"最重要的能力是「验证」：让 agent 真的运行、抓性能追踪、跑模拟器；没有验证，你自己就是瓶颈"},{"n":4,"start":"9:30","end":"13:45","sec":570,"text":"控制类技能和「功能地图」：教 agent 怎么操作界面、每个功能怎么到达；用它去读很差的用户反馈（只有一张图加问号）"},{"n":5,"start":"13:45","end":"17:25","sec":825,"text":"PStack（potato stack）的由来：从观察 agent 的失败开始，一条条加技能；技能像给新同事的入职手册"},{"n":6,"start":"17:25","end":"23:50","sec":1045,"text":"怎么维护技能：做 eval（给 agent 的单元测试）、用子 agent 并隔离目录，评审用另一个模型当裁判，再用循环爬分到 10/10；总结成「主厨」比喻"},{"n":7,"start":"23:50","end":"29:55","sec":1430,"text":"先在本地观察，再上云端 agent：云端 agent 自动复现 bug 反馈；别急着开几百个 agent；信任无捷径，可以 fork 她的 PStack"},{"n":8,"start":"29:55","end":"36:05","sec":1795,"text":"新项目 vs 老项目、大公司问题人人有：给 agent 加护栏；凭感觉乱写（vibe code）的新项目风险最大；强约束让设计、产品、市场也能提交代码"},{"n":9,"start":"36:05","end":"44:50","sec":2165,"text":"CI 与 PR 大小；禁掉易错功能和代码注释；Electron 主/渲染进程目录隔离，用依赖图在 CI 里检查；Dune 的原则：最短路径就是最佳路径"},{"n":10,"start":"44:50","end":"48:10","sec":2690,"text":"约束分「硬」和「软」：CI/lint/编译器会让流程变红，规则和技能只能提醒；评审里重复提醒的事要变成 lint 规则"},{"n":11,"start":"48:10","end":"53:25","sec":2890,"text":"问答：Token 成本——前期花钱重构，是否值得？对比雇人；每 token 成本与上一代模型相同（待核）"},{"n":12,"start":"53:25","end":"56:08","sec":3205,"text":"问答：产品团队怎么跟上；Grokbot 里每个 agent 像一个人，一个账户配一个 agent、PM 用 agent 总结夜间进度；严格架构让非工程师也能贡献"}],"concepts":[{"title":"Single agent（单个 agent）","tag":"视频直接讲了","t":"3:09","body":"就是你一个人对着一个 AI 助手，一句一句指挥它干活。讲者说一年前大家都在这个阶段：你盯着它每一步的输出，没法同时放手管很多个，因为连一个的结果你都还信不过。\n类比：你刚招一个实习生，你站在他工位边上看他做每一步。你在 ChatGPT 里一问一答、或在 Codex 里让它改一个文件，就是 single agent。","sec":189},{"title":"Loop（循环）","tag":"视频直接讲了","t":"22:23","body":"视频里有三层“循环”：①agent 自己“做→验证→改”的循环；②人是不是“在循环里”（in the loop）——事事都要你亲自看，就是在循环里；③用 /loop 让 agent 反复跑评测，直到分数到 10/10 才停（22:23）。\n类比：车间里“试产→检验→调整”的闭环；以前每一轮都要总经理亲自到场，后来总经理只看最后的合格率。","sec":1343},{"title":"Graph（图）","tag":"视频里没有讲 agent 编排图","t":"42:33","body":"据转写，视频没有讲“agent 之间怎么连成图”。出现的“图”有两个：flame graph（性能火焰图，8:21，用来看程序卡在哪）和 dependency graph（依赖图，42:33，CI 用它检查“这个目录有没有偷偷引用不该引用的目录”）。\n类比：依赖图像“车间 A 的物料不准直接绕过检验流进车间 B”。帖子里说的 graph 是否另有所指，待核。","sec":2553},{"title":"Multi-agent（多智能体协作）","tag":"视频零星讲到","t":"19:30","body":"讲者没有展开一套多 agent 理论，但有三个实例：①做评测时，一个协调者派出多个子 agent，各用独立目录，且不让它们知道自己在被评估（19:30–19:43）；②另找一个不同模型的 judge agent 来打分，防止第一个模型给自己打高分（22:02）；③云端 agent（讲者说叫 Benny，待核）自动读 bug 反馈、复现问题（25:53）。最后还说 Grokbot 里“每个 agent 像一个人”，一个账户配一个 agent，PM 可以让 agent 汇总“同事昨晚做了什么”（55:00）。\n类比：主厨（你）设计厨房，副厨和各个工位各管一块（23:07）。","sec":1170},{"title":"Verification（验证）","tag":"视频的核心","t":"6:15","body":"讲者认为和 agent 合作最重要的能力。意思是让 agent 真的把东西跑起来、抓性能记录、开手机模拟器、像用户一样操作，而不是“写完就说好了”。没有验证，你自己就成了验证员和瓶颈（8:59）。\n它不保证代码好，但至少能确认“能用、没坏”。类比：出厂检验——不是工人说“我做好了”，而是质检按标准测一遍。","sec":375},{"title":"Skill（技能）","tag":"视频直接讲了","t":"16:06","body":"一个让 agent 变专业的说明文件包：写清楚“在这个项目里该怎么做”。讲者把它比作给一个很会写代码但对业务一无所知的新同事做入职培训（16:06）。她的技能多半来自“观察 agent 怎么失败，然后针对性地补一条”（17:06）。\n类比：SOP 加岗位说明书。ChatGPT 里的自定义指令/项目说明，和 Codex 里的 AGENTS.md，思路相近。","sec":966},{"title":"Feature map（功能地图）","tag":"视频直接讲了","t":"10:36","body":"控制类技能里的一个文件：把产品的每个功能列出来——它在界面哪里、怎么到达、有什么快捷键、用哪个标签定位。用户反馈经常只有一张截图和几个问号，有了地图，agent 才知道“左边栏卡顿”是哪块（11:03–13:30）。\n类比：工厂平面图加设备清单，新人一看就知道“3 号注塑机在哪、怎么开”。","sec":636},{"title":"Eval（评测）与 hill-climb（爬分）","tag":"视频直接讲了","t":"18:06","body":"eval 是给 agent（或技能）做的“单元测试”：设计一组任务，看它做得对不对、给分。讲者的做法：子 agent 各自独立目录、不告诉它们在被测、另一个模型当裁判、再用 /loop 反复改直到 10/10（19:30–22:30）。\n类比：新员工的上岗考试，加一个外部考官；考不过就改培训材料再考。","sec":1086},{"title":"Agent-friendly architecture（对 agent 友好的架构）","tag":"视频直接讲了","t":"43:12","body":"讲者的团队把代码库设计成：约定死板、最短路径就是正确路径、一个功能放在一个目录、禁掉容易出错的写法，违规就让自动检查亮红灯（42:22–45:50）。结果是连“最笨的 agent”也能写对，设计师、产品、市场同事也能提交改动（35:30）。\n类比：把车间做成防呆：错的装法物理上装不进去（poka-yoke）。","sec":2592},{"title":"Hard vs soft constraints（硬约束与软约束）","tag":"视频直接讲了","t":"45:34","body":"硬约束：CI、lint、编译器——违规直接失败，agent 绕不过去。软约束：写在规则、技能或评审工具里的提醒，agent 有时会忘（45:34–46:00）。讲者建议：评审时每次重复叮嘱的事，要变成自动规则（47:37）。\n类比：设备联锁（门不关机器不启动）vs 墙上的安全标语。","sec":2734},{"title":"Trust curve（信任曲线）","tag":"视频直接讲了","t":"2:45","body":"讲者画的图：横轴时间，纵轴信任。早期人逐个盯、少量 agent；信任上来后才敢并行、放云端，最后敢自动合并（3:00–4:15，28:22）。她说这条路“没有捷径”，因为信任是个人的（28:35）。\n类比：新员工从“每件都检”到“抽检”再到“免检”。","sec":165},{"title":"Cloud agents（云端 agent）与别急着开几百个","tag":"视频直接讲了","t":"25:08","body":"先在本地观察 agent，等控制技能和验证技能可靠，再放到云端，让它在自己的电脑里自动干活，所有同事都受益（25:08–26:47）。讲者提醒：信任没到之前就开成百上千个 agent，只是浪费 token、很贵（27:20）。\n类比：先在一个车间试点，稳定了再复制到所有分厂。","sec":1508},{"title":"Greenfield / Brownfield（新项目 vs 老项目）","tag":"视频直接讲了","t":"30:51","body":"讲者认为：老项目如果护栏已经健全，agent 其实用得不错；全新的、凭感觉随手写出来的项目反而风险最大，因为没有任何约束，agent 会用最省事的方法堆出一团乱（32:38–33:50）。她提醒：这不是大公司才有的难题，现在人人都会遇到（31:06）。\n类比：新厂房 vs 老厂改造；没规划的新厂区三年后比老厂还乱。","sec":1851}],"retell":"这是一场约 56 分钟的线上分享，讲者 Lauren Tan 讲的是一个问题：怎样才能放心地让 AI agent 替你干活？\n\n她先说自己的亲身感受。用 AI 写代码，确实省了写的时间，却要花更多时间检查它做的东西。更糟的是，agent 常常瞎猜、编造，信誓旦旦地说“找到问题了”，结果根本不是。一次次下来，你就不再信任它，只能事无巨细地盯着，等于把自己变成了微观管理者。\n\n于是她画了一条“信任曲线”。一年前，大家只能同时带几个 agent，每一步都要看；而她在最近五个月里一路爬上去，现在睡一觉起来，二十来个改动已经被 agent 自动合并，她回头只做抽查。她强调这不是炫耀，是想说明路线图。\n\n她的第一条建议是“验证”。让 agent 真的把东西跑起来：抓性能记录、开模拟器、像用户一样点界面。如果没有这一步，你自己就是那个验证员，也就是瓶颈。她做了一套“控制技能”，教 agent 操作应用，还配了一张“功能地图”，让它知道每个功能在界面哪里。这样，即使用户反馈只有一张截图加几个问号，agent 也能知道从哪里查起。\n\n第二条建议是用“技能”传授经验。她把技能比作给一个会写代码、但完全不懂你们业务的新同事做入职培训。她的技能包多半是从观察 agent 失败的方式中一点点长出来的。怎么知道技能有用？她给技能做“评测”：让子 agent 在互相隔离的目录里跑，不告诉它们正在被考核，再找另一个模型当裁判打分，最后让 agent 循环改进，直到满分。\n\n第三条是先本地、后云端。先在自己电脑上看着 agent 工作，等验证可靠了，再把它放到云端自动处理，比如自动复现用户报告的问题。她提醒，信任没到之前不要一口气开上百个 agent，只会烧钱。\n\n第四条是把代码库本身变成护栏。她的团队禁掉了容易出错的写法，甚至禁了代码注释；把不同进程的代码分目录，用依赖图在自动检查里卡住乱引用；一个功能放在一个目录里，“最短的路就是最对的路”。她把规则分成“硬”和“软”：自动检查亮红灯是硬的，技能和提示是软的，agent 可能忘。如果你发现自己在评审里一遍遍说同样的话，就该把它改成自动规则。\n\n最后在问答里，她谈到成本：前期重构要花不少 token，但对比雇人、比起变成上万人的大公司，这笔投入换来的是：设计师、产品和市场同事也能放心提交改动，而不会半夜被事故叫醒。她还说，Grokbot 里每个 agent 像一个人，可以一个账户配一个 agent，产品经理甚至可以让 agent 汇总同事昨晚做了什么。\n\n所以整节课可以压成一句话：先让 agent 能被验证，再靠技能和硬规则把经验固化下来，最后才放手扩大规模。","advice":[{"n":1,"title":"先建立验证，再谈放权","t":"6:15","what":"没有验证，你自己就是验证员和瓶颈；先让 agent 能真的运行、取证。","how":"每个 bot 交付时附上“怎么验证的、证据在哪”；Lily 只看证据，不再逐条追问。","sec":375},{"n":2,"title":"把反复纠正变成技能","t":"16:06","what":"技能像入职手册；多从观察 agent 的失败里长出来，不要一次写完。","how":"每次 Lily 纠正一次，就让对应 bot 把这条写进它自己的规则里，并注明日期和原因。","sec":966},{"n":3,"title":"给技能做评测，用另一个裁判","t":"22:02","what":"评测像 agent 的单元测试；评审用不同的模型/agent，被测者不知道在被测。","how":"门下省的复核按固定评分清单；偶尔不告知来源地抽查一次交付。","sec":1322},{"n":4,"title":"先本地盯着，再放云端，最后才放手","t":"24:36","what":"信任是一步步爬上来的；没信任前别开一大堆 agent。","how":"新增定时任务/例程，先“只提醒不动手”跑几次，可靠了再让它自动做；外发和付款始终保留人工确认。","sec":1476},{"n":5,"title":"给 agent 一张功能地图","t":"10:36","what":"告诉 agent 每个功能在哪里、怎么到达、怎么识别。","how":"为学习 hub、Notion 知识库、飞书/邮箱等常用系统各写一页“在哪里、怎么操作、常见坑”。","sec":636},{"n":6,"title":"硬约束胜过软提醒","t":"45:34","what":"能用自动检查的就不靠提醒；评审里重复说的话要变成规则。","how":"把“不外发未批准的消息、不让 Codex 读隐私、承诺要登记”等做成发出前的自动检查/清单。","sec":2734},{"n":7,"title":"最短路径就是正确路径","t":"44:27","what":"把环境设计成最省事的做法就是对的做法；强约束让非专家也能贡献。","how":"给每类任务做一个固定模板（交付页、报告、提醒），照模板填就合规。","sec":2667},{"n":8,"title":"每个 agent 像一个人，各管一块","t":"55:00","what":"一个账户/一块事务配一个 agent，PM 用 agent 汇总进度。","how":"军机处每天汇总各 bot 的交付状态，Lily 只看一页总览。","sec":3300},{"n":9,"title":"记录就是上下文","t":"37:58","what":"每个小改动单独记录，git 历史是很好的背景材料，也方便回退。","how":"各 bot 的交付、纠正、教训按条记录，下次开工先读。","sec":2278}],"bots":[{"bot":"军机处","role":"总管，最接近视频里的“主厨/协调者”（视频没有出现 Chief of Staff 一词）","advice":8,"t":"23:07","done":"已经在做：把共享规则（Codex 用法、隐私纪律、承诺登记）统一下发给各 bot，相当于把规矩写成制度而不是口头交代。","diff":"差别：讲者的规则多半由 CI 自动拦截；军机处的规则主要靠各 bot 自觉读到并遵守。","suggest":"建议：把最关键的 3–5 条整理成一页「上岗清单」，各 bot 交付时写明“已核对第几条”；军机处每周抽查一次，并按 A8 做一页汇总。","sec":1387},{"bot":"门下省","role":"审核官，负责独立复核","advice":3,"t":"22:02","done":"已经在做：独立复核、按承诺登记表核对实物证据、不合格就封驳，这正是视频里“找另一个裁判”的做法。","diff":"差别：讲者把评审做成有分数的评测，且被测者不知道被测；门下省目前多是按事项判断（待核）。","suggest":"建议：为常复核的几类交付（学习页、报告、对外消息）各写一张 5–10 条的评分清单，把每次封驳的原因累积为新条款；偶尔不告知来源地抽查。","sec":1322},{"bot":"尚书省","role":"工作助理","advice":1,"t":"8:59","done":"已经在做：交付附证据位置，并交门下省复核。","diff":"差别：它的工作常要登录、验证码，这种验证链路里要有人手，不像讲者的验证可以全自动。","suggest":"建议：为每类工作写一张「怎么证明做好了」的小清单（该截哪一屏、比对哪个数），把常见卡点（验证码过期、权限不足）写进去，减少来回。","sec":539},{"bot":"礼部·英语老师","role":"精听、讲义、学习页","advice":5,"t":"10:36","done":"已经在做：学习页交付前自检字幕、音画同步和每个按钮，线上地址返回 200 且 hub 卡片可点，这就是一套验证技能。","diff":"差别：自检靠清单；讲者让 agent 在真实环境里跑、留证据。","suggest":"建议：做成固定的验收脚本（交给 Codex 写），自动打开页面、点遍按钮、截 390px 手机图并存证据；hub 的结构写成一张「功能地图」。","sec":636},{"bot":"礼部·泰语老师","role":"泰语学习","advice":6,"t":"45:34","done":"已经在做：共享规则里有“任何助手都不得打泰国电话”这类硬规矩。我没有它的运行记录，其余待核。","diff":"差别：声调、拼写这类“对不对”目前没有自动检查（待核）。","suggest":"建议：固定词表加来源核对步骤，凡不确定的发音和用法标「待核」；把 Lily 常犯的错记成技能。","sec":2734},{"bot":"内务府","role":"购物","advice":1,"t":"6:15","done":"已经在做：承诺登记里要求留证据（如发送记录），付款走指定的卡，最后一步由 Lily 点确认。","diff":"差别：下单对不对主要靠 Lily 看，讲者的验证是 agent 自己对照标准。","suggest":"建议：做一张「下单前核对清单」（规格、数量、收货地址、付款卡、价格是否异常），agent 逐项对照商品页截图后再交给 Lily。","sec":375},{"bot":"刑部","role":"案件处理","advice":5,"t":"10:36","done":"已经在做：我没有它的运行记录，只知道它管案件、有证据意识（待核）。","diff":"差别：讲者会把“怎么到达每个功能”写成地图，案件处理通常每次从头查入口（待核）。","suggest":"建议：做「案件地图」：各平台的投诉入口、需要的材料、时限和常见驳回理由，写一次反复用；每个案件结尾自评“证据是否齐”，交门下省复核。","sec":636},{"bot":"吏部","role":"人事档案","advice":6,"t":"45:34","done":"已经在做：共享规则明确人事、工资类敏感内容不给 Codex 读正文——这是一条硬规矩。","diff":"差别：目前主要靠各 bot 自觉，不是自动拦截。","suggest":"建议：用“假数据写脚本、真数据只在本地跑”的固定流程；输出前自动检查是否带出身份证号、银行卡号等不该出现的字段。","sec":2734},{"bot":"太医院","role":"健康","advice":6,"t":"45:34","done":"已经在做：健康和医疗记录同样列入敏感，不交给 Codex。","diff":"差别：边界靠自觉，没有自动检查；“确定”和“推测”的区分未必每次都写出来（待核）。","suggest":"建议：约定“只整理、不诊断”的硬规则；每条建议标明来源和「待核」；化验数据先用脚本核对单位和参考范围，再给结论。","sec":2734},{"bot":"鸿胪寺","role":"出行招待","advice":4,"t":"24:36","done":"已经在做：有时间点的复查（如到点查票价、提醒）已登记，有核实结果，下单仍由 Lily 点——先观察、再自动，很接近信任曲线的做法。","diff":"差别：每次复查的验证口径（查了哪些站点、阈值）未必统一（待核）。","suggest":"建议：给定时复查定义一张固定「验证卡」：站点、截图、价格阈值、是否触发提醒；连续几次可靠后再放宽频率。","sec":1476},{"bot":"史馆","role":"相册","advice":5,"t":"10:36","done":"已经在做：我没有它的运行记录，只知道它管相册（待核）。","diff":"差别：无可比对的现状信息（待核）。","suggest":"建议：给相册做「功能地图」：目录结构、命名规则、事件和人物标签怎么查；批量整理前，先随机抽 10 张验证归类是否正确。","sec":636},{"bot":"工部","role":"苹果维修","advice":1,"t":"6:15","done":"已经在做：我没有它的运行记录，只知道它管苹果维修（待核）。","diff":"差别：无可比对的现状信息（待核）。","suggest":"建议：做维修「检查单」：型号、序列号、保修状态、预约步骤，每一步留截图；把寄修、预约的常见问答写成技能。","sec":375},{"bot":"国子监","role":"小朋友学习","advice":5,"t":"55:00","done":"已经在做：职责边界清楚（计划、打卡、错题、复习提醒），符合视频里“一个 agent 管一块事”。","diff":"差别：错题的“对不对”需要核对来源；孩子的信息属于隐私，不该放到公开页面（我的建议，非视频原话）。","suggest":"建议：错题库按“科目→知识点→错因”整理成知识地图，每周让 agent 自测抽题验证；涉及孩子的信息不交给 Codex、不放公开链接。","sec":3300}],"pending":["讲者与 SpaceX AI 的关系：帖子称她是「SpaceX AI 工程师」，视频里她自称在 Cursor 工作约 5 个月，并提到「Cursor and SpaceX AI」，二者关系待核。","主持人姓名：视频里没有听清，未确认。","这条 X 视频（3369 秒、带中文硬字幕）很可能是 hub 里已有的 Lauren 讲座（YouTube ONeM6YDmvqA，3581 秒，2026-09-11）的转发/剪辑版，是否同一场待核。","PStack 的名字和拼写（讲者说 potato stack，灵感来自 YC CEO Garry Tan 的 gstack）；字幕误写为 PSAC/PStack，待核。","Dune 架构名、Benny（云端 bug 复现 agent）和 Bugbot（代码评审工具）是否为同一产品、pretext 库名，转写不确定，待核。","讲者自述的数字（一个月上千个 PR、本月近 800 个、一觉醒来 20 个 PR 合并）是她自己的说法，未核实。","成本部分（每 token 成本与上一代相同）转写不完整，待核。","本页转写有缺口：约 18:30–23:00、20:00–22:00 附近和个别十几秒片段识别不清，讲义只覆盖听清的部分。","帖子说视频讲了 loop、graph、多智能体、verification、agent-friendly 架构；据转写，视频没有专门讲 agent 编排图（graph）或「Chief of Staff」结构，只讲到子 agent、裁判 agent、云端 agent，f 节已按实际写。"]}</script>
+<script>
+const data = JSON.parse(document.querySelector("#course-data").textContent);
+
+function appendTextWithBadges(element, value) {
+  for (const part of value.split(/(待核)/)) {
+    if (part === "待核") {
+      const badge = document.createElement("span");
+      badge.className = "pending-badge";
+      badge.textContent = part;
+      element.append(badge);
+    } else {
+      element.append(part);
+    }
+  }
+}
+
+function searchable(entry) {
+  return Object.values(entry).join(" ").toLowerCase();
+}
+
+for (const key of ["words", "phrases"]) {
+  const section = document.getElementById(key);
+  const input = section.querySelector("input");
+  const cards = [...section.querySelectorAll(".term")];
+  const searches = data[key].map(searchable);
+  const count = section.querySelector("output");
+  const empty = section.querySelector(".empty");
+
+  input.addEventListener("input", () => {
+    const query = input.value.trim().toLowerCase();
+    let visible = 0;
+    cards.forEach((card, index) => {
+      card.hidden = !searches[index].includes(query);
+      visible += Number(!card.hidden);
+    });
+    count.textContent = `共 ${visible} 条`;
+    empty.hidden = visible !== 0;
+  });
+}
+
+if ("speechSynthesis" in window && "SpeechSynthesisUtterance" in window) {
+  const synth = window.speechSynthesis;
+  const buttons = [...document.querySelectorAll(".speak")];
+  let localVoice;
+
+  function updateVoices() {
+    localVoice = synth.getVoices().find(voice =>
+      voice.localService && voice.lang.replace("_", "-").toLowerCase() === "en-us"
+    );
+    buttons.forEach(button => { button.hidden = !localVoice; });
+  }
+
+  updateVoices();
+  synth.addEventListener("voiceschanged", updateVoices);
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      if (!localVoice) return;
+      const utterance = new window.SpeechSynthesisUtterance(button.dataset.say);
+      utterance.lang = "en-US";
+      utterance.voice = localVoice;
+      synth.cancel();
+      synth.speak(utterance);
+    });
+  }
+}
+
+const concepts = [...document.querySelectorAll("details.concept")];
+const toggleConcepts = document.querySelector("#toggle-concepts");
+function updateConceptButton() {
+  toggleConcepts.textContent = concepts.every(card => card.open) ? "全部收起" : "全部展开";
+}
+toggleConcepts.addEventListener("click", () => {
+  const open = !concepts.every(card => card.open);
+  concepts.forEach(card => { card.open = open; });
+  updateConceptButton();
+});
+concepts.forEach(card => card.addEventListener("toggle", updateConceptButton));
+
+const strip = document.querySelector(".nav-strip");
+const navLinks = [...strip.querySelectorAll("a")];
+const sections = navLinks.map(link => document.getElementById(link.hash.slice(1)));
+let currentLink;
+let navUpdatePending = false;
+
+function updateNav() {
+  navUpdatePending = false;
+  const navBottom = strip.parentElement.getBoundingClientRect().bottom + 12;
+  let activeIndex = 0;
+  sections.forEach((section, index) => {
+    if (section.getBoundingClientRect().top <= navBottom) activeIndex = index;
+  });
+  if (Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight) {
+    activeIndex = sections.length - 1;
+  }
+
+  const link = navLinks[activeIndex];
+  if (link === currentLink) return;
+  currentLink?.removeAttribute("aria-current");
+  link.setAttribute("aria-current", "location");
+  currentLink = link;
+
+  const bounds = strip.getBoundingClientRect();
+  const item = link.getBoundingClientRect();
+  if (item.left < bounds.left + 4 || item.right > bounds.right - 4) {
+    strip.scrollLeft += item.left - bounds.left - (bounds.width - item.width) / 2;
+  }
+}
+
+function scheduleNavUpdate() {
+  if (!navUpdatePending) {
+    navUpdatePending = true;
+    requestAnimationFrame(updateNav);
+  }
+}
+window.addEventListener("scroll", scheduleNavUpdate, { passive: true });
+window.addEventListener("resize", scheduleNavUpdate);
+document.addEventListener("toggle", scheduleNavUpdate, true);
+updateNav();
+
+const indexSearch = document.querySelector("#index-search");
+const timeRange = document.querySelector("#index-time");
+const categoryButtons = [...document.querySelectorAll("[data-category]")];
+const results = document.querySelector("#index-results");
+const indexCount = document.querySelector("#index-count");
+const more = document.querySelector("#more");
+const pageSize = 50;
+
+const summaries = {
+  map: item => [item.text, ""],
+  concepts: item => [item.title, item.tag],
+  words: item => [item.en, item.zh],
+  phrases: item => [item.en, item.zh],
+  names: item => [item.name, item.desc],
+  listening: item => [item.std, item.tip],
+  advice: item => [`A${item.n} · ${item.title}`, item.what],
+  bots: item => [item.bot, item.role],
+};
+const rows = categoryButtons.slice(1).flatMap(button => {
+  const key = button.dataset.category;
+  return data[key].map(item => {
+    const [main, detail] = summaries[key](item);
+    const time = key === "map" ? [item.start, item.end].filter(Boolean).join("–") : item.t;
+    return {
+      key, label: button.textContent.trim(), main, detail, time,
+      sec: Number.isFinite(item.sec) && item.sec >= 0 ? item.sec : Infinity,
+      search: searchable(item),
+    };
+  });
+});
+rows.sort((a, b) => a.sec - b.sec);
+let category = "";
+let matches = [];
+let shown = 0;
+
+function indexCard(row) {
+  const card = document.createElement("article");
+  card.className = "card index-row";
+  const meta = document.createElement("div");
+  meta.className = "index-meta";
+  const label = document.createElement("span");
+  label.className = "badge";
+  appendTextWithBadges(label, row.label);
+  meta.append(label);
+  if (row.time) {
+    const time = document.createElement("span");
+    time.className = "time";
+    appendTextWithBadges(time, row.time);
+    meta.append(time);
+  }
+
+  const content = document.createElement("div");
+  const title = document.createElement("h3");
+  if (row.key === "words" || row.key === "phrases" || row.key === "listening") {
+    title.lang = "en";
+  }
+  appendTextWithBadges(title, row.main);
+  content.append(title);
+  if (row.detail) {
+    const detail = document.createElement("p");
+    appendTextWithBadges(detail, row.detail);
+    content.append(detail);
+  }
+  card.append(meta, content);
+  return card;
+}
+
+function renderNextPage() {
+  const nextPage = matches.slice(shown, shown + pageSize);
+  results.append(...nextPage.map(indexCard));
+  shown += nextPage.length;
+  more.hidden = shown >= matches.length;
+  scheduleNavUpdate();
+}
+
+function filterIndex() {
+  const query = indexSearch.value.trim().toLowerCase();
+  const [start, end] = timeRange.value.split(":").map(Number);
+  matches = rows.filter(row =>
+    (!category || row.key === category) &&
+    (!timeRange.value || (row.sec >= start && row.sec < end)) &&
+    row.search.includes(query)
+  );
+  indexCount.textContent = `共 ${matches.length} 条`;
+  results.replaceChildren();
+  document.querySelector("#index-empty").hidden = matches.length !== 0;
+  shown = 0;
+  renderNextPage();
+}
+
+indexSearch.addEventListener("input", filterIndex);
+timeRange.addEventListener("change", filterIndex);
+more.addEventListener("click", renderNextPage);
+for (const button of categoryButtons) {
+  button.addEventListener("click", () => {
+    category = button.dataset.category;
+    categoryButtons.forEach(choice => choice.setAttribute("aria-pressed", String(choice === button)));
+    filterIndex();
+  });
+}
+filterIndex();
+</script>
+</body>
+</html>
